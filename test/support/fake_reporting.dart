@@ -166,8 +166,8 @@ class FakeReporting
   }
 
   @override
-  Future<ReportPosition> locate() async {
-    await _answer('locate', locationFailure);
+  Future<ReportPosition> locate({bool mayAsk = true}) async {
+    await _answer(mayAsk ? 'locate' : 'locate quietly', locationFailure);
     return position;
   }
 
@@ -188,10 +188,16 @@ class FakeReporting
   }
 
   @override
-  Future<void> confirm(String id) => _answer('confirm $id', confirmFailure);
+  Future<int> confirm(String id) async {
+    await _answer('confirm $id', confirmFailure);
+    return 3;
+  }
 
   @override
-  Future<void> withdraw(String id) => _answer('withdraw $id', confirmFailure);
+  Future<int> withdraw(String id) async {
+    await _answer('withdraw $id', confirmFailure);
+    return 2;
+  }
 
   @override
   Future<SentReport> send(

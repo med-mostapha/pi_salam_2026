@@ -31,16 +31,17 @@ class LocationFailure implements Exception {
 class LocationService {
   static const _timeLimit = Duration(seconds: 20);
 
-  /// Finds where the phone is, and asks for the permission when needed.
+  /// Finds where the phone is. Asks for the permission when needed, unless
+  /// [mayAsk] is false: then a missing permission counts as refused.
   ///
   /// Throws a [LocationFailure].
-  Future<ReportPosition> locate() async {
+  Future<ReportPosition> locate({bool mayAsk = true}) async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
         throw const LocationFailure(LocationProblem.off);
       }
       var permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
+      if (permission == LocationPermission.denied && mayAsk) {
         permission = await Geolocator.requestPermission();
       }
       switch (permission) {

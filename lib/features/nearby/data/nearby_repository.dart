@@ -42,16 +42,25 @@ class NearbyRepository {
     };
   });
 
-  /// Says that the user has the same problem. Twice counts as once.
+  /// Says that the user has the same problem. Twice counts as once. Gives the
+  /// new number of confirmations.
   ///
   /// A [ConflictFailure] means that the report changed: it is closed, joined to
   /// another one, or it belongs to the user.
-  Future<void> confirm(String id) =>
-      callApi(() => _client.post<void>(ApiPaths.confirmReport(id)));
+  Future<int> confirm(String id) => callApi(
+    () async => _count(await _client.post<Object?>(ApiPaths.confirmReport(id))),
+  );
 
-  /// Takes the confirmation back.
-  Future<void> withdraw(String id) =>
-      callApi(() => _client.delete<void>(ApiPaths.confirmReport(id)));
+  /// Takes the confirmation back. Gives the new number of confirmations.
+  Future<int> withdraw(String id) => callApi(
+    () async =>
+        _count(await _client.delete<Object?>(ApiPaths.confirmReport(id))),
+  );
+
+  static int _count(Response<Object?> response) => switch (response.data) {
+    {'confirmation_count': final int count} => count,
+    _ => throw const FormatException('The confirmations are missing.'),
+  };
 }
 
 final nearbyRepositoryProvider = Provider<NearbyRepository>(
