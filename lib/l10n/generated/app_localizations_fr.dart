@@ -571,4 +571,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportGrouped => 'Regroupé avec un autre signalement';
+
+  @override
+  String get reportsActive => 'En cours';
+
+  @override
+  String get reportsFinished => 'Terminés';
 }

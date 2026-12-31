@@ -566,4 +566,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportGrouped => 'Joined to another report';
+
+  @override
+  String get reportsActive => 'Active';
+
+  @override
+  String get reportsFinished => 'Finished';
 }

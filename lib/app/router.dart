@@ -15,6 +15,7 @@ import 'package:salam/features/auth/presentation/phone_screen.dart';
 import 'package:salam/features/auth/presentation/unsupported_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
+import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -73,10 +74,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           _tab(
             AppRoutes.reports,
-            (l10n) => PlaceholderPage(
-              title: l10n.reportsTitle,
-              icon: Icons.list_alt_outlined,
-            ),
+            // Its page comes with P5-06.
+            (_) => MyReportsScreen(onOpen: (_) {}),
           ),
           _tab(
             AppRoutes.profile,

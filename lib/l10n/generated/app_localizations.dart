@@ -1077,6 +1077,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Joined to another report'**
   String get reportGrouped;
+
+  /// Tab with the reports that are still open.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get reportsActive;
+
+  /// Tab with the reports that are resolved or not accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get reportsFinished;
 }
 
 class _AppLocalizationsDelegate

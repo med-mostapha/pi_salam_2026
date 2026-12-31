@@ -162,5 +162,7 @@
   "locationOffNoMap": "خدمة الموقع في هاتفك متوقفة. شغّلها لتحديد مكان المشكلة.",
   "locationRefusedNoMap": "لا يُسمح للتطبيق بمعرفة موقعك. اسمح له لتحديد مكان المشكلة.",
   "locationNotFoundNoMap": "تعذّر تحديد موقعك. اخرج إلى مكان مفتوح ثم أعد المحاولة.",
-  "reportGrouped": "ضُمّ إلى بلاغ آخر"
+  "reportGrouped": "ضُمّ إلى بلاغ آخر",
+  "reportsActive": "الجارية",
+  "reportsFinished": "المنتهية"
 }

@@ -564,4 +564,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportGrouped => 'ضُمّ إلى بلاغ آخر';
+
+  @override
+  String get reportsActive => 'الجارية';
+
+  @override
+  String get reportsFinished => 'المنتهية';
 }

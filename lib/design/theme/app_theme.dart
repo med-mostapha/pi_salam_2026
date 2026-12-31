@@ -110,6 +110,15 @@ ThemeData appTheme({required bool isArabic}) {
         AppSizes.focusBorder,
       ),
     ),
+    tabBarTheme: TabBarThemeData(
+      labelStyle: text.label,
+      unselectedLabelStyle: text.body,
+      labelColor: AppColors.asphalt,
+      unselectedLabelColor: AppColors.gray,
+      indicatorColor: AppColors.asphalt,
+      indicatorSize: TabBarIndicatorSize.tab,
+      dividerColor: AppColors.divider,
+    ),
     listTileTheme: ListTileThemeData(
       titleTextStyle: text.body.copyWith(color: AppColors.asphalt),
       subtitleTextStyle: text.body.copyWith(color: AppColors.gray),

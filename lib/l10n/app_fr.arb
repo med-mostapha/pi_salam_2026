@@ -162,5 +162,7 @@
   "locationOffNoMap": "La localisation de votre téléphone est désactivée. Activez-la pour indiquer le lieu du problème.",
   "locationRefusedNoMap": "L'application n'a pas accès à votre position. Autorisez-la pour indiquer le lieu du problème.",
   "locationNotFoundNoMap": "Votre position n'a pas été trouvée. Allez dehors, puis réessayez.",
-  "reportGrouped": "Regroupé avec un autre signalement"
+  "reportGrouped": "Regroupé avec un autre signalement",
+  "reportsActive": "En cours",
+  "reportsFinished": "Terminés"
 }

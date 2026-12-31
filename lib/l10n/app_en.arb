@@ -741,5 +741,13 @@
   "reportGrouped": "Joined to another report",
   "@reportGrouped": {
     "description": "On a report that the server joined to a report of the same problem."
+  },
+  "reportsActive": "Active",
+  "@reportsActive": {
+    "description": "Tab with the reports that are still open."
+  },
+  "reportsFinished": "Finished",
+  "@reportsFinished": {
+    "description": "Tab with the reports that are resolved or not accepted."
   }
 }
