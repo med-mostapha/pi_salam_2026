@@ -21,6 +21,11 @@ final apiClientProvider = Provider<Dio>((ref) {
   return client;
 });
 
+/// Turns off the automatic retry of Riverpod, which repeats a failed provider up
+/// to 10 times. The server counts every request, so the app offers a Retry
+/// button instead. Pass this to every `ProviderScope`.
+Duration? neverRetry(int retryCount, Object error) => null;
+
 Dio createApiClient(AppConfig config) => Dio(
   BaseOptions(
     baseUrl: config.apiBaseUrl,
