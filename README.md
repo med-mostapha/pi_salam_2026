@@ -68,5 +68,3 @@ Every text exists in `lib/l10n/app_ar.arb`, `app_fr.arb` and `app_en.arb`. After
 | `assets/` | Fonts with their licenses, and the logo |
 | `test/` | Same structure as `lib/` |
 | `tool/` | Scripts that are not part of the app |
-
-`CLAUDE.md` holds the working rules.

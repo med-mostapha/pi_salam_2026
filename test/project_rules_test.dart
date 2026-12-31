@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Checks the working rules of CLAUDE.md that the analyzer cannot check.
+/// Checks the working rules that the analyzer cannot check.
 void main() {
   test('material_ui is used instead of the built-in libraries', () {
     final oldLibrary = RegExp(
