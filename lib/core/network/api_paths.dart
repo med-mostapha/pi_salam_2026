@@ -3,6 +3,9 @@
 /// Django needs the final slash. The codes E1 to E18 are those of the plan,
 /// section 2.3.
 abstract final class ApiPaths {
+  /// These work without a session. The others need an access token.
+  static const public = {health, requestCode, verifyCode, refreshSession};
+
   /// E1. Outside `/api/v1`.
   static const health = '/health/';
 
