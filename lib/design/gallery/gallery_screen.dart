@@ -26,8 +26,8 @@ class GalleryScreen extends ConsumerStatefulWidget {
 class _GalleryScreenState extends ConsumerState<GalleryScreen> {
   static const _textSizes = [100, 130, 200];
 
-  /// In percent.
-  var _textSize = _textSizes.first;
+  /// In percent. Null follows the text size of the phone.
+  int? _textSize;
 
   Future<void> _chooseLanguage(AppLanguage current) async {
     final l10n = AppLocalizations.of(context);
@@ -45,12 +45,12 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
     }
   }
 
-  Future<void> _chooseTextSize() async {
+  Future<void> _chooseTextSize(int current) async {
     final size = await showOptions(
       context,
       title: AppLocalizations.of(context).galleryTextSize,
       options: {for (final size in _textSizes) size: '$size %'},
-      selected: _textSize,
+      selected: current,
     );
     if (size != null) setState(() => _textSize = size);
   }
@@ -62,9 +62,14 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
       Localizations.localeOf(context).languageCode,
     );
 
+    final phone = MediaQuery.of(context);
+    final chosenSize = _textSize;
+    final textSize = chosenSize ?? (phone.textScaler.scale(1) * 100).round();
+
     return MediaQuery(
-      data: MediaQuery.of(context)
-          .copyWith(textScaler: TextScaler.linear(_textSize / 100)),
+      data: chosenSize == null
+          ? phone
+          : phone.copyWith(textScaler: TextScaler.linear(chosenSize / 100)),
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.galleryTitle)),
         body: ListView(
@@ -78,8 +83,8 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
             const SizedBox(height: AppSpacing.space16),
             SalamSelectField(
               label: l10n.galleryTextSize,
-              value: '$_textSize %',
-              onTap: _chooseTextSize,
+              value: '$textSize %',
+              onTap: () => _chooseTextSize(textSize),
             ),
             _Section(title: l10n.galleryLogo, children: const [_Logos()]),
             _Section(title: l10n.galleryText, children: const [_TextStyles()]),

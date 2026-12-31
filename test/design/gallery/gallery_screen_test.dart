@@ -13,6 +13,8 @@ void main() {
   testWidgets('the language and the text size can be changed', (tester) async {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
+    tester.platformDispatcher.textScaleFactorTestValue = 1.15;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(
       SalamRoot(config: localConfig(8000), savedLanguage: AppLanguage.en),
     );
@@ -26,6 +28,7 @@ void main() {
     await tap(find.text('Profile'));
     await tap(find.text('Components'));
     expect(find.byType(GalleryScreen), findsOneWidget);
+    expect(find.text('115 %'), findsOneWidget, reason: 'Size of the phone.');
 
     await tap(find.widgetWithText(SalamSelectField, 'Language'));
     await tap(find.text('العربية'));

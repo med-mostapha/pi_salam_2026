@@ -39,9 +39,15 @@ void main() {
           );
           await openPage(tester, page);
 
+          final pageContext = tester.element(find.byType(AppBar));
+          expect(
+            MediaQuery.textScalerOf(pageContext).scale(10),
+            10 * textScale,
+            reason: 'The page follows the text size of the phone.',
+          );
           expect(tester.takeException(), isNull, reason: 'Nothing is cut.');
           expect(
-            Directionality.of(tester.element(find.byType(AppBar))),
+            Directionality.of(pageContext),
             language == AppLanguage.ar ? TextDirection.rtl : TextDirection.ltr,
           );
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
