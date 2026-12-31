@@ -717,4 +717,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterAll => 'All';
+
+  @override
+  String get actionConfirm => 'I see it too';
+
+  @override
+  String get confirmText =>
+      'Do you see the same problem? Confirming shows how important it is. You will not receive news of this report.';
+
+  @override
+  String get errorConfirm =>
+      'This report has changed, so it can no longer be confirmed.';
 }

@@ -723,4 +723,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get filterAll => 'Tous';
+
+  @override
+  String get actionConfirm => 'Je le vois aussi';
+
+  @override
+  String get confirmText =>
+      'Voyez-vous le même problème ? Votre confirmation montre son importance. Vous ne recevrez pas de nouvelles de ce signalement.';
+
+  @override
+  String get errorConfirm =>
+      'Ce signalement a changé : il ne peut plus être confirmé.';
 }

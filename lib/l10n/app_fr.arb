@@ -205,5 +205,8 @@
   "mapFull": "Seuls les {count} plus proches du centre sont affichés. Zoomez pour voir les autres.",
   "mapTooWide": "Seuls les signalements à moins de 5 km du centre sont affichés.",
   "filterStatus": "Statut",
-  "filterAll": "Tous"
+  "filterAll": "Tous",
+  "actionConfirm": "Je le vois aussi",
+  "confirmText": "Voyez-vous le même problème ? Votre confirmation montre son importance. Vous ne recevrez pas de nouvelles de ce signalement.",
+  "errorConfirm": "Ce signalement a changé : il ne peut plus être confirmé."
 }

@@ -1335,6 +1335,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All'**
   String get filterAll;
+
+  /// Button that confirms a report of someone else.
+  ///
+  /// In en, this message translates to:
+  /// **'I see it too'**
+  String get actionConfirm;
+
+  /// Above the button that confirms a report of someone else.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you see the same problem? Confirming shows how important it is. You will not receive news of this report.'**
+  String get confirmText;
+
+  /// When the report was closed or joined to another one meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This report has changed, so it can no longer be confirmed.'**
+  String get errorConfirm;
 }
 
 class _AppLocalizationsDelegate

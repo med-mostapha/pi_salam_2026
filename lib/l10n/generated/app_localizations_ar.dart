@@ -715,4 +715,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get filterAll => 'الكل';
+
+  @override
+  String get actionConfirm => 'أراه أنا أيضًا';
+
+  @override
+  String get confirmText =>
+      'هل ترى المشكلة نفسها؟ تأكيدك يبيّن مدى أهميتها. لن تصلك أخبار عن هذا البلاغ.';
+
+  @override
+  String get errorConfirm => 'تغيّر هذا البلاغ، ولم يعد من الممكن تأكيده.';
 }

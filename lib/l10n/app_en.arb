@@ -925,5 +925,17 @@
   "filterAll": "All",
   "@filterAll": {
     "description": "First choice of a filter: no filter."
+  },
+  "actionConfirm": "I see it too",
+  "@actionConfirm": {
+    "description": "Button that confirms a report of someone else."
+  },
+  "confirmText": "Do you see the same problem? Confirming shows how important it is. You will not receive news of this report.",
+  "@confirmText": {
+    "description": "Above the button that confirms a report of someone else."
+  },
+  "errorConfirm": "This report has changed, so it can no longer be confirmed.",
+  "@errorConfirm": {
+    "description": "When the report was closed or joined to another one meanwhile."
   }
 }
