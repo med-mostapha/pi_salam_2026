@@ -646,5 +646,25 @@
   "actionStop": "Stop",
   "@actionStop": {
     "description": "Button that stops the sending of a report."
+  },
+  "errorPhotoRefused": "The server refused a photo. Take it again, then send.",
+  "@errorPhotoRefused": {
+    "description": "On the first step, after the server refused a photo."
+  },
+  "errorCategoryRefused": "This category is no longer available. Choose another one.",
+  "@errorCategoryRefused": {
+    "description": "On the choice of a category, after the server refused it."
+  },
+  "errorPlaceRefused": "The server refused this place. Move the pin, then confirm.",
+  "@errorPlaceRefused": {
+    "description": "On the second step, after the server refused the place."
+  },
+  "errorTextRefused": "The server refused the description or the landmark. Change the text, then send.",
+  "@errorTextRefused": {
+    "description": "On the last step, after the server refused a text."
+  },
+  "sendAgainIsSafe": "Your report is kept, and it is never sent twice.",
+  "@sendAgainIsSafe": {
+    "description": "After the reason why a report was not sent."
   }
 }

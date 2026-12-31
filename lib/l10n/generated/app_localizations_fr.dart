@@ -485,4 +485,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionStop => 'Arrêter l\'envoi';
+
+  @override
+  String get errorPhotoRefused =>
+      'Le serveur a refusé une photo. Reprenez-la, puis envoyez.';
+
+  @override
+  String get errorCategoryRefused =>
+      'Cette catégorie n\'est plus disponible. Choisissez-en une autre.';
+
+  @override
+  String get errorPlaceRefused =>
+      'Le serveur a refusé cet endroit. Déplacez l\'épingle, puis confirmez.';
+
+  @override
+  String get errorTextRefused =>
+      'Le serveur a refusé la description ou le point de repère. Modifiez le texte, puis envoyez.';
+
+  @override
+  String get sendAgainIsSafe =>
+      'Votre signalement est conservé, et il n\'est jamais envoyé deux fois.';
 }

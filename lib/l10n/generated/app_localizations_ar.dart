@@ -484,4 +484,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionStop => 'إيقاف الإرسال';
+
+  @override
+  String get errorPhotoRefused =>
+      'رفض الخادم إحدى الصور. التقطها من جديد ثم أرسل.';
+
+  @override
+  String get errorCategoryRefused => 'لم تعد هذه الفئة متاحة. اختر فئة أخرى.';
+
+  @override
+  String get errorPlaceRefused =>
+      'رفض الخادم هذا المكان. غيّر موضع الدبوس ثم أكّد.';
+
+  @override
+  String get errorTextRefused =>
+      'رفض الخادم الوصف أو المعلم القريب. عدّل النص ثم أرسل.';
+
+  @override
+  String get sendAgainIsSafe => 'بلاغك محفوظ، ولن يُرسل مرتين أبدًا.';
 }

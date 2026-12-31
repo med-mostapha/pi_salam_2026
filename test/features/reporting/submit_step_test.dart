@@ -125,6 +125,31 @@ void main() {
     expect(fake.drafts.first.clientRef, fake.drafts.last.clientRef);
   });
 
+  testWidgets('too many reports: waits, then sends', (tester) async {
+    await open(tester);
+    await tester.enterText(find.byType(TextField).first, 'Hole');
+    fake.sendFailure = const TooManyRequestsFailure(
+      retryAfter: Duration(seconds: 90),
+    );
+    await tapSend(tester);
+    await tester.pump();
+    expect(find.textContaining('Wait 1:'), findsOneWidget);
+
+    fake.sendFailure = null;
+    await tapSend(tester);
+    expect(fake.drafts, hasLength(1), reason: 'The button is disabled.');
+  });
+
+  testWidgets('says that a new try is safe', (tester) async {
+    await open(tester);
+    await tester.enterText(find.byType(TextField).first, 'Hole');
+    fake.sendFailure = const TimeoutFailure();
+    await tapSend(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('never sent twice'), findsOneWidget);
+  });
+
   testWidgets('the texts stop at the limits of the server', (tester) async {
     await open(tester);
     await tester.enterText(find.byType(TextField).first, 'a' * 2100);

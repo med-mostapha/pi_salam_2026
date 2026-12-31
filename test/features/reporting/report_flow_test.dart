@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/features/reporting/application/categories.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/photo_camera.dart';
 import 'package:salam/features/reporting/data/photo_folder.dart';
@@ -331,6 +333,65 @@ void main() {
       expect(flow().step, ReportStep.submit);
       expect(flow().draft.photos, hasLength(1));
       fake.pause!.complete();
+    });
+  });
+
+  group('a refusal keeps the draft and goes to the right step', () {
+    for (final (field, step) in [
+      ('photos.1', ReportStep.capture),
+      ('category', ReportStep.category),
+      ('latitude', ReportStep.location),
+      ('longitude', ReportStep.location),
+      ('description', ReportStep.submit),
+      ('address', ReportStep.submit),
+      ('client_ref', ReportStep.submit),
+    ]) {
+      test(field, () async {
+        await reachExisting();
+        fake.sendFailure = InvalidRequestFailure({
+          field: ['Refused.'],
+        });
+        await controller().send();
+
+        expect(flow().step, step);
+        expect(flow().failure, isA<InvalidRequestFailure>());
+        expect(flow().draft.photos, hasLength(1));
+        expect(flow().isSending, isFalse);
+      });
+    }
+
+    test('a refused category is read again from the server', () async {
+      container.listen(categoriesProvider, (_, _) {});
+      await container.read(categoriesProvider.future);
+      await reachExisting();
+      fake.sendFailure = const InvalidRequestFailure({
+        'category': ['Refused.'],
+      });
+      await controller().send();
+      await container.read(categoriesProvider.future);
+
+      expect(fake.calls.where((call) => call == 'categories'), hasLength(2));
+    });
+
+    test('too many reports: says until when', () async {
+      final now = DateTime(2026, 12, 31, 12);
+      await reachExisting();
+      fake.sendFailure = const TooManyRequestsFailure(
+        retryAfter: Duration(minutes: 3),
+      );
+      await withClock(Clock.fixed(now), () => controller().send());
+      controller().changeDetails(description: 'Hole');
+
+      expect(flow().waitUntil, now.add(const Duration(minutes: 3)));
+    });
+
+    test('a session that ends on the way is not an error here', () async {
+      await reachExisting();
+      fake.sendFailure = const UnauthorizedFailure();
+      await controller().send();
+
+      expect(flow().failure, isNull);
+      expect(flow().step, ReportStep.submit);
     });
   });
 

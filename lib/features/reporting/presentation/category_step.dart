@@ -6,9 +6,11 @@ import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/design/widgets/category_icon.dart';
+import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/reporting/application/categories.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
+import 'package:salam/features/reporting/presentation/flow_failure_text.dart';
 import 'package:salam/features/reporting/presentation/step_page.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 import 'package:salam/l10n/language.dart';
@@ -22,35 +24,41 @@ class CategoryStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final failure = ref.watch(
+      reportFlowProvider.select((flow) => flow.failure),
+    );
 
     return StepPage(
       step: ReportStep.category,
       title: l10n.categoryTitle,
       icon: Icons.category_outlined,
       onLeave: onLeave,
-      children: switch (ref.watch(categoriesProvider)) {
-        AsyncValue(isLoading: true) => const [LoadingCards()],
-        AsyncValue(:final value?) => [
-          for (final (title, isRoad) in [
-            (l10n.groupRoad, true),
-            (l10n.groupOther, false),
-          ])
-            _Group(
-              title: title,
-              categories: [
-                for (final category in value)
-                  if ((category.group == CategoryGroup.road) == isRoad)
-                    category,
-              ],
+      children: [
+        if (failure != null) Notice.error(l10n.flowFailure(failure)),
+        ...switch (ref.watch(categoriesProvider)) {
+          AsyncValue(isLoading: true) => const [LoadingCards()],
+          AsyncValue(:final value?) => [
+            for (final (title, isRoad) in [
+              (l10n.groupRoad, true),
+              (l10n.groupOther, false),
+            ])
+              _Group(
+                title: title,
+                categories: [
+                  for (final category in value)
+                    if ((category.group == CategoryGroup.road) == isRoad)
+                      category,
+                ],
+              ),
+          ],
+          AsyncValue(:final error) => [
+            ErrorView(
+              error: error!,
+              onRetry: () => ref.invalidate(categoriesProvider),
             ),
-        ],
-        AsyncValue(:final error) => [
-          ErrorView(
-            error: error!,
-            onRetry: () => ref.invalidate(categoriesProvider),
-          ),
-        ],
-      },
+          ],
+        },
+      ],
     );
   }
 }

@@ -6,11 +6,13 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
+import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/location_service.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
+import 'package:salam/features/reporting/presentation/flow_failure_text.dart';
 import 'package:salam/features/reporting/presentation/step_page.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
@@ -107,6 +109,9 @@ class _LocationStepState extends ConsumerState<LocationStep> {
     final l10n = AppLocalizations.of(context);
     final position = _position;
     final problem = _problem;
+    final failure = ref.watch(
+      reportFlowProvider.select((flow) => flow.failure),
+    );
 
     return StepScaffold(
       step: ReportStep.location,
@@ -165,6 +170,8 @@ class _LocationStepState extends ConsumerState<LocationStep> {
                 child: Column(
                   spacing: AppSpacing.space16,
                   children: [
+                    if (failure != null)
+                      Notice.error(l10n.flowFailure(failure)),
                     Semantics(
                       liveRegion: true,
                       child: _Status(

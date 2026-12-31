@@ -139,5 +139,10 @@
   "sending": "Envoi en cours…",
   "sendingPart": "Envoi en cours… {percent} %",
   "sendingCheck": "Vérification des photos…",
-  "actionStop": "Arrêter l'envoi"
+  "actionStop": "Arrêter l'envoi",
+  "errorPhotoRefused": "Le serveur a refusé une photo. Reprenez-la, puis envoyez.",
+  "errorCategoryRefused": "Cette catégorie n'est plus disponible. Choisissez-en une autre.",
+  "errorPlaceRefused": "Le serveur a refusé cet endroit. Déplacez l'épingle, puis confirmez.",
+  "errorTextRefused": "Le serveur a refusé la description ou le point de repère. Modifiez le texte, puis envoyez.",
+  "sendAgainIsSafe": "Votre signalement est conservé, et il n'est jamais envoyé deux fois."
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
@@ -8,6 +9,7 @@ import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/data/user.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/data/nearby_repository.dart';
+import 'package:salam/features/reporting/application/categories.dart';
 import 'package:salam/features/reporting/data/photo_camera.dart';
 import 'package:salam/features/reporting/data/photo_folder.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
@@ -61,6 +63,7 @@ class ReportFlow {
     this.busyReport,
     this.progress,
     this.failure,
+    this.waitUntil,
   });
 
   final ReportDraft draft;
@@ -83,6 +86,9 @@ class ReportFlow {
   /// [PhotoFailure].
   final Exception? failure;
 
+  /// When the server accepts a report again, after too many of them.
+  final DateTime? waitUntil;
+
   bool get isSending => progress != null;
 
   /// A new state after an action. What was only true during the last action
@@ -94,6 +100,7 @@ class ReportFlow {
     String? busyReport,
     double? progress,
     Exception? failure,
+    DateTime? waitUntil,
   }) => ReportFlow(
     draft: draft ?? this.draft,
     step: step ?? this.step,
@@ -103,13 +110,24 @@ class ReportFlow {
     busyReport: busyReport,
     progress: progress,
     failure: failure,
+    waitUntil: waitUntil ?? this.waitUntil,
   );
 
-  ReportFlow withFound(List<NearbyReport>? found) =>
-      ReportFlow(draft: draft, step: step, found: found, failure: failure);
+  ReportFlow withFound(List<NearbyReport>? found) => ReportFlow(
+    draft: draft,
+    step: step,
+    found: found,
+    failure: failure,
+    waitUntil: waitUntil,
+  );
 
-  ReportFlow withEnd(FlowEnd? end) =>
-      ReportFlow(draft: draft, step: step, found: found, end: end);
+  ReportFlow withEnd(FlowEnd? end) => ReportFlow(
+    draft: draft,
+    step: step,
+    found: found,
+    end: end,
+    waitUntil: waitUntil,
+  );
 }
 
 final reportFlowProvider = NotifierProvider<ReportFlowController, ReportFlow>(
@@ -339,7 +357,33 @@ class ReportFlowController extends Notifier<ReportFlow> {
       state = state.withEnd(ReportSent(report));
       await _folder.delete(draft.photos);
     } on ApiFailure catch (failure) {
-      if (_isStill(draft.clientRef)) state = state.next(failure: failure);
+      if (_isStill(draft.clientRef)) _handleRefusal(failure);
+    }
+  }
+
+  /// Keeps the draft, and goes to the step that can solve the problem.
+  void _handleRefusal(ApiFailure failure) {
+    switch (failure) {
+      // The user stopped it, or has to sign in again. Both know why.
+      case CancelledFailure() || UnauthorizedFailure():
+        state = state.next();
+      case TooManyRequestsFailure(:final retryAfter?):
+        state = state.next(waitUntil: clock.now().add(retryAfter));
+      case InvalidRequestFailure():
+        // Someone may have just disabled the category.
+        if (failure.concerns('category')) ref.invalidate(categoriesProvider);
+        state = state.next(
+          failure: failure,
+          step: failure.concerns('photos')
+              ? ReportStep.capture
+              : failure.concerns('category')
+              ? ReportStep.category
+              : failure.concerns('latitude') || failure.concerns('longitude')
+              ? ReportStep.location
+              : ReportStep.submit,
+        );
+      default:
+        state = state.next(failure: failure);
     }
   }
 

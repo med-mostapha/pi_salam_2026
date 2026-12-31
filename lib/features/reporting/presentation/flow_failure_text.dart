@@ -10,6 +10,15 @@ extension FlowFailureText on AppLocalizations {
     CameraFailure() => errorCamera,
     PhotoFailure() => errorPhoto,
     ConflictFailure() || NotFoundFailure() => errorReportChanged,
+    InvalidRequestFailure() when error.concerns('photos') => errorPhotoRefused,
+    InvalidRequestFailure() when error.concerns('category') =>
+      errorCategoryRefused,
+    InvalidRequestFailure()
+        when error.concerns('latitude') || error.concerns('longitude') =>
+      errorPlaceRefused,
+    InvalidRequestFailure()
+        when error.concerns('description') || error.concerns('address') =>
+      errorTextRefused,
     _ => failure(error),
   };
 }

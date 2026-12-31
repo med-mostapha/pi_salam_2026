@@ -939,6 +939,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop'**
   String get actionStop;
+
+  /// On the first step, after the server refused a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused a photo. Take it again, then send.'**
+  String get errorPhotoRefused;
+
+  /// On the choice of a category, after the server refused it.
+  ///
+  /// In en, this message translates to:
+  /// **'This category is no longer available. Choose another one.'**
+  String get errorCategoryRefused;
+
+  /// On the second step, after the server refused the place.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this place. Move the pin, then confirm.'**
+  String get errorPlaceRefused;
+
+  /// On the last step, after the server refused a text.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused the description or the landmark. Change the text, then send.'**
+  String get errorTextRefused;
+
+  /// After the reason why a report was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is kept, and it is never sent twice.'**
+  String get sendAgainIsSafe;
 }
 
 class _AppLocalizationsDelegate

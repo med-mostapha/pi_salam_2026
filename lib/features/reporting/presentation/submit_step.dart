@@ -2,11 +2,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/design/widgets/category_icon.dart';
+import 'package:salam/design/widgets/countdown.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_fields.dart';
@@ -105,7 +107,12 @@ class _SubmitStepState extends ConsumerState<SubmitStep> {
               : (isOn) => controller.changeDetails(peopleInDanger: isOn),
         ),
         Notice.info(l10n.submitVisibility),
-        if (failure != null) Notice.error(l10n.flowFailure(failure)),
+        if (failure != null)
+          Notice.error(switch (failure) {
+            NetworkFailure() || TimeoutFailure() || ServerFailure() =>
+              '${l10n.flowFailure(failure)} ${l10n.sendAgainIsSafe}',
+            _ => l10n.flowFailure(failure),
+          }),
         if (flow.progress case final progress?) ...[
           _Progress(progress),
           SalamButton.secondary(
@@ -113,10 +120,23 @@ class _SubmitStepState extends ConsumerState<SubmitStep> {
             onPressed: controller.stopSending,
           ),
         ] else
-          SalamButton.primary(
-            label: l10n.actionSendReport,
-            icon: Icons.send_outlined,
-            onPressed: _send,
+          Countdown(
+            until: flow.waitUntil,
+            builder: (context, left) => Column(
+              spacing: AppSpacing.space24,
+              children: [
+                if (left != null)
+                  Notice.error(
+                    l10n.waitBeforeTry(left),
+                    spokenMessage: l10n.errorTooManyRequests,
+                  ),
+                SalamButton.primary(
+                  label: l10n.actionSendReport,
+                  icon: Icons.send_outlined,
+                  onPressed: left == null ? _send : null,
+                ),
+              ],
+            ),
           ),
       ],
     );

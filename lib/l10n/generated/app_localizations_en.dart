@@ -481,4 +481,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionStop => 'Stop';
+
+  @override
+  String get errorPhotoRefused =>
+      'The server refused a photo. Take it again, then send.';
+
+  @override
+  String get errorCategoryRefused =>
+      'This category is no longer available. Choose another one.';
+
+  @override
+  String get errorPlaceRefused =>
+      'The server refused this place. Move the pin, then confirm.';
+
+  @override
+  String get errorTextRefused =>
+      'The server refused the description or the landmark. Change the text, then send.';
+
+  @override
+  String get sendAgainIsSafe =>
+      'Your report is kept, and it is never sent twice.';
 }
