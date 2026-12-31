@@ -4,13 +4,19 @@ import 'package:flutter/foundation.dart';
 ///
 /// README.md lists the keys.
 class AppConfig {
-  const AppConfig._({required this.apiBaseUrl});
+  const AppConfig._({required this.apiBaseUrl, required this.mapTileUrl});
+
+  /// The public server of OpenStreetMap. For development only: it gives no
+  /// guarantee, and can refuse an app.
+  static const _developmentTiles =
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   /// Reads the settings of this build.
   ///
   /// Throws an [AppConfigException] when one is missing or wrong.
   factory AppConfig.fromEnvironment() => AppConfig.parse(
     apiBaseUrl: const String.fromEnvironment('API_BASE_URL'),
+    mapTileUrl: const String.fromEnvironment('MAP_TILE_URL'),
     isRelease: kReleaseMode,
   );
 
@@ -18,6 +24,7 @@ class AppConfig {
   factory AppConfig.parse({
     required String apiBaseUrl,
     required bool isRelease,
+    String mapTileUrl = '',
   }) {
     final value = apiBaseUrl.trim();
     if (value.isEmpty) {
@@ -56,11 +63,28 @@ class AppConfig {
       );
     }
 
-    return AppConfig._(apiBaseUrl: uri.origin);
+    final tiles = mapTileUrl.trim();
+    final isTileAddress =
+        tiles.startsWith('https://') &&
+        ['{z}', '{x}', '{y}'].every(tiles.contains);
+    if (tiles.isNotEmpty && !isTileAddress) {
+      throw AppConfigException(
+        'MAP_TILE_URL must start with https:// and contain {z}, {x} and {y}, '
+        'not "$mapTileUrl".',
+      );
+    }
+
+    return AppConfig._(
+      apiBaseUrl: uri.origin,
+      mapTileUrl: tiles.isEmpty ? _developmentTiles : tiles,
+    );
   }
 
   /// Scheme, host and port of the server, without a final slash.
   final String apiBaseUrl;
+
+  /// Where the images of the map come from, with `{z}`, `{x}` and `{y}`.
+  final String mapTileUrl;
 }
 
 /// A setting is missing or wrong. The message is for developers.

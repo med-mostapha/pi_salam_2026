@@ -68,7 +68,13 @@ void main() {
     expect(title('New report'), findsOneWidget);
     expect(find.byType(BottomBar), findsNothing);
 
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(title('Map'), findsOneWidget);
+
+    await tester.tap(tab('Report'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(title('Map'), findsOneWidget);
   });

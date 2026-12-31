@@ -11,6 +11,7 @@ import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/design/theme/app_theme.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 import 'package:salam/l10n/language.dart';
 import 'package:salam/l10n/localizations_delegates.dart';
@@ -62,6 +63,16 @@ class _SalamAppState extends ConsumerState<SalamApp> {
     super.initState();
     // The app opens at once with the saved profile, then checks it.
     unawaited(ref.read(sessionProvider.notifier).reload());
+    unawaited(_recoverPhoto());
+  }
+
+  /// Phones with little memory can close the app behind the camera. The photo
+  /// then waits for the next start.
+  Future<void> _recoverPhoto() async {
+    final isFound = await ref.read(reportFlowProvider.notifier).recoverPhoto();
+    if (isFound && mounted) {
+      unawaited(ref.read(routerProvider).push(AppRoutes.newReport));
+    }
   }
 
   @override

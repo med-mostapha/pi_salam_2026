@@ -585,6 +585,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get actionCancel;
+
+  /// Above the title of each step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} of {count}'**
+  String stepOf(int number, int count);
+
+  /// Button that leaves the new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionLeave;
+
+  /// Title of the first step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the problem'**
+  String get captureTitle;
+
+  /// Below the title, before the first photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a clear photo, from a safe place. You can add up to {max}.'**
+  String captureText(int max);
+
+  /// Below the photos of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos: {count} of {max}'**
+  String photoCount(int count, int max);
+
+  /// Title of the choices for one photo, also read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number} of {count}'**
+  String photoNumber(int number, int count);
+
+  /// Button that opens the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get actionTakePhoto;
+
+  /// Button that opens the camera for one more photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get actionAddPhoto;
+
+  /// Choice that replaces a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it again'**
+  String get actionRetakePhoto;
+
+  /// Choice that removes a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get actionRemovePhoto;
+
+  /// The phone has no camera, or it is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not be opened.'**
+  String get errorCamera;
+
+  /// The phone could not read or save the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo could not be used. Take it again.'**
+  String get errorPhoto;
+
+  /// Another person changed a report while the user was confirming it.
+  ///
+  /// In en, this message translates to:
+  /// **'This report has just changed. Here is the current list.'**
+  String get errorReportChanged;
+
+  /// Title of the choice of a category.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the problem?'**
+  String get categoryTitle;
+
+  /// Above the categories about the road itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Road damage'**
+  String get groupRoad;
+
+  /// Above the other categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Other problems'**
+  String get groupOther;
+
+  /// On every map. The license of the map asks for it.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get mapAuthors;
+
+  /// Title of the second step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the problem?'**
+  String get locationTitle;
+
+  /// Below the map while the phone looks for its position.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for your position…'**
+  String get locationSearching;
+
+  /// Below the map when the phone knows where it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position is known within {meters} m. If the problem is not under the pin, move the map.'**
+  String locationFound(int meters);
+
+  /// Below the map when the position is not precise.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position is only known within {meters} m. Move the map to put the pin on the problem.'**
+  String locationInaccurate(int meters);
+
+  /// Below the map after the user moved it.
+  ///
+  /// In en, this message translates to:
+  /// **'The pin shows the place you chose.'**
+  String get locationChosen;
+
+  /// Below the map when the phone does not look for its position.
+  ///
+  /// In en, this message translates to:
+  /// **'The location of your phone is turned off. Turn it on, or move the map to the problem.'**
+  String get locationOff;
+
+  /// Below the map when the user refused the permission.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may not see your position. Allow it, or move the map to the problem.'**
+  String get locationRefused;
+
+  /// Below the map when the phone finds no position in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Try again outside, or move the map to the problem.'**
+  String get locationNotFound;
+
+  /// Button on the map that looks for the phone again.
+  ///
+  /// In en, this message translates to:
+  /// **'My position'**
+  String get actionMyPosition;
+
+  /// Button that opens the settings of the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the settings'**
+  String get actionOpenSettings;
+
+  /// Button that asks for the permission again.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get actionAllow;
+
+  /// Button of the second step.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this place'**
+  String get actionConfirmPlace;
+
+  /// Title of the third step while it searches.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the same problem nearby…'**
+  String get existingSearching;
+
+  /// Title of the third step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it already reported?'**
+  String get existingTitle;
+
+  /// Below the title of the third step.
+  ///
+  /// In en, this message translates to:
+  /// **'The same kind of problem was reported nearby. If it is this one, confirm it: that helps more than a second report.'**
+  String get existingText;
+
+  /// On the card of a report nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m away, reported on {date}'**
+  String reportDistance(int meters, String date);
+
+  /// On the card of a report that no operator has read yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Its text and photo will appear once it has been verified.'**
+  String get reportNotVerified;
+
+  /// On the card of a report nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirmed by 1 person} other{Confirmed by {count} people}}'**
+  String reportConfirmations(int count);
+
+  /// On the card of the user's own report.
+  ///
+  /// In en, this message translates to:
+  /// **'You sent this report.'**
+  String get reportIsMine;
+
+  /// On the card of a report that the user confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already confirmed it.'**
+  String get reportIsConfirmed;
+
+  /// Read aloud for the photo of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the report'**
+  String get reportPhoto;
+
+  /// Button that confirms a report nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'It is this one'**
+  String get actionSameProblem;
+
+  /// Button that goes on with a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine is different'**
+  String get actionDifferent;
+
+  /// Button that leaves the last page of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
+  /// Button that takes a confirmation back.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// Title after a report nearby was confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for confirming'**
+  String get thanksTitle;
+
+  /// Text after a report nearby was confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your confirmation helps to show how important the problem is. Your photo was not sent, and you will not receive news of this report.'**
+  String get thanksText;
+
+  /// Text when the user had confirmed the report before.
+  ///
+  /// In en, this message translates to:
+  /// **'You had already confirmed this report, so nothing new was sent.'**
+  String get thanksAgainText;
+
+  /// Title when the report nearby is the user's own.
+  ///
+  /// In en, this message translates to:
+  /// **'You already reported it'**
+  String get thanksMineTitle;
+
+  /// Text when the report nearby is the user's own.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first report is still open, so nothing new was sent.'**
+  String get thanksMineText;
+
+  /// The server refuses to take a confirmation back.
+  ///
+  /// In en, this message translates to:
+  /// **'This report has changed, so your confirmation can no longer be undone.'**
+  String get errorUndo;
+
+  /// Title of the last step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and send'**
+  String get submitTitle;
+
+  /// Read aloud for the small map of the last step.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the place you chose'**
+  String get submitMap;
+
+  /// Label of a text that helps to find the place.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark (optional)'**
+  String get fieldLandmark;
+
+  /// Example inside the landmark field.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the market, for example'**
+  String get fieldLandmarkHint;
+
+  /// Switch of the last step.
+  ///
+  /// In en, this message translates to:
+  /// **'People are in danger'**
+  String get fieldDanger;
+
+  /// Below the switch about danger.
+  ///
+  /// In en, this message translates to:
+  /// **'The report is handled with a higher priority.'**
+  String get fieldDangerHint;
+
+  /// Above the button that sends a report.
+  ///
+  /// In en, this message translates to:
+  /// **'After it has been verified, people nearby can see the photo and the description.'**
+  String get submitVisibility;
+
+  /// Read aloud while a report is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get sending;
+
+  /// While a report is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending… {percent}%'**
+  String sendingPart(int percent);
+
+  /// After everything is sent, before the server answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the photos…'**
+  String get sendingCheck;
+
+  /// Button that stops the sending of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get actionStop;
+
+  /// On the first step, after the server refused a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused a photo. Take it again, then send.'**
+  String get errorPhotoRefused;
+
+  /// On the choice of a category, after the server refused it.
+  ///
+  /// In en, this message translates to:
+  /// **'This category is no longer available. Choose another one.'**
+  String get errorCategoryRefused;
+
+  /// On the second step, after the server refused the place.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this place. Move the pin, then confirm.'**
+  String get errorPlaceRefused;
+
+  /// On the last step, after the server refused a text.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused the description or the landmark. Change the text, then send.'**
+  String get errorTextRefused;
+
+  /// After the reason why a report was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is kept, and it is never sent twice.'**
+  String get sendAgainIsSafe;
+
+  /// Title after a report was received by the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent'**
+  String get receiptTitle;
+
+  /// Above the reference of the report, such as BLG-7K2M9QXA.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get receiptReference;
+
+  /// Text after a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. An operator will check it.'**
+  String get receiptText;
+
+  /// Text when the server joined the report to another one.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. The same problem had already been reported here, so both reports are now handled together. Yours keeps its own reference.'**
+  String get receiptGrouped;
+
+  /// Text when an earlier try had reached the server.
+  ///
+  /// In en, this message translates to:
+  /// **'It had already arrived at the first try. Changes made after that were not added.'**
+  String get receiptAlready;
+
+  /// Question before leaving a report that was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this report?'**
+  String get leaveTitle;
+
+  /// Below the question before leaving a report.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not sent. Its photos and text will be deleted.'**
+  String get leaveText;
+
+  /// Button that leaves a report and deletes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the report'**
+  String get actionDeleteReport;
+
+  /// Read aloud for the map of the second step.
+  ///
+  /// In en, this message translates to:
+  /// **'Map. Move it to change the place under the pin.'**
+  String get mapLabel;
+
+  /// In place of the map, above the button Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'The map cannot be shown. Check your internet connection.'**
+  String get mapMissing;
+
+  /// In place of the small map of the last step.
+  ///
+  /// In en, this message translates to:
+  /// **'The map cannot be shown, but the place is saved.'**
+  String get mapMissingSmall;
+
+  /// On the second step, when the map is missing and the phone knows its position.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position will be sent as the place of the problem, within {meters} m. Stand next to it, and add a landmark in the last step.'**
+  String locationWithoutMap(Object meters);
+
+  /// On the second step, when the map is missing and the place was confirmed before.
+  ///
+  /// In en, this message translates to:
+  /// **'The place you chose before is kept.'**
+  String get locationKept;
+
+  /// On the second step, when the map is missing and no position is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Without the map, the place cannot be chosen by hand. Use your position, or show the map again.'**
+  String get locationMissing;
+
+  /// As locationOff, when the map is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The location of your phone is turned off. Turn it on to give the place of the problem.'**
+  String get locationOffNoMap;
+
+  /// As locationRefused, when the map is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may not see your position. Allow it to give the place of the problem.'**
+  String get locationRefusedNoMap;
+
+  /// As locationNotFound, when the map is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Go outside, then try again.'**
+  String get locationNotFoundNoMap;
 }
 
 class _AppLocalizationsDelegate

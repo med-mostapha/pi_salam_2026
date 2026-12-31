@@ -271,4 +271,301 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionCancel => 'Annuler';
+
+  @override
+  String stepOf(int number, int count) {
+    return 'Étape $number sur $count';
+  }
+
+  @override
+  String get actionLeave => 'Fermer';
+
+  @override
+  String get captureTitle => 'Photo du problème';
+
+  @override
+  String captureText(int max) {
+    return 'Prenez une photo nette, depuis un endroit sûr. Vous pouvez en ajouter jusqu\'à $max.';
+  }
+
+  @override
+  String photoCount(int count, int max) {
+    return 'Photos : $count sur $max';
+  }
+
+  @override
+  String photoNumber(int number, int count) {
+    return 'Photo $number sur $count';
+  }
+
+  @override
+  String get actionTakePhoto => 'Prendre une photo';
+
+  @override
+  String get actionAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get actionRetakePhoto => 'Reprendre la photo';
+
+  @override
+  String get actionRemovePhoto => 'Supprimer';
+
+  @override
+  String get errorCamera => 'L\'appareil photo n\'a pas pu s\'ouvrir.';
+
+  @override
+  String get errorPhoto => 'Cette photo est inutilisable. Reprenez-la.';
+
+  @override
+  String get errorReportChanged =>
+      'Ce signalement vient de changer. Voici la liste à jour.';
+
+  @override
+  String get categoryTitle => 'Quel est le problème ?';
+
+  @override
+  String get groupRoad => 'Dégâts sur la route';
+
+  @override
+  String get groupOther => 'Autres problèmes';
+
+  @override
+  String get mapAuthors => '© Contributeurs d\'OpenStreetMap';
+
+  @override
+  String get locationTitle => 'Où est le problème ?';
+
+  @override
+  String get locationSearching => 'Recherche de votre position…';
+
+  @override
+  String locationFound(int meters) {
+    return 'Votre position est connue à $meters m près. Si le problème n\'est pas sous l\'épingle, déplacez la carte.';
+  }
+
+  @override
+  String locationInaccurate(int meters) {
+    return 'Votre position n\'est connue qu\'à $meters m près. Déplacez la carte pour mettre l\'épingle sur le problème.';
+  }
+
+  @override
+  String get locationChosen =>
+      'L\'épingle montre l\'endroit que vous avez choisi.';
+
+  @override
+  String get locationOff =>
+      'La localisation de votre téléphone est désactivée. Activez-la, ou déplacez la carte jusqu\'au problème.';
+
+  @override
+  String get locationRefused =>
+      'L\'application n\'a pas accès à votre position. Autorisez-la, ou déplacez la carte jusqu\'au problème.';
+
+  @override
+  String get locationNotFound =>
+      'Votre position n\'a pas été trouvée. Réessayez dehors, ou déplacez la carte jusqu\'au problème.';
+
+  @override
+  String get actionMyPosition => 'Ma position';
+
+  @override
+  String get actionOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get actionAllow => 'Autoriser';
+
+  @override
+  String get actionConfirmPlace => 'Confirmer cet endroit';
+
+  @override
+  String get existingSearching => 'Recherche du même problème à proximité…';
+
+  @override
+  String get existingTitle => 'Est-ce déjà signalé ?';
+
+  @override
+  String get existingText =>
+      'Un problème du même type a été signalé à proximité. Si c\'est celui-ci, confirmez-le : c\'est plus utile qu\'un second signalement.';
+
+  @override
+  String reportDistance(int meters, String date) {
+    return 'À $meters m, signalé le $date';
+  }
+
+  @override
+  String get reportNotVerified =>
+      'Son texte et sa photo apparaîtront une fois le signalement vérifié.';
+
+  @override
+  String reportConfirmations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmé par $count personnes',
+      one: 'Confirmé par $count personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportIsMine => 'Vous avez envoyé ce signalement.';
+
+  @override
+  String get reportIsConfirmed => 'Vous l\'avez déjà confirmé.';
+
+  @override
+  String get reportPhoto => 'Photo du signalement';
+
+  @override
+  String get actionSameProblem => 'C\'est celui-ci';
+
+  @override
+  String get actionDifferent => 'Le mien est différent';
+
+  @override
+  String get actionDone => 'Terminé';
+
+  @override
+  String get actionUndo => 'Annuler ma confirmation';
+
+  @override
+  String get thanksTitle => 'Merci pour votre confirmation';
+
+  @override
+  String get thanksText =>
+      'Votre confirmation aide à montrer l\'importance du problème. Votre photo n\'a pas été envoyée, et vous ne recevrez pas de nouvelles de ce signalement.';
+
+  @override
+  String get thanksAgainText =>
+      'Vous aviez déjà confirmé ce signalement : rien de nouveau n\'a été envoyé.';
+
+  @override
+  String get thanksMineTitle => 'Vous l\'avez déjà signalé';
+
+  @override
+  String get thanksMineText =>
+      'Votre premier signalement est toujours ouvert : rien de nouveau n\'a été envoyé.';
+
+  @override
+  String get errorUndo =>
+      'Ce signalement a changé : votre confirmation ne peut plus être annulée.';
+
+  @override
+  String get submitTitle => 'Vérifier et envoyer';
+
+  @override
+  String get submitMap => 'Carte de l\'endroit choisi';
+
+  @override
+  String get fieldLandmark => 'Point de repère (facultatif)';
+
+  @override
+  String get fieldLandmarkHint => 'Près du marché, par exemple';
+
+  @override
+  String get fieldDanger => 'Des personnes sont en danger';
+
+  @override
+  String get fieldDangerHint =>
+      'Le signalement est traité avec une priorité plus élevée.';
+
+  @override
+  String get submitVisibility =>
+      'Une fois le signalement vérifié, les personnes à proximité peuvent voir la photo et la description.';
+
+  @override
+  String get sending => 'Envoi en cours…';
+
+  @override
+  String sendingPart(int percent) {
+    return 'Envoi en cours… $percent %';
+  }
+
+  @override
+  String get sendingCheck => 'Vérification des photos…';
+
+  @override
+  String get actionStop => 'Arrêter l\'envoi';
+
+  @override
+  String get errorPhotoRefused =>
+      'Le serveur a refusé une photo. Reprenez-la, puis envoyez.';
+
+  @override
+  String get errorCategoryRefused =>
+      'Cette catégorie n\'est plus disponible. Choisissez-en une autre.';
+
+  @override
+  String get errorPlaceRefused =>
+      'Le serveur a refusé cet endroit. Déplacez l\'épingle, puis confirmez.';
+
+  @override
+  String get errorTextRefused =>
+      'Le serveur a refusé la description ou le point de repère. Modifiez le texte, puis envoyez.';
+
+  @override
+  String get sendAgainIsSafe =>
+      'Votre signalement est conservé, et il n\'est jamais envoyé deux fois.';
+
+  @override
+  String get receiptTitle => 'Signalement envoyé';
+
+  @override
+  String get receiptReference => 'Référence';
+
+  @override
+  String get receiptText => 'Merci. Un opérateur va le vérifier.';
+
+  @override
+  String get receiptGrouped =>
+      'Merci. Le même problème avait déjà été signalé ici : les deux signalements sont maintenant traités ensemble. Le vôtre garde sa propre référence.';
+
+  @override
+  String get receiptAlready =>
+      'Il était déjà arrivé au premier essai. Les modifications faites ensuite n\'ont pas été ajoutées.';
+
+  @override
+  String get leaveTitle => 'Supprimer ce signalement ?';
+
+  @override
+  String get leaveText =>
+      'Il n\'a pas été envoyé. Ses photos et son texte seront supprimés.';
+
+  @override
+  String get actionDeleteReport => 'Supprimer le signalement';
+
+  @override
+  String get mapLabel =>
+      'Carte. Déplacez-la pour changer l\'endroit sous l\'épingle.';
+
+  @override
+  String get mapMissing =>
+      'La carte ne peut pas s\'afficher. Vérifiez votre connexion Internet.';
+
+  @override
+  String get mapMissingSmall =>
+      'La carte ne peut pas s\'afficher, mais l\'endroit est enregistré.';
+
+  @override
+  String locationWithoutMap(Object meters) {
+    return 'Votre position sera envoyée comme lieu du problème, à $meters m près. Placez-vous à côté, et ajoutez un point de repère à la dernière étape.';
+  }
+
+  @override
+  String get locationKept => 'L\'endroit que vous aviez choisi est conservé.';
+
+  @override
+  String get locationMissing =>
+      'Sans la carte, l\'endroit ne peut pas être choisi à la main. Utilisez votre position, ou affichez à nouveau la carte.';
+
+  @override
+  String get locationOffNoMap =>
+      'La localisation de votre téléphone est désactivée. Activez-la pour indiquer le lieu du problème.';
+
+  @override
+  String get locationRefusedNoMap =>
+      'L\'application n\'a pas accès à votre position. Autorisez-la pour indiquer le lieu du problème.';
+
+  @override
+  String get locationNotFoundNoMap =>
+      'Votre position n\'a pas été trouvée. Allez dehors, puis réessayez.';
 }

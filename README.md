@@ -19,6 +19,7 @@ API_BASE_URL=http://localhost:8000
 | Key | Value |
 |---|---|
 | `API_BASE_URL` | Address of the server, without a path such as `/api/v1`. A release build accepts `https://` only |
+| `MAP_TILE_URL` | Optional. Address of the map images, with `{z}`, `{x}` and `{y}`. Without it, the app uses the public OpenStreetMap server, which is for development only. The app gives its ID, `mr.salam.app`, to the map server |
 
 The address depends on where the app runs:
 

@@ -353,5 +353,389 @@
   "actionCancel": "Cancel",
   "@actionCancel": {
     "description": "Button that closes a question without doing anything"
+  },
+  "stepOf": "Step {number} of {count}",
+  "@stepOf": {
+    "description": "Above the title of each step of a new report.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionLeave": "Close",
+  "@actionLeave": {
+    "description": "Button that leaves the new report."
+  },
+  "captureTitle": "Photo of the problem",
+  "@captureTitle": {
+    "description": "Title of the first step of a new report."
+  },
+  "captureText": "Take a clear photo, from a safe place. You can add up to {max}.",
+  "@captureText": {
+    "description": "Below the title, before the first photo.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "photoCount": "Photos: {count} of {max}",
+  "@photoCount": {
+    "description": "Below the photos of a new report.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "photoNumber": "Photo {number} of {count}",
+  "@photoNumber": {
+    "description": "Title of the choices for one photo, also read aloud.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionTakePhoto": "Take a photo",
+  "@actionTakePhoto": {
+    "description": "Button that opens the camera."
+  },
+  "actionAddPhoto": "Add a photo",
+  "@actionAddPhoto": {
+    "description": "Button that opens the camera for one more photo."
+  },
+  "actionRetakePhoto": "Take it again",
+  "@actionRetakePhoto": {
+    "description": "Choice that replaces a photo."
+  },
+  "actionRemovePhoto": "Remove",
+  "@actionRemovePhoto": {
+    "description": "Choice that removes a photo."
+  },
+  "errorCamera": "The camera could not be opened.",
+  "@errorCamera": {
+    "description": "The phone has no camera, or it is refused."
+  },
+  "errorPhoto": "This photo could not be used. Take it again.",
+  "@errorPhoto": {
+    "description": "The phone could not read or save the photo."
+  },
+  "errorReportChanged": "This report has just changed. Here is the current list.",
+  "@errorReportChanged": {
+    "description": "Another person changed a report while the user was confirming it."
+  },
+  "categoryTitle": "What is the problem?",
+  "@categoryTitle": {
+    "description": "Title of the choice of a category."
+  },
+  "groupRoad": "Road damage",
+  "@groupRoad": {
+    "description": "Above the categories about the road itself."
+  },
+  "groupOther": "Other problems",
+  "@groupOther": {
+    "description": "Above the other categories."
+  },
+  "mapAuthors": "© OpenStreetMap contributors",
+  "@mapAuthors": {
+    "description": "On every map. The license of the map asks for it."
+  },
+  "locationTitle": "Where is the problem?",
+  "@locationTitle": {
+    "description": "Title of the second step of a new report."
+  },
+  "locationSearching": "Looking for your position…",
+  "@locationSearching": {
+    "description": "Below the map while the phone looks for its position."
+  },
+  "locationFound": "Your position is known within {meters} m. If the problem is not under the pin, move the map.",
+  "@locationFound": {
+    "description": "Below the map when the phone knows where it is.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "locationInaccurate": "Your position is only known within {meters} m. Move the map to put the pin on the problem.",
+  "@locationInaccurate": {
+    "description": "Below the map when the position is not precise.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "locationChosen": "The pin shows the place you chose.",
+  "@locationChosen": {
+    "description": "Below the map after the user moved it."
+  },
+  "locationOff": "The location of your phone is turned off. Turn it on, or move the map to the problem.",
+  "@locationOff": {
+    "description": "Below the map when the phone does not look for its position."
+  },
+  "locationRefused": "The app may not see your position. Allow it, or move the map to the problem.",
+  "@locationRefused": {
+    "description": "Below the map when the user refused the permission."
+  },
+  "locationNotFound": "Your position was not found. Try again outside, or move the map to the problem.",
+  "@locationNotFound": {
+    "description": "Below the map when the phone finds no position in time."
+  },
+  "actionMyPosition": "My position",
+  "@actionMyPosition": {
+    "description": "Button on the map that looks for the phone again."
+  },
+  "actionOpenSettings": "Open the settings",
+  "@actionOpenSettings": {
+    "description": "Button that opens the settings of the phone."
+  },
+  "actionAllow": "Allow",
+  "@actionAllow": {
+    "description": "Button that asks for the permission again."
+  },
+  "actionConfirmPlace": "Confirm this place",
+  "@actionConfirmPlace": {
+    "description": "Button of the second step."
+  },
+  "existingSearching": "Looking for the same problem nearby…",
+  "@existingSearching": {
+    "description": "Title of the third step while it searches."
+  },
+  "existingTitle": "Is it already reported?",
+  "@existingTitle": {
+    "description": "Title of the third step of a new report."
+  },
+  "existingText": "The same kind of problem was reported nearby. If it is this one, confirm it: that helps more than a second report.",
+  "@existingText": {
+    "description": "Below the title of the third step."
+  },
+  "reportDistance": "{meters} m away, reported on {date}",
+  "@reportDistance": {
+    "description": "On the card of a report nearby.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNotVerified": "Its text and photo will appear once it has been verified.",
+  "@reportNotVerified": {
+    "description": "On the card of a report that no operator has read yet."
+  },
+  "reportConfirmations": "{count, plural, one{Confirmed by 1 person} other{Confirmed by {count} people}}",
+  "@reportConfirmations": {
+    "description": "On the card of a report nearby.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportIsMine": "You sent this report.",
+  "@reportIsMine": {
+    "description": "On the card of the user's own report."
+  },
+  "reportIsConfirmed": "You have already confirmed it.",
+  "@reportIsConfirmed": {
+    "description": "On the card of a report that the user confirmed."
+  },
+  "reportPhoto": "Photo of the report",
+  "@reportPhoto": {
+    "description": "Read aloud for the photo of a report."
+  },
+  "actionSameProblem": "It is this one",
+  "@actionSameProblem": {
+    "description": "Button that confirms a report nearby."
+  },
+  "actionDifferent": "Mine is different",
+  "@actionDifferent": {
+    "description": "Button that goes on with a new report."
+  },
+  "actionDone": "Done",
+  "@actionDone": {
+    "description": "Button that leaves the last page of a new report."
+  },
+  "actionUndo": "Undo",
+  "@actionUndo": {
+    "description": "Button that takes a confirmation back."
+  },
+  "thanksTitle": "Thank you for confirming",
+  "@thanksTitle": {
+    "description": "Title after a report nearby was confirmed."
+  },
+  "thanksText": "Your confirmation helps to show how important the problem is. Your photo was not sent, and you will not receive news of this report.",
+  "@thanksText": {
+    "description": "Text after a report nearby was confirmed."
+  },
+  "thanksAgainText": "You had already confirmed this report, so nothing new was sent.",
+  "@thanksAgainText": {
+    "description": "Text when the user had confirmed the report before."
+  },
+  "thanksMineTitle": "You already reported it",
+  "@thanksMineTitle": {
+    "description": "Title when the report nearby is the user's own."
+  },
+  "thanksMineText": "Your first report is still open, so nothing new was sent.",
+  "@thanksMineText": {
+    "description": "Text when the report nearby is the user's own."
+  },
+  "errorUndo": "This report has changed, so your confirmation can no longer be undone.",
+  "@errorUndo": {
+    "description": "The server refuses to take a confirmation back."
+  },
+  "submitTitle": "Check and send",
+  "@submitTitle": {
+    "description": "Title of the last step of a new report."
+  },
+  "submitMap": "Map of the place you chose",
+  "@submitMap": {
+    "description": "Read aloud for the small map of the last step."
+  },
+  "fieldLandmark": "Landmark (optional)",
+  "@fieldLandmark": {
+    "description": "Label of a text that helps to find the place."
+  },
+  "fieldLandmarkHint": "Near the market, for example",
+  "@fieldLandmarkHint": {
+    "description": "Example inside the landmark field."
+  },
+  "fieldDanger": "People are in danger",
+  "@fieldDanger": {
+    "description": "Switch of the last step."
+  },
+  "fieldDangerHint": "The report is handled with a higher priority.",
+  "@fieldDangerHint": {
+    "description": "Below the switch about danger."
+  },
+  "submitVisibility": "After it has been verified, people nearby can see the photo and the description.",
+  "@submitVisibility": {
+    "description": "Above the button that sends a report."
+  },
+  "sending": "Sending…",
+  "@sending": {
+    "description": "Read aloud while a report is sent."
+  },
+  "sendingPart": "Sending… {percent}%",
+  "@sendingPart": {
+    "description": "While a report is sent.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "sendingCheck": "Checking the photos…",
+  "@sendingCheck": {
+    "description": "After everything is sent, before the server answers."
+  },
+  "actionStop": "Stop",
+  "@actionStop": {
+    "description": "Button that stops the sending of a report."
+  },
+  "errorPhotoRefused": "The server refused a photo. Take it again, then send.",
+  "@errorPhotoRefused": {
+    "description": "On the first step, after the server refused a photo."
+  },
+  "errorCategoryRefused": "This category is no longer available. Choose another one.",
+  "@errorCategoryRefused": {
+    "description": "On the choice of a category, after the server refused it."
+  },
+  "errorPlaceRefused": "The server refused this place. Move the pin, then confirm.",
+  "@errorPlaceRefused": {
+    "description": "On the second step, after the server refused the place."
+  },
+  "errorTextRefused": "The server refused the description or the landmark. Change the text, then send.",
+  "@errorTextRefused": {
+    "description": "On the last step, after the server refused a text."
+  },
+  "sendAgainIsSafe": "Your report is kept, and it is never sent twice.",
+  "@sendAgainIsSafe": {
+    "description": "After the reason why a report was not sent."
+  },
+  "receiptTitle": "Report sent",
+  "@receiptTitle": {
+    "description": "Title after a report was received by the server."
+  },
+  "receiptReference": "Reference",
+  "@receiptReference": {
+    "description": "Above the reference of the report, such as BLG-7K2M9QXA."
+  },
+  "receiptText": "Thank you. An operator will check it.",
+  "@receiptText": {
+    "description": "Text after a new report."
+  },
+  "receiptGrouped": "Thank you. The same problem had already been reported here, so both reports are now handled together. Yours keeps its own reference.",
+  "@receiptGrouped": {
+    "description": "Text when the server joined the report to another one."
+  },
+  "receiptAlready": "It had already arrived at the first try. Changes made after that were not added.",
+  "@receiptAlready": {
+    "description": "Text when an earlier try had reached the server."
+  },
+  "leaveTitle": "Delete this report?",
+  "@leaveTitle": {
+    "description": "Question before leaving a report that was not sent."
+  },
+  "leaveText": "It was not sent. Its photos and text will be deleted.",
+  "@leaveText": {
+    "description": "Below the question before leaving a report."
+  },
+  "actionDeleteReport": "Delete the report",
+  "@actionDeleteReport": {
+    "description": "Button that leaves a report and deletes it."
+  },
+  "mapLabel": "Map. Move it to change the place under the pin.",
+  "@mapLabel": {
+    "description": "Read aloud for the map of the second step."
+  },
+  "mapMissing": "The map cannot be shown. Check your internet connection.",
+  "@mapMissing": {
+    "description": "In place of the map, above the button Try again."
+  },
+  "mapMissingSmall": "The map cannot be shown, but the place is saved.",
+  "@mapMissingSmall": {
+    "description": "In place of the small map of the last step."
+  },
+  "locationWithoutMap": "Your position will be sent as the place of the problem, within {meters} m. Stand next to it, and add a landmark in the last step.",
+  "@locationWithoutMap": {
+    "description": "On the second step, when the map is missing and the phone knows its position.",
+    "meters": {
+      "type": "int"
+    }
+  },
+  "locationKept": "The place you chose before is kept.",
+  "@locationKept": {
+    "description": "On the second step, when the map is missing and the place was confirmed before."
+  },
+  "locationMissing": "Without the map, the place cannot be chosen by hand. Use your position, or show the map again.",
+  "@locationMissing": {
+    "description": "On the second step, when the map is missing and no position is known."
+  },
+  "locationOffNoMap": "The location of your phone is turned off. Turn it on to give the place of the problem.",
+  "@locationOffNoMap": {
+    "description": "As locationOff, when the map is missing."
+  },
+  "locationRefusedNoMap": "The app may not see your position. Allow it to give the place of the problem.",
+  "@locationRefusedNoMap": {
+    "description": "As locationRefused, when the map is missing."
+  },
+  "locationNotFoundNoMap": "Your position was not found. Go outside, then try again.",
+  "@locationNotFoundNoMap": {
+    "description": "As locationNotFound, when the map is missing."
   }
 }

@@ -269,4 +269,298 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionCancel => 'Cancel';
+
+  @override
+  String stepOf(int number, int count) {
+    return 'Step $number of $count';
+  }
+
+  @override
+  String get actionLeave => 'Close';
+
+  @override
+  String get captureTitle => 'Photo of the problem';
+
+  @override
+  String captureText(int max) {
+    return 'Take a clear photo, from a safe place. You can add up to $max.';
+  }
+
+  @override
+  String photoCount(int count, int max) {
+    return 'Photos: $count of $max';
+  }
+
+  @override
+  String photoNumber(int number, int count) {
+    return 'Photo $number of $count';
+  }
+
+  @override
+  String get actionTakePhoto => 'Take a photo';
+
+  @override
+  String get actionAddPhoto => 'Add a photo';
+
+  @override
+  String get actionRetakePhoto => 'Take it again';
+
+  @override
+  String get actionRemovePhoto => 'Remove';
+
+  @override
+  String get errorCamera => 'The camera could not be opened.';
+
+  @override
+  String get errorPhoto => 'This photo could not be used. Take it again.';
+
+  @override
+  String get errorReportChanged =>
+      'This report has just changed. Here is the current list.';
+
+  @override
+  String get categoryTitle => 'What is the problem?';
+
+  @override
+  String get groupRoad => 'Road damage';
+
+  @override
+  String get groupOther => 'Other problems';
+
+  @override
+  String get mapAuthors => '© OpenStreetMap contributors';
+
+  @override
+  String get locationTitle => 'Where is the problem?';
+
+  @override
+  String get locationSearching => 'Looking for your position…';
+
+  @override
+  String locationFound(int meters) {
+    return 'Your position is known within $meters m. If the problem is not under the pin, move the map.';
+  }
+
+  @override
+  String locationInaccurate(int meters) {
+    return 'Your position is only known within $meters m. Move the map to put the pin on the problem.';
+  }
+
+  @override
+  String get locationChosen => 'The pin shows the place you chose.';
+
+  @override
+  String get locationOff =>
+      'The location of your phone is turned off. Turn it on, or move the map to the problem.';
+
+  @override
+  String get locationRefused =>
+      'The app may not see your position. Allow it, or move the map to the problem.';
+
+  @override
+  String get locationNotFound =>
+      'Your position was not found. Try again outside, or move the map to the problem.';
+
+  @override
+  String get actionMyPosition => 'My position';
+
+  @override
+  String get actionOpenSettings => 'Open the settings';
+
+  @override
+  String get actionAllow => 'Allow';
+
+  @override
+  String get actionConfirmPlace => 'Confirm this place';
+
+  @override
+  String get existingSearching => 'Looking for the same problem nearby…';
+
+  @override
+  String get existingTitle => 'Is it already reported?';
+
+  @override
+  String get existingText =>
+      'The same kind of problem was reported nearby. If it is this one, confirm it: that helps more than a second report.';
+
+  @override
+  String reportDistance(int meters, String date) {
+    return '$meters m away, reported on $date';
+  }
+
+  @override
+  String get reportNotVerified =>
+      'Its text and photo will appear once it has been verified.';
+
+  @override
+  String reportConfirmations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmed by $count people',
+      one: 'Confirmed by 1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportIsMine => 'You sent this report.';
+
+  @override
+  String get reportIsConfirmed => 'You have already confirmed it.';
+
+  @override
+  String get reportPhoto => 'Photo of the report';
+
+  @override
+  String get actionSameProblem => 'It is this one';
+
+  @override
+  String get actionDifferent => 'Mine is different';
+
+  @override
+  String get actionDone => 'Done';
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String get thanksTitle => 'Thank you for confirming';
+
+  @override
+  String get thanksText =>
+      'Your confirmation helps to show how important the problem is. Your photo was not sent, and you will not receive news of this report.';
+
+  @override
+  String get thanksAgainText =>
+      'You had already confirmed this report, so nothing new was sent.';
+
+  @override
+  String get thanksMineTitle => 'You already reported it';
+
+  @override
+  String get thanksMineText =>
+      'Your first report is still open, so nothing new was sent.';
+
+  @override
+  String get errorUndo =>
+      'This report has changed, so your confirmation can no longer be undone.';
+
+  @override
+  String get submitTitle => 'Check and send';
+
+  @override
+  String get submitMap => 'Map of the place you chose';
+
+  @override
+  String get fieldLandmark => 'Landmark (optional)';
+
+  @override
+  String get fieldLandmarkHint => 'Near the market, for example';
+
+  @override
+  String get fieldDanger => 'People are in danger';
+
+  @override
+  String get fieldDangerHint => 'The report is handled with a higher priority.';
+
+  @override
+  String get submitVisibility =>
+      'After it has been verified, people nearby can see the photo and the description.';
+
+  @override
+  String get sending => 'Sending…';
+
+  @override
+  String sendingPart(int percent) {
+    return 'Sending… $percent%';
+  }
+
+  @override
+  String get sendingCheck => 'Checking the photos…';
+
+  @override
+  String get actionStop => 'Stop';
+
+  @override
+  String get errorPhotoRefused =>
+      'The server refused a photo. Take it again, then send.';
+
+  @override
+  String get errorCategoryRefused =>
+      'This category is no longer available. Choose another one.';
+
+  @override
+  String get errorPlaceRefused =>
+      'The server refused this place. Move the pin, then confirm.';
+
+  @override
+  String get errorTextRefused =>
+      'The server refused the description or the landmark. Change the text, then send.';
+
+  @override
+  String get sendAgainIsSafe =>
+      'Your report is kept, and it is never sent twice.';
+
+  @override
+  String get receiptTitle => 'Report sent';
+
+  @override
+  String get receiptReference => 'Reference';
+
+  @override
+  String get receiptText => 'Thank you. An operator will check it.';
+
+  @override
+  String get receiptGrouped =>
+      'Thank you. The same problem had already been reported here, so both reports are now handled together. Yours keeps its own reference.';
+
+  @override
+  String get receiptAlready =>
+      'It had already arrived at the first try. Changes made after that were not added.';
+
+  @override
+  String get leaveTitle => 'Delete this report?';
+
+  @override
+  String get leaveText =>
+      'It was not sent. Its photos and text will be deleted.';
+
+  @override
+  String get actionDeleteReport => 'Delete the report';
+
+  @override
+  String get mapLabel => 'Map. Move it to change the place under the pin.';
+
+  @override
+  String get mapMissing =>
+      'The map cannot be shown. Check your internet connection.';
+
+  @override
+  String get mapMissingSmall =>
+      'The map cannot be shown, but the place is saved.';
+
+  @override
+  String locationWithoutMap(Object meters) {
+    return 'Your position will be sent as the place of the problem, within $meters m. Stand next to it, and add a landmark in the last step.';
+  }
+
+  @override
+  String get locationKept => 'The place you chose before is kept.';
+
+  @override
+  String get locationMissing =>
+      'Without the map, the place cannot be chosen by hand. Use your position, or show the map again.';
+
+  @override
+  String get locationOffNoMap =>
+      'The location of your phone is turned off. Turn it on to give the place of the problem.';
+
+  @override
+  String get locationRefusedNoMap =>
+      'The app may not see your position. Allow it to give the place of the problem.';
+
+  @override
+  String get locationNotFoundNoMap =>
+      'Your position was not found. Go outside, then try again.';
 }

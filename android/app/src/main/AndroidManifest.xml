@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Flutter adds this permission to debug and profile builds only. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- The place of a report, only while the app is open. The camera needs no
+         permission: declaring one would make Android refuse to open it. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <!-- No backup and no transfer: the session is encrypted with a key that never
          leaves the phone, so a copy could not be read on another one. -->
     <application

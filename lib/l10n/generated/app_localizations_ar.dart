@@ -270,4 +270,295 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionCancel => 'إلغاء';
+
+  @override
+  String stepOf(int number, int count) {
+    return 'الخطوة $number من $count';
+  }
+
+  @override
+  String get actionLeave => 'إغلاق';
+
+  @override
+  String get captureTitle => 'صورة المشكلة';
+
+  @override
+  String captureText(int max) {
+    return 'التقط صورة واضحة من مكان آمن. يمكنك إضافة ما يصل إلى $max صور.';
+  }
+
+  @override
+  String photoCount(int count, int max) {
+    return 'الصور: $count من $max';
+  }
+
+  @override
+  String photoNumber(int number, int count) {
+    return 'الصورة $number من $count';
+  }
+
+  @override
+  String get actionTakePhoto => 'التقاط صورة';
+
+  @override
+  String get actionAddPhoto => 'إضافة صورة';
+
+  @override
+  String get actionRetakePhoto => 'إعادة التقاطها';
+
+  @override
+  String get actionRemovePhoto => 'حذف';
+
+  @override
+  String get errorCamera => 'تعذّر فتح الكاميرا.';
+
+  @override
+  String get errorPhoto => 'تعذّر استخدام هذه الصورة. التقطها من جديد.';
+
+  @override
+  String get errorReportChanged =>
+      'تغيّر هذا البلاغ للتو. إليك القائمة المحدّثة.';
+
+  @override
+  String get categoryTitle => 'ما المشكلة؟';
+
+  @override
+  String get groupRoad => 'أضرار الطريق';
+
+  @override
+  String get groupOther => 'مشاكل أخرى';
+
+  @override
+  String get mapAuthors => '© مساهمو OpenStreetMap';
+
+  @override
+  String get locationTitle => 'أين المشكلة؟';
+
+  @override
+  String get locationSearching => 'جارٍ تحديد موقعك…';
+
+  @override
+  String locationFound(int meters) {
+    return 'موقعك محدد بدقة $meters م. إذا لم تكن المشكلة تحت الدبوس، فحرّك الخريطة.';
+  }
+
+  @override
+  String locationInaccurate(int meters) {
+    return 'موقعك محدد بدقة $meters م فقط. حرّك الخريطة لوضع الدبوس على المشكلة.';
+  }
+
+  @override
+  String get locationChosen => 'يشير الدبوس إلى المكان الذي اخترته.';
+
+  @override
+  String get locationOff =>
+      'خدمة الموقع في هاتفك متوقفة. شغّلها، أو حرّك الخريطة إلى مكان المشكلة.';
+
+  @override
+  String get locationRefused =>
+      'لا يُسمح للتطبيق بمعرفة موقعك. اسمح له، أو حرّك الخريطة إلى مكان المشكلة.';
+
+  @override
+  String get locationNotFound =>
+      'تعذّر تحديد موقعك. أعد المحاولة في الخارج، أو حرّك الخريطة إلى مكان المشكلة.';
+
+  @override
+  String get actionMyPosition => 'موقعي';
+
+  @override
+  String get actionOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get actionAllow => 'السماح';
+
+  @override
+  String get actionConfirmPlace => 'تأكيد هذا المكان';
+
+  @override
+  String get existingSearching => 'جارٍ البحث عن المشكلة نفسها في الجوار…';
+
+  @override
+  String get existingTitle => 'هل أُبلغ عنها من قبل؟';
+
+  @override
+  String get existingText =>
+      'أُبلغ عن مشكلة من النوع نفسه في الجوار. إذا كانت هي نفسها، فأكّدها: فذلك أنفع من بلاغ ثانٍ.';
+
+  @override
+  String reportDistance(int meters, String date) {
+    return 'على بعد $meters م، أُبلغ عنها في $date';
+  }
+
+  @override
+  String get reportNotVerified => 'سيظهر النص والصورة بعد التحقق من البلاغ.';
+
+  @override
+  String reportConfirmations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أكّده $count شخص',
+      many: 'أكّده $count شخصًا',
+      few: 'أكّده $count أشخاص',
+      two: 'أكّده شخصان',
+      one: 'أكّده شخص واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportIsMine => 'أنت من أرسل هذا البلاغ.';
+
+  @override
+  String get reportIsConfirmed => 'لقد أكّدته من قبل.';
+
+  @override
+  String get reportPhoto => 'صورة البلاغ';
+
+  @override
+  String get actionSameProblem => 'إنها هي';
+
+  @override
+  String get actionDifferent => 'مشكلتي مختلفة';
+
+  @override
+  String get actionDone => 'تم';
+
+  @override
+  String get actionUndo => 'التراجع';
+
+  @override
+  String get thanksTitle => 'شكرًا على تأكيدك';
+
+  @override
+  String get thanksText =>
+      'يساعد تأكيدك على إظهار أهمية المشكلة. لم تُرسل صورتك، ولن تصلك أخبار عن هذا البلاغ.';
+
+  @override
+  String get thanksAgainText =>
+      'سبق أن أكّدت هذا البلاغ، لذلك لم يُرسل أي شيء جديد.';
+
+  @override
+  String get thanksMineTitle => 'لقد أبلغت عنها من قبل';
+
+  @override
+  String get thanksMineText =>
+      'بلاغك الأول ما زال مفتوحًا، لذلك لم يُرسل أي شيء جديد.';
+
+  @override
+  String get errorUndo =>
+      'تغيّر هذا البلاغ، ولم يعد بالإمكان التراجع عن تأكيدك.';
+
+  @override
+  String get submitTitle => 'المراجعة والإرسال';
+
+  @override
+  String get submitMap => 'خريطة المكان الذي اخترته';
+
+  @override
+  String get fieldLandmark => 'معلم قريب (اختياري)';
+
+  @override
+  String get fieldLandmarkHint => 'قرب السوق مثلًا';
+
+  @override
+  String get fieldDanger => 'يوجد أشخاص في خطر';
+
+  @override
+  String get fieldDangerHint => 'يُعالج البلاغ بأولوية أعلى.';
+
+  @override
+  String get submitVisibility =>
+      'بعد التحقق من البلاغ، يمكن للأشخاص القريبين رؤية الصورة والوصف.';
+
+  @override
+  String get sending => 'جارٍ الإرسال…';
+
+  @override
+  String sendingPart(int percent) {
+    return 'جارٍ الإرسال… $percent%';
+  }
+
+  @override
+  String get sendingCheck => 'جارٍ التحقق من الصور…';
+
+  @override
+  String get actionStop => 'إيقاف الإرسال';
+
+  @override
+  String get errorPhotoRefused =>
+      'رفض الخادم إحدى الصور. التقطها من جديد ثم أرسل.';
+
+  @override
+  String get errorCategoryRefused => 'لم تعد هذه الفئة متاحة. اختر فئة أخرى.';
+
+  @override
+  String get errorPlaceRefused =>
+      'رفض الخادم هذا المكان. غيّر موضع الدبوس ثم أكّد.';
+
+  @override
+  String get errorTextRefused =>
+      'رفض الخادم الوصف أو المعلم القريب. عدّل النص ثم أرسل.';
+
+  @override
+  String get sendAgainIsSafe => 'بلاغك محفوظ، ولن يُرسل مرتين أبدًا.';
+
+  @override
+  String get receiptTitle => 'تم إرسال البلاغ';
+
+  @override
+  String get receiptReference => 'الرقم المرجعي';
+
+  @override
+  String get receiptText => 'شكرًا لك. سيتحقق منه أحد المشغّلين.';
+
+  @override
+  String get receiptGrouped =>
+      'شكرًا لك. سبق الإبلاغ عن المشكلة نفسها هنا، لذلك يُعالج البلاغان معًا الآن. ويحتفظ بلاغك برقمه المرجعي.';
+
+  @override
+  String get receiptAlready =>
+      'كان البلاغ قد وصل من المحاولة الأولى. ولم تُضف التعديلات التي أُجريت بعدها.';
+
+  @override
+  String get leaveTitle => 'هل تريد حذف هذا البلاغ؟';
+
+  @override
+  String get leaveText => 'لم يُرسل البلاغ بعد. ستُحذف صوره ونصه.';
+
+  @override
+  String get actionDeleteReport => 'حذف البلاغ';
+
+  @override
+  String get mapLabel => 'خريطة. حرّكها لتغيير المكان تحت الدبوس.';
+
+  @override
+  String get mapMissing => 'تعذّر عرض الخريطة. تحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get mapMissingSmall => 'تعذّر عرض الخريطة، لكن المكان محفوظ.';
+
+  @override
+  String locationWithoutMap(Object meters) {
+    return 'سيُرسل موقعك على أنه مكان المشكلة، بدقة $meters م. قف بجانبها، وأضف معلمًا قريبًا في الخطوة الأخيرة.';
+  }
+
+  @override
+  String get locationKept => 'المكان الذي اخترته من قبل محفوظ.';
+
+  @override
+  String get locationMissing =>
+      'لا يمكن اختيار المكان يدويًا دون الخريطة. استخدم موقعك، أو أعد عرض الخريطة.';
+
+  @override
+  String get locationOffNoMap =>
+      'خدمة الموقع في هاتفك متوقفة. شغّلها لتحديد مكان المشكلة.';
+
+  @override
+  String get locationRefusedNoMap =>
+      'لا يُسمح للتطبيق بمعرفة موقعك. اسمح له لتحديد مكان المشكلة.';
+
+  @override
+  String get locationNotFoundNoMap =>
+      'تعذّر تحديد موقعك. اخرج إلى مكان مفتوح ثم أعد المحاولة.';
 }

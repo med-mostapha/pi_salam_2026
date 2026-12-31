@@ -25,7 +25,7 @@ abstract final class AppColors {
   /// Reports in progress and warnings. A fill only, under [asphalt].
   static const pending = Color(0xFFF3B43F);
 
-  /// Errors, danger and emergencies.
+  /// Errors and danger.
   static const critical = Color(0xFFC93636);
 
   static const disabledFill = Color(0xFFE4E4E4);
