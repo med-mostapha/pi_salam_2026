@@ -22,9 +22,12 @@ final class SignedOut extends SessionState {
 }
 
 final class SignedIn extends SessionState {
-  const SignedIn(this.user);
+  const SignedIn(this.user, {this.asksName = false});
 
   final User user;
+
+  /// Whether a new user can still give a name before the first page.
+  final bool asksName;
 }
 
 /// The profile of the last start, read before the first frame.
@@ -38,6 +41,10 @@ class SessionController extends Notifier<SessionState> {
   TokenStore get _tokens => ref.read(tokenStoreProvider);
   AuthRepository get _server => ref.read(authRepositoryProvider);
   UserStore get _users => ref.read(userStoreProvider);
+  bool get _asksName => switch (state) {
+    SignedIn(:final asksName) => asksName,
+    SignedOut() => false,
+  };
 
   @override
   SessionState build() {
@@ -58,7 +65,10 @@ class SessionController extends Notifier<SessionState> {
   Future<void> start(Session session, AppLanguage language) async {
     await _tokens.start(session.tokens);
     await _users.write(session.user);
-    state = SignedIn(session.user);
+    state = SignedIn(
+      session.user,
+      asksName: session.isNewUser && session.user.fullName.isEmpty,
+    );
     unawaited(_saveLanguage(language));
   }
 
@@ -76,6 +86,20 @@ class SessionController extends Notifier<SessionState> {
     if (language != null) await _saveLanguage(language);
   }
 
+  /// Changes the name. An empty one deletes it.
+  ///
+  /// Throws an [ApiFailure] when the server does not save it.
+  Future<void> saveName(String name) async {
+    final session = _tokens.session;
+    final user = await _server.updateUser(fullName: name.trim());
+    await _keep(user, session, asksName: false);
+  }
+
+  /// Goes on without a name. The profile can add one later.
+  void skipName() {
+    if (state case SignedIn(:final user)) state = SignedIn(user);
+  }
+
   /// Gives the server the language of the app, for its notifications. When it
   /// fails, the next start of the app tries again.
   Future<void> _saveLanguage(AppLanguage language) async {
@@ -90,9 +114,9 @@ class SessionController extends Notifier<SessionState> {
   }
 
   /// Shows and saves [user], unless the session has changed meanwhile.
-  Future<void> _keep(User user, int session) async {
+  Future<void> _keep(User user, int session, {bool? asksName}) async {
     if (session != _tokens.session) return;
-    state = SignedIn(user);
+    state = SignedIn(user, asksName: asksName ?? _asksName);
     await _users.write(user);
   }
 }

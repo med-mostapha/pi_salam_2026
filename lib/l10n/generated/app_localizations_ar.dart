@@ -228,4 +228,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sessionExpired => 'انتهت جلستك. يُرجى تسجيل الدخول من جديد.';
+
+  @override
+  String get nameTitle => 'اسمك';
+
+  @override
+  String get nameText => 'اختياري. يمكن لمن يراجعون بلاغاتك رؤيته.';
+
+  @override
+  String get fieldName => 'الاسم الكامل';
+
+  @override
+  String get actionSave => 'حفظ';
+
+  @override
+  String get actionSkip => 'ليس الآن';
 }

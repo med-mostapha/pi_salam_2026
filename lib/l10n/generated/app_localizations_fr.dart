@@ -228,4 +228,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionExpired =>
       'Votre session a expiré. Connectez-vous à nouveau.';
+
+  @override
+  String get nameTitle => 'Votre nom';
+
+  @override
+  String get nameText =>
+      'Facultatif. Les personnes qui vérifient vos signalements peuvent le voir.';
+
+  @override
+  String get fieldName => 'Nom complet';
+
+  @override
+  String get actionSave => 'Enregistrer';
+
+  @override
+  String get actionSkip => 'Plus tard';
 }

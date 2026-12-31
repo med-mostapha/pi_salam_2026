@@ -226,4 +226,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionExpired => 'Your session has expired. Sign in again.';
+
+  @override
+  String get nameTitle => 'Your name';
+
+  @override
+  String get nameText =>
+      'Optional. The people who check your reports can see it.';
+
+  @override
+  String get fieldName => 'Full name';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionSkip => 'Not now';
 }

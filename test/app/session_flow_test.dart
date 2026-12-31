@@ -7,6 +7,7 @@ import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
+import 'package:salam/features/auth/data/session.dart';
 import 'package:salam/features/auth/data/session_store.dart';
 import 'package:salam/l10n/language.dart';
 
@@ -102,4 +103,23 @@ void main() {
     expect(find.textContaining('session has expired'), findsOneWidget);
     expect(find.text('Your phone number'), findsOneWidget);
   });
+
+  for (final (action, name) in [('Save', 'Mariem'), ('Not now', '')]) {
+    testWidgets('$action: a new user goes from the name to Home', (
+      tester,
+    ) async {
+      server.session = Session.fromJson(sessionJson(isNewUser: true));
+      await startApp(tester);
+      await signIn(tester);
+      expect(find.text('Your name'), findsOneWidget);
+      expect(find.byType(BottomBar), findsNothing);
+
+      await tester.enterText(find.byType(TextField), name);
+      await tester.pump();
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomBar), findsOneWidget);
+      expect((await UserStore().read())!.fullName, name);
+    });
+  }
 }

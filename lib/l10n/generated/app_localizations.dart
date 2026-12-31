@@ -507,6 +507,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your session has expired. Sign in again.'**
   String get sessionExpired;
+
+  /// Title of the page that asks for the name
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get nameTitle;
+
+  /// Why the app asks for the name
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. The people who check your reports can see it.'**
+  String get nameText;
+
+  /// Label of the name field
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fieldName;
+
+  /// Button that saves the change
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// Button that goes on without giving a name
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get actionSkip;
 }
 
 class _AppLocalizationsDelegate

@@ -296,5 +296,25 @@
   "sessionExpired": "Your session has expired. Sign in again.",
   "@sessionExpired": {
     "description": "Above the phone number field, when the server has ended the session"
+  },
+  "nameTitle": "Your name",
+  "@nameTitle": {
+    "description": "Title of the page that asks for the name"
+  },
+  "nameText": "Optional. The people who check your reports can see it.",
+  "@nameText": {
+    "description": "Why the app asks for the name"
+  },
+  "fieldName": "Full name",
+  "@fieldName": {
+    "description": "Label of the name field"
+  },
+  "actionSave": "Save",
+  "@actionSave": {
+    "description": "Button that saves the change"
+  },
+  "actionSkip": "Not now",
+  "@actionSkip": {
+    "description": "Button that goes on without giving a name"
   }
 }

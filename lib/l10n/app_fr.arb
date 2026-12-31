@@ -67,5 +67,10 @@
   "newCodeIn": "Nouveau code dans {time}",
   "newCodeSent": "Nous vous avons envoyé un nouveau code. L'ancien ne marche plus.",
   "errorCodeBlocked": "Trop de codes faux. Demandez-en un nouveau.",
-  "sessionExpired": "Votre session a expiré. Connectez-vous à nouveau."
+  "sessionExpired": "Votre session a expiré. Connectez-vous à nouveau.",
+  "nameTitle": "Votre nom",
+  "nameText": "Facultatif. Les personnes qui vérifient vos signalements peuvent le voir.",
+  "fieldName": "Nom complet",
+  "actionSave": "Enregistrer",
+  "actionSkip": "Plus tard"
 }

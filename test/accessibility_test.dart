@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
+import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/application/sign_in.dart';
 import 'package:salam/l10n/language.dart';
 
@@ -18,6 +19,7 @@ void main() {
     AppRoutes.welcome: 640.0,
     AppRoutes.phone: 640.0,
     AppRoutes.code: 640.0,
+    AppRoutes.name: 640.0,
     AppRoutes.home: 640.0,
     AppRoutes.map: 640.0,
     AppRoutes.reports: 640.0,
@@ -33,6 +35,11 @@ void main() {
     savedLanguage: language,
     savedSession: page.startsWith(AppRoutes.welcome) ? null : savedSession(),
     overrides: [
+      // The Name page is for new users only.
+      if (page == AppRoutes.name)
+        sessionProvider.overrideWithBuild(
+          (ref, notifier) => SignedIn(savedSession().user, asksName: true),
+        ),
       // The Code page needs a number that waits for its code.
       signInProvider.overrideWithBuild(
         (ref, notifier) => SignIn(
