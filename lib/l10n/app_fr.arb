@@ -164,5 +164,9 @@
   "locationNotFoundNoMap": "Votre position n'a pas été trouvée. Allez dehors, puis réessayez.",
   "reportGrouped": "Regroupé avec un autre signalement",
   "reportsActive": "En cours",
-  "reportsFinished": "Terminés"
+  "reportsFinished": "Terminés",
+  "reportsNoneActive": "Vous n'avez aucun signalement en cours.",
+  "reportsNoneFinished": "Aucun signalement n'est terminé pour le moment.",
+  "actionNewReport": "Signaler un problème",
+  "reportsMayBeOld": "Ces signalements ont peut-être changé depuis."
 }

@@ -1089,6 +1089,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finished'**
   String get reportsFinished;
+
+  /// On the list of active reports, when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active report.'**
+  String get reportsNoneActive;
+
+  /// On the list of finished reports, when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No report is finished yet.'**
+  String get reportsNoneFinished;
+
+  /// Button that starts a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get actionNewReport;
+
+  /// After the reason why the list could not be read again.
+  ///
+  /// In en, this message translates to:
+  /// **'These reports may have changed since.'**
+  String get reportsMayBeOld;
 }
 
 class _AppLocalizationsDelegate

@@ -75,7 +75,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           _tab(
             AppRoutes.reports,
             // Its page comes with P5-06.
-            (_) => MyReportsScreen(onOpen: (_) {}),
+            (_) => MyReportsScreen(
+              onOpen: (_) {},
+              onReport: () => router.push(AppRoutes.newReport),
+            ),
           ),
           _tab(
             AppRoutes.profile,

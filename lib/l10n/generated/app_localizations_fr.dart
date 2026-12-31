@@ -577,4 +577,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportsFinished => 'Terminés';
+
+  @override
+  String get reportsNoneActive => 'Vous n\'avez aucun signalement en cours.';
+
+  @override
+  String get reportsNoneFinished =>
+      'Aucun signalement n\'est terminé pour le moment.';
+
+  @override
+  String get actionNewReport => 'Signaler un problème';
+
+  @override
+  String get reportsMayBeOld => 'Ces signalements ont peut-être changé depuis.';
 }

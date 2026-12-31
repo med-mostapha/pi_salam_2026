@@ -570,4 +570,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportsFinished => 'المنتهية';
+
+  @override
+  String get reportsNoneActive => 'ليست لديك بلاغات جارية.';
+
+  @override
+  String get reportsNoneFinished => 'لا توجد بلاغات منتهية بعد.';
+
+  @override
+  String get actionNewReport => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get reportsMayBeOld => 'ربما تغيّرت هذه البلاغات منذ ذلك الحين.';
 }

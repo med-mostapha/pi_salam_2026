@@ -749,5 +749,21 @@
   "reportsFinished": "Finished",
   "@reportsFinished": {
     "description": "Tab with the reports that are resolved or not accepted."
+  },
+  "reportsNoneActive": "You have no active report.",
+  "@reportsNoneActive": {
+    "description": "On the list of active reports, when it is empty."
+  },
+  "reportsNoneFinished": "No report is finished yet.",
+  "@reportsNoneFinished": {
+    "description": "On the list of finished reports, when it is empty."
+  },
+  "actionNewReport": "Report a problem",
+  "@actionNewReport": {
+    "description": "Button that starts a new report."
+  },
+  "reportsMayBeOld": "These reports may have changed since.",
+  "@reportsMayBeOld": {
+    "description": "After the reason why the list could not be read again."
   }
 }

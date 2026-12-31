@@ -164,5 +164,9 @@
   "locationNotFoundNoMap": "تعذّر تحديد موقعك. اخرج إلى مكان مفتوح ثم أعد المحاولة.",
   "reportGrouped": "ضُمّ إلى بلاغ آخر",
   "reportsActive": "الجارية",
-  "reportsFinished": "المنتهية"
+  "reportsFinished": "المنتهية",
+  "reportsNoneActive": "ليست لديك بلاغات جارية.",
+  "reportsNoneFinished": "لا توجد بلاغات منتهية بعد.",
+  "actionNewReport": "الإبلاغ عن مشكلة",
+  "reportsMayBeOld": "ربما تغيّرت هذه البلاغات منذ ذلك الحين."
 }

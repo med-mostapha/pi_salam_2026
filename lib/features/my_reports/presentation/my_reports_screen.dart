@@ -3,17 +3,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
+import 'package:salam/design/widgets/form_page.dart';
+import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/my_reports/application/my_reports.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
 import 'package:salam/features/my_reports/presentation/report_card.dart';
+import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The reports that the user sent.
 class MyReportsScreen extends StatelessWidget {
-  const MyReportsScreen({required this.onOpen, super.key});
+  const MyReportsScreen({
+    required this.onOpen,
+    required this.onReport,
+    super.key,
+  });
 
   final ValueChanged<MyReport> onOpen;
+
+  /// Starts a new report.
+  final VoidCallback onReport;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +45,7 @@ class MyReportsScreen extends StatelessWidget {
           child: TabBarView(
             children: [
               for (final isOpen in [true, false])
-                _Reports(isOpen: isOpen, onOpen: onOpen),
+                _Reports(isOpen: isOpen, onOpen: onOpen, onReport: onReport),
             ],
           ),
         ),
@@ -45,13 +55,19 @@ class MyReportsScreen extends StatelessWidget {
 }
 
 class _Reports extends ConsumerWidget {
-  const _Reports({required this.isOpen, required this.onOpen});
+  const _Reports({
+    required this.isOpen,
+    required this.onOpen,
+    required this.onReport,
+  });
 
   final bool isOpen;
   final ValueChanged<MyReport> onOpen;
+  final VoidCallback onReport;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final provider = myReportsProvider(isOpen);
     final answer = ref.watch(provider);
 
@@ -68,8 +84,27 @@ class _Reports extends ConsumerWidget {
       color: AppColors.asphalt,
       onRefresh: refresh,
       child: switch (answer) {
-        AsyncValue(value: final list?) => _List(
+        AsyncValue(value: final list?, hasError: false)
+            when list.reports.isEmpty =>
+          _FullPage(
+            child: isOpen
+                ? MessageView(
+                    icon: Icons.add_road_outlined,
+                    message: l10n.reportsNoneActive,
+                    action: SalamButton.primary(
+                      label: l10n.actionNewReport,
+                      onPressed: onReport,
+                    ),
+                  )
+                : MessageView(
+                    icon: Icons.task_alt_outlined,
+                    message: l10n.reportsNoneFinished,
+                  ),
+          ),
+        AsyncValue(value: final list?) when list.reports.isNotEmpty => _List(
           list,
+          // A new attempt is on its way: its circle is enough.
+          failure: answer.isLoading ? null : answer.error,
           isOpen: isOpen,
           onOpen: onOpen,
         ),
@@ -83,28 +118,49 @@ class _Reports extends ConsumerWidget {
 }
 
 class _List extends ConsumerWidget {
-  const _List(this.list, {required this.isOpen, required this.onOpen});
+  const _List(
+    this.list, {
+    required this.failure,
+    required this.isOpen,
+    required this.onOpen,
+  });
 
   final MyReportsList list;
+
+  /// Why these reports could not be read again.
+  final Object? failure;
   final bool isOpen;
   final ValueChanged<MyReport> onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final reports = list.reports;
+    final failure = this.failure;
+    final notices = failure == null ? 0 : 1;
 
     return ListView.separated(
       key: PageStorageKey(isOpen),
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(AppSpacing.space16),
-      itemCount: reports.length + (list.hasMore ? 1 : 0),
+      itemCount: notices + reports.length + (list.hasMore ? 1 : 0),
       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.space12),
-      itemBuilder: (_, index) => index < reports.length
-          ? ReportCard(reports[index], onTap: () => onOpen(reports[index]))
-          : _More(
-              key: ValueKey(list.nextPage),
-              onVisible: ref.read(myReportsProvider(isOpen).notifier).readMore,
-            ),
+      itemBuilder: (_, index) {
+        if (index < notices) {
+          return Notice.error(
+            '${l10n.failure(failure!)} ${l10n.reportsMayBeOld}',
+          );
+        }
+        if (index - notices < reports.length) {
+          final report = reports[index - notices];
+          return ReportCard(report, onTap: () => onOpen(report));
+        }
+        final readMore = ref.read(myReportsProvider(isOpen).notifier).readMore;
+        return switch (list.moreFailure) {
+          null => _More(key: ValueKey(list.nextPage), onVisible: readMore),
+          final failure => _MoreFailed(failure, onRetry: readMore),
+        };
+      },
     );
   }
 }
@@ -137,6 +193,44 @@ class _MoreState extends State<_More> {
       ),
     ),
   );
+}
+
+class _MoreFailed extends StatefulWidget {
+  const _MoreFailed(this.failure, {required this.onRetry});
+
+  final Object failure;
+  final Future<void> Function() onRetry;
+
+  @override
+  State<_MoreFailed> createState() => _MoreFailedState();
+}
+
+class _MoreFailedState extends State<_MoreFailed> {
+  var _isBusy = false;
+
+  Future<void> _retry() async {
+    setState(() => _isBusy = true);
+    await widget.onRetry();
+    if (mounted) setState(() => _isBusy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return Column(
+      spacing: AppSpacing.space12,
+      children: [
+        Notice.error(l10n.failure(widget.failure)),
+        SalamButton.secondary(
+          label: l10n.actionRetry,
+          icon: Icons.refresh,
+          isLoading: _isBusy,
+          onPressed: _retry,
+        ),
+      ],
+    );
+  }
 }
 
 /// Fills the page, and can still be pulled down.

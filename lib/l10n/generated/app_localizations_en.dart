@@ -572,4 +572,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsFinished => 'Finished';
+
+  @override
+  String get reportsNoneActive => 'You have no active report.';
+
+  @override
+  String get reportsNoneFinished => 'No report is finished yet.';
+
+  @override
+  String get actionNewReport => 'Report a problem';
+
+  @override
+  String get reportsMayBeOld => 'These reports may have changed since.';
 }

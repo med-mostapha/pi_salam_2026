@@ -18,9 +18,11 @@ import '../../support/pump_component.dart';
 void main() {
   late FakeMyReports fake;
   late List<String> opened;
+  late int newReports;
   setUp(() {
     fake = FakeMyReports();
     opened = [];
+    newReports = 0;
   });
 
   Future<void> open(WidgetTester tester) => pumpComponent(
@@ -34,7 +36,10 @@ void main() {
           (ref, _) => SignedIn(savedSession().user),
         ),
       ],
-      child: MyReportsScreen(onOpen: (report) => opened.add(report.id)),
+      child: MyReportsScreen(
+        onOpen: (report) => opened.add(report.id),
+        onReport: () => newReports++,
+      ),
     ),
   );
 
@@ -86,6 +91,75 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(fake.calls, ['open 1', 'open 1']);
+  });
+
+  testWidgets('offers to report when there is nothing', (tester) async {
+    await open(tester);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('no active report'), findsOneWidget);
+    await tester.tap(find.text('Report a problem'));
+    expect(newReports, 1);
+
+    await tester.tap(find.text('Finished'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No report is finished'), findsOneWidget);
+    expect(find.text('Report a problem'), findsNothing);
+  });
+
+  testWidgets('an empty page can be pulled down too', (tester) async {
+    await open(tester);
+    await tester.pumpAndSettle();
+    fake.open = [
+      [myReport('1')],
+    ];
+    await tester.fling(
+      find.textContaining('no active report'),
+      const Offset(0, 400),
+      1000,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ReportCard), findsOneWidget);
+  });
+
+  testWidgets('without internet, the reports stay, with a warning', (
+    tester,
+  ) async {
+    fake.open = [
+      [myReport('1')],
+    ];
+    await open(tester);
+    await tester.pumpAndSettle();
+    fake.failure = const NetworkFailure();
+    await tester.fling(find.byType(ReportCard), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ReportCard), findsOneWidget);
+    expect(find.textContaining('may have changed'), findsOneWidget);
+  });
+
+  testWidgets('a next page that fails can be asked again', (tester) async {
+    fake
+      ..open = [
+        [myReport('1')],
+        [myReport('2')],
+      ]
+      ..pause = Completer();
+    await open(tester);
+    fake.pause!.complete();
+    fake.pause = Completer();
+    fake.failure = const NetworkFailure();
+    await tester.pump();
+    await tester.pump();
+    fake.pause!.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(ReportCard), findsOneWidget);
+    expect(find.textContaining('cannot be reached'), findsOneWidget);
+
+    fake.failure = null;
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ReportCard), findsNWidgets(2));
   });
 
   testWidgets('shows that it loads, then why it failed', (tester) async {
