@@ -725,4 +725,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorConfirm => 'تغيّر هذا البلاغ، ولم يعد من الممكن تأكيده.';
+
+  @override
+  String get mapLocationOff =>
+      'خدمة الموقع في هاتفك متوقفة، لذلك تعرض الخريطة نواكشوط. فعّلها، أو حرّك الخريطة.';
+
+  @override
+  String get mapLocationRefused =>
+      'لا يمكن للتطبيق معرفة موقعك، لذلك تعرض الخريطة نواكشوط. اسمح له بذلك، أو حرّك الخريطة.';
+
+  @override
+  String get mapLocationNotFound =>
+      'تعذّر تحديد موقعك. حاول مجددًا في الخارج، أو حرّك الخريطة.';
 }

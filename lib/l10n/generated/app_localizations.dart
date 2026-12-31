@@ -1353,6 +1353,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This report has changed, so it can no longer be confirmed.'**
   String get errorConfirm;
+
+  /// Below the map of the Map tab.
+  ///
+  /// In en, this message translates to:
+  /// **'The location of your phone is turned off, so the map shows Nouakchott. Turn it on, or move the map.'**
+  String get mapLocationOff;
+
+  /// Below the map of the Map tab, when the permission is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may not see your position, so the map shows Nouakchott. Allow it, or move the map.'**
+  String get mapLocationRefused;
+
+  /// Below the map of the Map tab, when the phone gives no position.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Try again outside, or move the map.'**
+  String get mapLocationNotFound;
 }
 
 class _AppLocalizationsDelegate

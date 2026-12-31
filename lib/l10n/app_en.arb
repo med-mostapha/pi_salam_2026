@@ -937,5 +937,17 @@
   "errorConfirm": "This report has changed, so it can no longer be confirmed.",
   "@errorConfirm": {
     "description": "When the report was closed or joined to another one meanwhile."
+  },
+  "mapLocationOff": "The location of your phone is turned off, so the map shows Nouakchott. Turn it on, or move the map.",
+  "@mapLocationOff": {
+    "description": "Below the map of the Map tab."
+  },
+  "mapLocationRefused": "The app may not see your position, so the map shows Nouakchott. Allow it, or move the map.",
+  "@mapLocationRefused": {
+    "description": "Below the map of the Map tab, when the permission is missing."
+  },
+  "mapLocationNotFound": "Your position was not found. Try again outside, or move the map.",
+  "@mapLocationNotFound": {
+    "description": "Below the map of the Map tab, when the phone gives no position."
   }
 }

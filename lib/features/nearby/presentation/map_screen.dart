@@ -11,9 +11,11 @@ import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/nearby/application/nearby_reports.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
+import 'package:salam/features/nearby/presentation/location_problem_view.dart';
 import 'package:salam/features/nearby/presentation/map_filters.dart';
 import 'package:salam/features/nearby/presentation/nearby_sheet.dart';
 import 'package:salam/features/nearby/presentation/report_pin.dart';
+import 'package:salam/features/reporting/data/location_service.dart';
 import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
@@ -148,7 +150,12 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 ],
               ),
             ),
-            _Panel(view, isWhole: _isWhole, onRetry: _controller.refresh),
+            _Panel(
+              view,
+              isWhole: _isWhole,
+              onLocate: _locate,
+              onRetry: _controller.refresh,
+            ),
           ],
         ),
       ),
@@ -158,7 +165,12 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
 /// Says below the map what it shows.
 class _Panel extends StatelessWidget {
-  const _Panel(this.view, {required this.isWhole, required this.onRetry});
+  const _Panel(
+    this.view, {
+    required this.isWhole,
+    required this.onLocate,
+    required this.onRetry,
+  });
 
   /// It scrolls when it needs more, so that the map stays usable with very
   /// large text.
@@ -166,6 +178,7 @@ class _Panel extends StatelessWidget {
 
   final NearbyView view;
   final bool isWhole;
+  final VoidCallback onLocate;
   final VoidCallback onRetry;
 
   @override
@@ -205,6 +218,15 @@ class _Panel extends StatelessWidget {
               Notice.info(l10n.mapFull(NearbyReports.maxReports))
             else if (!isWhole)
               Notice.info(l10n.mapTooWide),
+            if (view.problem case final problem?) ...[
+              Notice.info(switch (problem) {
+                LocationProblem.off => l10n.mapLocationOff,
+                LocationProblem.denied ||
+                LocationProblem.blocked => l10n.mapLocationRefused,
+                LocationProblem.notFound => l10n.mapLocationNotFound,
+              }),
+              LocationProblemAction(problem, onRetry: onLocate),
+            ],
           ],
         ),
       ),

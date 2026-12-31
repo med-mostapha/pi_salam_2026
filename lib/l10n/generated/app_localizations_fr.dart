@@ -734,4 +734,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errorConfirm =>
       'Ce signalement a changé : il ne peut plus être confirmé.';
+
+  @override
+  String get mapLocationOff =>
+      'La localisation de votre téléphone est désactivée : la carte montre Nouakchott. Activez-la, ou déplacez la carte.';
+
+  @override
+  String get mapLocationRefused =>
+      'L\'application n\'a pas accès à votre position : la carte montre Nouakchott. Autorisez-la, ou déplacez la carte.';
+
+  @override
+  String get mapLocationNotFound =>
+      'Votre position est introuvable. Réessayez à l\'extérieur, ou déplacez la carte.';
 }

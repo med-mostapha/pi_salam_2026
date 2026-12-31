@@ -9,6 +9,7 @@ import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/nearby/presentation/map_screen.dart';
 import 'package:salam/features/nearby/presentation/report_pin.dart';
+import 'package:salam/features/reporting/data/location_service.dart';
 
 import '../../../support/auth_data.dart';
 import '../../../support/fake_reporting.dart';
@@ -183,5 +184,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(opened, ['1']);
     expect(find.text('You sent this report.'), findsNothing);
+  });
+
+  testWidgets('without a position, it opens on Nouakchott and explains', (
+    tester,
+  ) async {
+    fake.locationFailure = const LocationFailure(LocationProblem.denied);
+    await open(tester);
+    expect(camera(tester).center, SalamMap.city);
+    expect(fake.calls, contains(startsWith('nearby null ')));
+    expect(find.textContaining('the map shows Nouakchott'), findsOneWidget);
+
+    fake.locationFailure = null;
+    await tester.ensureVisible(find.text('Allow'));
+    await tester.tap(find.text('Allow'));
+    await tester.pumpAndSettle();
+    expect(camera(tester).center, fake.position.point);
+    expect(find.textContaining('Nouakchott'), findsNothing);
+  });
+
+  testWidgets('moving the map makes the position unnecessary', (tester) async {
+    fake.locationFailure = const LocationFailure(LocationProblem.notFound);
+    await open(tester);
+    expect(find.text('Try again'), findsOneWidget);
+    await tester.drag(find.byType(FlutterMap), const Offset(0, 100));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Try again'), findsNothing);
+    expect(find.text('Search this area'), findsOneWidget);
   });
 }

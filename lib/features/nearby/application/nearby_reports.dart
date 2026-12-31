@@ -177,11 +177,12 @@ class NearbyReports extends Notifier<NearbyView> {
     return place;
   }
 
-  /// The user moved the map. The next search waits for [search].
+  /// The user moved the map, and no longer needs a position. The next search
+  /// waits for [search].
   void moved() {
     _location++;
-    if (state.hasMoved && !state.isLocating) return;
-    state = state._with(hasMoved: true, isLocating: false);
+    if (state.hasMoved && !state.isLocating && state.problem == null) return;
+    state = state._with(hasMoved: true, isLocating: false, problem: () => null);
   }
 
   Future<void> search(NearbyArea area) {

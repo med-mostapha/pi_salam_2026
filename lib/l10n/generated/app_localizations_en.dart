@@ -728,4 +728,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorConfirm =>
       'This report has changed, so it can no longer be confirmed.';
+
+  @override
+  String get mapLocationOff =>
+      'The location of your phone is turned off, so the map shows Nouakchott. Turn it on, or move the map.';
+
+  @override
+  String get mapLocationRefused =>
+      'The app may not see your position, so the map shows Nouakchott. Allow it, or move the map.';
+
+  @override
+  String get mapLocationNotFound =>
+      'Your position was not found. Try again outside, or move the map.';
 }
