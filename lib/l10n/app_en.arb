@@ -196,5 +196,162 @@
   "galleryStates": "Page states",
   "@galleryStates": {
     "description": "Development only: section of the component page"
+  },
+  "welcomeText": "Report a danger on the road with a photo, then follow what is done about it.",
+  "@welcomeText": {
+    "description": "First page: what the app is for"
+  },
+  "phoneTitle": "Your phone number",
+  "@phoneTitle": {
+    "description": "Title of the page that asks for the phone number"
+  },
+  "phoneText": "We will send you a code by SMS.",
+  "@phoneText": {
+    "description": "What happens with the phone number"
+  },
+  "fieldPhone": "Phone number",
+  "@fieldPhone": {
+    "description": "Label of the phone number field"
+  },
+  "actionSendCode": "Send the code",
+  "@actionSendCode": {
+    "description": "Button that asks for an SMS code"
+  },
+  "errorPhone": "Enter the 8 digits of a Mauritanian number.",
+  "@errorPhone": {
+    "description": "The phone number is not valid"
+  },
+  "errorTooManyRequests": "Too many attempts. Try again later.",
+  "@errorTooManyRequests": {
+    "description": "The server asks to slow down, without saying for how long"
+  },
+  "waitBeforeCode": "Wait {time} before you ask for a code.",
+  "@waitBeforeCode": {
+    "description": "The server refuses to send a code yet. The time counts down, such as 0:42",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeTitle": "Enter the code",
+  "@codeTitle": {
+    "description": "Title of the page that asks for the SMS code"
+  },
+  "codeText": "It was sent by SMS to {phone}.",
+  "@codeText": {
+    "description": "Below the title. The phone number is already formatted",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldCode": "6-digit code",
+  "@fieldCode": {
+    "description": "Label of the field for the SMS code"
+  },
+  "actionSignIn": "Sign in",
+  "@actionSignIn": {
+    "description": "Button that sends the code"
+  },
+  "errorCode": "This code is wrong or no longer valid.",
+  "@errorCode": {
+    "description": "The server refused the SMS code, and does not say why"
+  },
+  "errorCodeLength": "Enter the 6 digits of the code.",
+  "@errorCodeLength": {
+    "description": "The SMS code is too short"
+  },
+  "waitBeforeTry": "Wait {time} before you try again.",
+  "@waitBeforeTry": {
+    "description": "The server refuses attempts for a while. The time counts down, such as 0:42",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actionNewCode": "Send a new code",
+  "@actionNewCode": {
+    "description": "Button that asks for another SMS code"
+  },
+  "newCodeIn": "New code in {time}",
+  "@newCodeIn": {
+    "description": "On the disabled button that asks for another SMS code. The time counts down, such as 0:42",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newCodeSent": "We sent you a new code. The old one no longer works.",
+  "@newCodeSent": {
+    "description": "After another SMS code was sent"
+  },
+  "errorCodeBlocked": "Too many wrong codes. Ask for a new one.",
+  "@errorCodeBlocked": {
+    "description": "After 5 wrong codes, the server refuses even the right one"
+  },
+  "sessionExpired": "Your session has expired. Sign in again.",
+  "@sessionExpired": {
+    "description": "Above the phone number field, when the server has ended the session"
+  },
+  "nameTitle": "Your name",
+  "@nameTitle": {
+    "description": "Title of the page that asks for the name"
+  },
+  "nameText": "Optional. The people who check your reports can see it.",
+  "@nameText": {
+    "description": "Why the app asks for the name"
+  },
+  "fieldName": "Full name",
+  "@fieldName": {
+    "description": "Label of the name field"
+  },
+  "actionSave": "Save",
+  "@actionSave": {
+    "description": "Button that saves the change"
+  },
+  "actionSkip": "Not now",
+  "@actionSkip": {
+    "description": "Button that goes on without giving a name"
+  },
+  "unsupportedTitle": "Account not supported",
+  "@unsupportedTitle": {
+    "description": "Title of the page for accounts of the road services"
+  },
+  "unsupportedText": "This app is only for citizens. The number {phone} has a staff account.",
+  "@unsupportedText": {
+    "description": "The number belongs to a field agent, who cannot use this app. The number is already formatted",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "actionOtherNumber": "Use another number",
+  "@actionOtherNumber": {
+    "description": "Button that signs out and asks for another phone number"
+  },
+  "profileNoName": "Add your name",
+  "@profileNoName": {
+    "description": "In the profile, instead of the name when there is none"
+  },
+  "actionSignOut": "Sign out",
+  "@actionSignOut": {
+    "description": "Button that ends the session"
+  },
+  "signOutTitle": "Sign out?",
+  "@signOutTitle": {
+    "description": "Title of the question before the session ends"
+  },
+  "signOutText": "To sign in again, you will need a new code by SMS.",
+  "@signOutText": {
+    "description": "What happens after the session ends"
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "Button that closes a question without doing anything"
   }
 }

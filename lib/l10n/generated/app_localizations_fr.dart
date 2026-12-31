@@ -157,4 +157,118 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get galleryStates => 'États des pages';
+
+  @override
+  String get welcomeText =>
+      'Signalez un danger sur la route avec une photo, puis suivez ce qui est fait.';
+
+  @override
+  String get phoneTitle => 'Votre numéro de téléphone';
+
+  @override
+  String get phoneText => 'Nous vous enverrons un code par SMS.';
+
+  @override
+  String get fieldPhone => 'Numéro de téléphone';
+
+  @override
+  String get actionSendCode => 'Envoyer le code';
+
+  @override
+  String get errorPhone => 'Saisissez les 8 chiffres d\'un numéro mauritanien.';
+
+  @override
+  String get errorTooManyRequests => 'Trop de tentatives. Réessayez plus tard.';
+
+  @override
+  String waitBeforeCode(String time) {
+    return 'Attendez $time avant de demander un code.';
+  }
+
+  @override
+  String get codeTitle => 'Saisissez le code';
+
+  @override
+  String codeText(String phone) {
+    return 'Il a été envoyé par SMS au $phone.';
+  }
+
+  @override
+  String get fieldCode => 'Code à 6 chiffres';
+
+  @override
+  String get actionSignIn => 'Se connecter';
+
+  @override
+  String get errorCode => 'Ce code est faux ou n\'est plus valable.';
+
+  @override
+  String get errorCodeLength => 'Saisissez les 6 chiffres du code.';
+
+  @override
+  String waitBeforeTry(String time) {
+    return 'Attendez $time avant de réessayer.';
+  }
+
+  @override
+  String get actionNewCode => 'Envoyer un nouveau code';
+
+  @override
+  String newCodeIn(String time) {
+    return 'Nouveau code dans $time';
+  }
+
+  @override
+  String get newCodeSent =>
+      'Nous vous avons envoyé un nouveau code. L\'ancien ne marche plus.';
+
+  @override
+  String get errorCodeBlocked => 'Trop de codes faux. Demandez-en un nouveau.';
+
+  @override
+  String get sessionExpired =>
+      'Votre session a expiré. Connectez-vous à nouveau.';
+
+  @override
+  String get nameTitle => 'Votre nom';
+
+  @override
+  String get nameText =>
+      'Facultatif. Les personnes qui vérifient vos signalements peuvent le voir.';
+
+  @override
+  String get fieldName => 'Nom complet';
+
+  @override
+  String get actionSave => 'Enregistrer';
+
+  @override
+  String get actionSkip => 'Plus tard';
+
+  @override
+  String get unsupportedTitle => 'Compte non pris en charge';
+
+  @override
+  String unsupportedText(String phone) {
+    return 'Cette application est réservée aux citoyens. Le numéro $phone a un compte professionnel.';
+  }
+
+  @override
+  String get actionOtherNumber => 'Utiliser un autre numéro';
+
+  @override
+  String get profileNoName => 'Ajouter votre nom';
+
+  @override
+  String get actionSignOut => 'Se déconnecter';
+
+  @override
+  String get signOutTitle => 'Quitter ce compte ?';
+
+  @override
+  String get signOutText =>
+      'Pour vous reconnecter, il vous faudra un nouveau code par SMS.';
+
+  @override
+  String get actionCancel => 'Annuler';
 }

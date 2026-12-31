@@ -387,6 +387,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page states'**
   String get galleryStates;
+
+  /// First page: what the app is for
+  ///
+  /// In en, this message translates to:
+  /// **'Report a danger on the road with a photo, then follow what is done about it.'**
+  String get welcomeText;
+
+  /// Title of the page that asks for the phone number
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number'**
+  String get phoneTitle;
+
+  /// What happens with the phone number
+  ///
+  /// In en, this message translates to:
+  /// **'We will send you a code by SMS.'**
+  String get phoneText;
+
+  /// Label of the phone number field
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get fieldPhone;
+
+  /// Button that asks for an SMS code
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code'**
+  String get actionSendCode;
+
+  /// The phone number is not valid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 8 digits of a Mauritanian number.'**
+  String get errorPhone;
+
+  /// The server asks to slow down, without saying for how long
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get errorTooManyRequests;
+
+  /// The server refuses to send a code yet. The time counts down, such as 0:42
+  ///
+  /// In en, this message translates to:
+  /// **'Wait {time} before you ask for a code.'**
+  String waitBeforeCode(String time);
+
+  /// Title of the page that asks for the SMS code
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get codeTitle;
+
+  /// Below the title. The phone number is already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'It was sent by SMS to {phone}.'**
+  String codeText(String phone);
+
+  /// Label of the field for the SMS code
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get fieldCode;
+
+  /// Button that sends the code
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get actionSignIn;
+
+  /// The server refused the SMS code, and does not say why
+  ///
+  /// In en, this message translates to:
+  /// **'This code is wrong or no longer valid.'**
+  String get errorCode;
+
+  /// The SMS code is too short
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits of the code.'**
+  String get errorCodeLength;
+
+  /// The server refuses attempts for a while. The time counts down, such as 0:42
+  ///
+  /// In en, this message translates to:
+  /// **'Wait {time} before you try again.'**
+  String waitBeforeTry(String time);
+
+  /// Button that asks for another SMS code
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get actionNewCode;
+
+  /// On the disabled button that asks for another SMS code. The time counts down, such as 0:42
+  ///
+  /// In en, this message translates to:
+  /// **'New code in {time}'**
+  String newCodeIn(String time);
+
+  /// After another SMS code was sent
+  ///
+  /// In en, this message translates to:
+  /// **'We sent you a new code. The old one no longer works.'**
+  String get newCodeSent;
+
+  /// After 5 wrong codes, the server refuses even the right one
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Ask for a new one.'**
+  String get errorCodeBlocked;
+
+  /// Above the phone number field, when the server has ended the session
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get sessionExpired;
+
+  /// Title of the page that asks for the name
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get nameTitle;
+
+  /// Why the app asks for the name
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. The people who check your reports can see it.'**
+  String get nameText;
+
+  /// Label of the name field
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fieldName;
+
+  /// Button that saves the change
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// Button that goes on without giving a name
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get actionSkip;
+
+  /// Title of the page for accounts of the road services
+  ///
+  /// In en, this message translates to:
+  /// **'Account not supported'**
+  String get unsupportedTitle;
+
+  /// The number belongs to a field agent, who cannot use this app. The number is already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'This app is only for citizens. The number {phone} has a staff account.'**
+  String unsupportedText(String phone);
+
+  /// Button that signs out and asks for another phone number
+  ///
+  /// In en, this message translates to:
+  /// **'Use another number'**
+  String get actionOtherNumber;
+
+  /// In the profile, instead of the name when there is none
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name'**
+  String get profileNoName;
+
+  /// Button that ends the session
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get actionSignOut;
+
+  /// Title of the question before the session ends
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// What happens after the session ends
+  ///
+  /// In en, this message translates to:
+  /// **'To sign in again, you will need a new code by SMS.'**
+  String get signOutText;
+
+  /// Button that closes a question without doing anything
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
 }
 
 class _AppLocalizationsDelegate

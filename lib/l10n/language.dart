@@ -1,5 +1,4 @@
-import 'dart:ui';
-
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,6 +7,10 @@ enum AppLanguage {
   ar,
   fr,
   en;
+
+  /// The language on the screen, chosen in the app or taken from the phone.
+  static AppLanguage of(BuildContext context) =>
+      values.byName(Localizations.localeOf(context).languageCode);
 
   Locale get locale => Locale(name);
 }

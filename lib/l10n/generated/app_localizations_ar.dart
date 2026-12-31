@@ -157,4 +157,117 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get galleryStates => 'حالات الصفحات';
+
+  @override
+  String get welcomeText =>
+      'أبلغ عن خطر على الطريق بصورة، ثم تابع ما يتم بشأنه.';
+
+  @override
+  String get phoneTitle => 'رقم هاتفك';
+
+  @override
+  String get phoneText => 'سنرسل إليك رمزًا برسالة نصية.';
+
+  @override
+  String get fieldPhone => 'رقم الهاتف';
+
+  @override
+  String get actionSendCode => 'إرسال الرمز';
+
+  @override
+  String get errorPhone => 'أدخل الأرقام الثمانية لرقم موريتاني.';
+
+  @override
+  String get errorTooManyRequests =>
+      'محاولات كثيرة. يُرجى إعادة المحاولة لاحقًا.';
+
+  @override
+  String waitBeforeCode(String time) {
+    return 'انتظر $time قبل طلب رمز.';
+  }
+
+  @override
+  String get codeTitle => 'أدخل الرمز';
+
+  @override
+  String codeText(String phone) {
+    return 'أُرسل برسالة نصية إلى $phone.';
+  }
+
+  @override
+  String get fieldCode => 'رمز من 6 أرقام';
+
+  @override
+  String get actionSignIn => 'تسجيل الدخول';
+
+  @override
+  String get errorCode => 'هذا الرمز خاطئ أو انتهت صلاحيته.';
+
+  @override
+  String get errorCodeLength => 'أدخل أرقام الرمز الستة.';
+
+  @override
+  String waitBeforeTry(String time) {
+    return 'انتظر $time قبل إعادة المحاولة.';
+  }
+
+  @override
+  String get actionNewCode => 'إرسال رمز جديد';
+
+  @override
+  String newCodeIn(String time) {
+    return 'رمز جديد بعد $time';
+  }
+
+  @override
+  String get newCodeSent =>
+      'أرسلنا إليك رمزًا جديدًا. الرمز القديم لم يعد صالحًا.';
+
+  @override
+  String get errorCodeBlocked => 'رموز خاطئة كثيرة. اطلب رمزًا جديدًا.';
+
+  @override
+  String get sessionExpired => 'انتهت جلستك. يُرجى تسجيل الدخول من جديد.';
+
+  @override
+  String get nameTitle => 'اسمك';
+
+  @override
+  String get nameText => 'اختياري. يمكن لمن يراجعون بلاغاتك رؤيته.';
+
+  @override
+  String get fieldName => 'الاسم الكامل';
+
+  @override
+  String get actionSave => 'حفظ';
+
+  @override
+  String get actionSkip => 'ليس الآن';
+
+  @override
+  String get unsupportedTitle => 'حساب غير مدعوم';
+
+  @override
+  String unsupportedText(String phone) {
+    return 'هذا التطبيق مخصّص للمواطنين فقط. الرقم $phone مرتبط بحساب موظف.';
+  }
+
+  @override
+  String get actionOtherNumber => 'استخدام رقم آخر';
+
+  @override
+  String get profileNoName => 'إضافة اسمك';
+
+  @override
+  String get actionSignOut => 'تسجيل الخروج';
+
+  @override
+  String get signOutTitle => 'هل تريد تسجيل الخروج؟';
+
+  @override
+  String get signOutText =>
+      'لتسجيل الدخول من جديد، ستحتاج إلى رمز جديد برسالة نصية.';
+
+  @override
+  String get actionCancel => 'إلغاء';
 }

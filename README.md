@@ -36,7 +36,17 @@ flutter pub get
 flutter run --dart-define-from-file=.env.dev
 ```
 
-In a debug build, the Profile tab has two pages for development: Components shows every component in every state, and Server connection shows whether the server answers. If a setting is missing or wrong, the app stops and the reason appears in the terminal.
+If a setting is missing or wrong, the app stops and the reason appears in the terminal.
+
+## Sign in
+
+The server does not send real SMS yet. It writes each code in its own log, on a line that starts with `SMS to`. Any Mauritanian number works, and the first sign-in creates the account. The server accepts one code per minute and five per hour for the same number.
+
+The app keeps the session encrypted on the phone, and opens without a connection. Accounts of field agents cannot use it.
+
+## Development pages
+
+In a debug build, the Profile tab has two pages for development: Components shows every component in every state, and Server connection shows whether the server answers.
 
 ## Before each commit
 
@@ -61,7 +71,7 @@ Every text exists in `lib/l10n/app_ar.arb`, `app_fr.arb` and `app_en.arb`. After
 | Folder | Content |
 |---|---|
 | `lib/app/` | The root of the app |
-| `lib/core/` | Settings, network and errors, shared by all features |
+| `lib/core/` | Settings, network, tokens and errors, shared by all features |
 | `lib/design/` | Tokens, theme and shared components |
 | `lib/features/` | One folder per feature, with `data/`, `application/` and `presentation/` |
 | `lib/l10n/` | Texts in the three languages |

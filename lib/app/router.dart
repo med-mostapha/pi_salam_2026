@@ -2,10 +2,20 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:salam/app/developer_links.dart';
 import 'package:salam/app/placeholder_page.dart';
 import 'package:salam/app/tabs_screen.dart';
 import 'package:salam/design/gallery/gallery_screen.dart';
+import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/auth/application/sign_in.dart';
+import 'package:salam/features/auth/data/user.dart';
+import 'package:salam/features/auth/presentation/code_screen.dart';
+import 'package:salam/features/auth/presentation/name_screen.dart';
+import 'package:salam/features/auth/presentation/phone_screen.dart';
+import 'package:salam/features/auth/presentation/unsupported_screen.dart';
+import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
+import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The addresses of the pages.
@@ -15,6 +25,18 @@ abstract final class AppRoutes {
   static const reports = '/reports';
   static const profile = '/profile';
   static const newReport = '/new-report';
+  static const editName = '/edit-name';
+
+  /// Signed out.
+  static const welcome = '/welcome';
+  static const phone = '/welcome/phone';
+  static const code = '/welcome/phone/code';
+
+  /// Just after the first sign-in.
+  static const name = '/name';
+
+  /// For the accounts that are not citizens.
+  static const unsupported = '/unsupported';
 
   /// Debug builds only.
   static const serverCheck = '/server-check';
@@ -22,7 +44,18 @@ abstract final class AppRoutes {
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final router = GoRouter(
+  // The router checks its pages again when this changes. It must not do so for
+  // a new name or language: that can bring back a page that is closing.
+  final access = ValueNotifier(_Access.of(ref.read(sessionProvider)));
+  ref.listen(
+    sessionProvider,
+    (_, session) => access.value = _Access.of(session),
+  );
+
+  late final GoRouter router;
+  router = GoRouter(
+    refreshListenable: access,
+    redirect: (context, state) => access.value.redirect(state.matchedLocation),
     initialLocation: AppRoutes.home,
     routes: [
       StatefulShellRoute.indexedStack(
@@ -46,13 +79,48 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           _tab(
             AppRoutes.profile,
-            (l10n) => PlaceholderPage(
-              title: l10n.tabProfile,
-              icon: Icons.person_outline,
-              showDeveloperPages: kDebugMode,
+            (_) => ProfileScreen(
+              onEditName: () => router.push(AppRoutes.editName),
+              links: const [if (kDebugMode) DeveloperLinks()],
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) =>
+            WelcomeScreen(onContinue: () => context.go(AppRoutes.phone)),
+        routes: [
+          GoRoute(
+            path: 'phone',
+            builder: (context, state) =>
+                PhoneScreen(onCodeSent: () => context.go(AppRoutes.code)),
+            routes: [
+              GoRoute(
+                path: 'code',
+                // A code goes with the number that received it.
+                redirect: (context, state) =>
+                    ref.read(signInProvider).phone == null
+                    ? AppRoutes.phone
+                    : null,
+                builder: (context, state) => const CodeScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.name,
+        builder: (context, state) =>
+            NameScreen(onSkip: ref.read(sessionProvider.notifier).skipName),
+      ),
+      GoRoute(
+        path: AppRoutes.unsupported,
+        builder: (context, state) => const UnsupportedScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.editName,
+        builder: (context, state) => NameScreen(onSaved: () => context.pop()),
       ),
       GoRoute(
         path: AppRoutes.newReport,
@@ -73,9 +141,49 @@ final routerProvider = Provider<GoRouter>((ref) {
       ],
     ],
   );
-  ref.onDispose(router.dispose);
+  ref
+    ..onDispose(router.dispose)
+    ..onDispose(access.dispose);
   return router;
 });
+
+/// Which pages the session opens.
+enum _Access {
+  signIn,
+  signInAgain,
+  name,
+  unsupported,
+  citizen;
+
+  factory _Access.of(SessionState session) => switch (session) {
+    SignedOut(hasExpired: true) => signInAgain,
+    SignedOut() => signIn,
+    SignedIn(:final user) when user.role != UserRole.citizen => unsupported,
+    SignedIn(asksName: true) => name,
+    SignedIn() => citizen,
+  };
+
+  /// Where to go instead of [location], or null when it is open.
+  String? redirect(String location) {
+    // They help most when the sign-in itself does not work.
+    const forDevelopers = {AppRoutes.serverCheck, AppRoutes.gallery};
+    if (forDevelopers.contains(location)) return null;
+
+    final isSignIn = location.startsWith(AppRoutes.welcome);
+    return switch (this) {
+      signIn => isSignIn ? null : AppRoutes.welcome,
+      signInAgain => isSignIn ? null : AppRoutes.phone,
+      name => AppRoutes.name,
+      unsupported => AppRoutes.unsupported,
+      citizen =>
+        isSignIn ||
+                location == AppRoutes.name ||
+                location == AppRoutes.unsupported
+            ? AppRoutes.home
+            : null,
+    };
+  }
+}
 
 StatefulShellBranch _tab(String path, Widget Function(AppLocalizations) page) =>
     StatefulShellBranch(

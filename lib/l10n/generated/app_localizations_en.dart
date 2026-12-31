@@ -156,4 +156,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryStates => 'Page states';
+
+  @override
+  String get welcomeText =>
+      'Report a danger on the road with a photo, then follow what is done about it.';
+
+  @override
+  String get phoneTitle => 'Your phone number';
+
+  @override
+  String get phoneText => 'We will send you a code by SMS.';
+
+  @override
+  String get fieldPhone => 'Phone number';
+
+  @override
+  String get actionSendCode => 'Send the code';
+
+  @override
+  String get errorPhone => 'Enter the 8 digits of a Mauritanian number.';
+
+  @override
+  String get errorTooManyRequests => 'Too many attempts. Try again later.';
+
+  @override
+  String waitBeforeCode(String time) {
+    return 'Wait $time before you ask for a code.';
+  }
+
+  @override
+  String get codeTitle => 'Enter the code';
+
+  @override
+  String codeText(String phone) {
+    return 'It was sent by SMS to $phone.';
+  }
+
+  @override
+  String get fieldCode => '6-digit code';
+
+  @override
+  String get actionSignIn => 'Sign in';
+
+  @override
+  String get errorCode => 'This code is wrong or no longer valid.';
+
+  @override
+  String get errorCodeLength => 'Enter the 6 digits of the code.';
+
+  @override
+  String waitBeforeTry(String time) {
+    return 'Wait $time before you try again.';
+  }
+
+  @override
+  String get actionNewCode => 'Send a new code';
+
+  @override
+  String newCodeIn(String time) {
+    return 'New code in $time';
+  }
+
+  @override
+  String get newCodeSent =>
+      'We sent you a new code. The old one no longer works.';
+
+  @override
+  String get errorCodeBlocked => 'Too many wrong codes. Ask for a new one.';
+
+  @override
+  String get sessionExpired => 'Your session has expired. Sign in again.';
+
+  @override
+  String get nameTitle => 'Your name';
+
+  @override
+  String get nameText =>
+      'Optional. The people who check your reports can see it.';
+
+  @override
+  String get fieldName => 'Full name';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionSkip => 'Not now';
+
+  @override
+  String get unsupportedTitle => 'Account not supported';
+
+  @override
+  String unsupportedText(String phone) {
+    return 'This app is only for citizens. The number $phone has a staff account.';
+  }
+
+  @override
+  String get actionOtherNumber => 'Use another number';
+
+  @override
+  String get profileNoName => 'Add your name';
+
+  @override
+  String get actionSignOut => 'Sign out';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutText =>
+      'To sign in again, you will need a new code by SMS.';
+
+  @override
+  String get actionCancel => 'Cancel';
 }

@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/config/app_config.dart';
+import 'package:salam/core/network/auth_interceptor.dart';
+import 'package:salam/core/network/refresh_interceptor.dart';
+import 'package:salam/core/storage/token_store.dart';
 
 /// How long the app waits for the server.
 abstract final class ApiTimeouts {
@@ -16,8 +19,17 @@ final appConfigProvider = Provider<AppConfig>(
 
 /// The only HTTP client of the app. Use it with the paths of `ApiPaths`.
 final apiClientProvider = Provider<Dio>((ref) {
-  final client = createApiClient(ref.watch(appConfigProvider));
-  ref.onDispose(client.close);
+  final config = ref.watch(appConfigProvider);
+  final store = ref.watch(tokenStoreProvider);
+  final client = createApiClient(config);
+  final refreshClient = createApiClient(config);
+  client.interceptors.addAll([
+    AuthInterceptor(store),
+    RefreshInterceptor(store, client: client, refreshClient: refreshClient),
+  ]);
+  ref
+    ..onDispose(client.close)
+    ..onDispose(refreshClient.close);
   return client;
 });
 

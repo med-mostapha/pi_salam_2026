@@ -7,6 +7,7 @@ import 'package:salam/l10n/language.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
+import '../../support/auth_data.dart';
 import '../../support/local_server.dart';
 
 void main() {
@@ -16,7 +17,11 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 1.15;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(
-      SalamRoot(config: localConfig(8000), savedLanguage: AppLanguage.en),
+      SalamRoot(
+        config: localConfig(8000),
+        savedLanguage: AppLanguage.en,
+        savedSession: savedSession(),
+      ),
     );
     // The page holds animations that never end, so nothing "settles" there.
     Future<void> tap(Finder finder) async {

@@ -7,6 +7,7 @@ import 'package:salam/app/bottom_bar.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/l10n/language.dart';
 
+import '../support/auth_data.dart';
 import '../support/local_server.dart';
 
 void main() {
@@ -15,7 +16,11 @@ void main() {
     AppLanguage language = AppLanguage.en,
   ]) async {
     await tester.pumpWidget(
-      SalamRoot(config: localConfig(8000), savedLanguage: language),
+      SalamRoot(
+        config: localConfig(8000),
+        savedLanguage: language,
+        savedSession: savedSession(),
+      ),
     );
     await tester.pumpAndSettle();
   }
