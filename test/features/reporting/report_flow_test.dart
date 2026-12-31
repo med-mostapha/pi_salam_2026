@@ -124,6 +124,37 @@ void main() {
     });
   });
 
+  group('a photo taken while the app was closed', () {
+    test('starts a report', () async {
+      fake
+        ..files.add('/ready/old.jpg')
+        ..lostPhoto = '/cache/lost.jpg';
+
+      expect(await controller().recoverPhoto(), isTrue);
+      expect(flow().draft.photos, ['/ready/lost.jpg']);
+      expect(fake.files, {'/ready/lost.jpg'}, reason: 'No old photo stays.');
+    });
+
+    test('does nothing when there is none, or it is broken', () async {
+      expect(await controller().recoverPhoto(), isFalse);
+
+      fake
+        ..lostPhoto = '/cache/lost.jpg'
+        ..photoFailure = const PhotoFailure();
+      expect(await controller().recoverPhoto(), isFalse);
+      expect(flow().draft.photos, isEmpty);
+      expect(flow().isPreparing, isFalse);
+    });
+
+    test('is not shown to someone who is signed out', () async {
+      await container.read(sessionProvider.notifier).signOut();
+      fake.lostPhoto = '/cache/lost.jpg';
+
+      expect(await controller().recoverPhoto(), isFalse);
+      expect(flow().draft.photos, isEmpty);
+    });
+  });
+
   group('existing reports', () {
     test('are looked for with the category and the radius', () async {
       fake.nearby = [nearbyJson()];

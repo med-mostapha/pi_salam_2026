@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/reports/category.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/auth/data/user.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/data/nearby_repository.dart';
 import 'package:salam/features/reporting/data/photo_camera.dart';
@@ -177,6 +178,38 @@ class ReportFlowController extends Notifier<ReportFlow> {
     }
     state = state.next(draft: state.draft.copyWith(photos: photos));
     if (place >= 0) await _folder.delete([replaced!]);
+  }
+
+  /// Starts a report with the photo that the last run of the app did not
+  /// receive. False when there is none. Call it once, at the start.
+  Future<bool> recoverPhoto() async {
+    // Drafts are not saved, so the photos of the last run are of no use.
+    await _folder.clear();
+    final source = await ref.read(photoCameraProvider).recover();
+    if (source == null || !ref.mounted) return false;
+    final isCitizen = switch (ref.read(sessionProvider)) {
+      SignedIn(:final user) => user.role == UserRole.citizen,
+      SignedOut() => false,
+    };
+    if (!isCitizen || !state.draft.isEmpty || state.isPreparing) {
+      await _folder.delete([source]);
+      return false;
+    }
+
+    final draft = state.draft.clientRef;
+    state = state.next(isPreparing: true);
+    String? photo;
+    try {
+      photo = await _folder.prepare(source);
+    } on PhotoFailure {
+      // The user has to take it again.
+    }
+    if (!_isStill(draft)) {
+      await _folder.delete([?photo]);
+      return false;
+    }
+    state = state.next(draft: state.draft.copyWith(photos: [?photo]));
+    return photo != null;
   }
 
   Future<void> removePhoto(String photo) async {

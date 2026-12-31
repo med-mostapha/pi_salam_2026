@@ -82,5 +82,16 @@
   "signOutText": "Pour vous reconnecter, il vous faudra un nouveau code par SMS.",
   "actionCancel": "Annuler",
   "stepOf": "Étape {number} sur {count}",
-  "actionLeave": "Fermer"
+  "actionLeave": "Fermer",
+  "captureTitle": "Photo du problème",
+  "captureText": "Prenez une photo nette, depuis un endroit sûr. Vous pouvez en ajouter jusqu'à {max}.",
+  "photoCount": "Photos : {count} sur {max}",
+  "photoNumber": "Photo {number} sur {count}",
+  "actionTakePhoto": "Prendre une photo",
+  "actionAddPhoto": "Ajouter une photo",
+  "actionRetakePhoto": "Reprendre la photo",
+  "actionRemovePhoto": "Supprimer",
+  "errorCamera": "L'appareil photo n'a pas pu s'ouvrir.",
+  "errorPhoto": "Cette photo est inutilisable. Reprenez-la.",
+  "errorReportChanged": "Ce signalement vient de changer. Voici la liste à jour."
 }

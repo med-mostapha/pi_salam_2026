@@ -82,5 +82,16 @@
   "signOutText": "لتسجيل الدخول من جديد، ستحتاج إلى رمز جديد برسالة نصية.",
   "actionCancel": "إلغاء",
   "stepOf": "الخطوة {number} من {count}",
-  "actionLeave": "إغلاق"
+  "actionLeave": "إغلاق",
+  "captureTitle": "صورة المشكلة",
+  "captureText": "التقط صورة واضحة من مكان آمن. يمكنك إضافة ما يصل إلى {max} صور.",
+  "photoCount": "الصور: {count} من {max}",
+  "photoNumber": "الصورة {number} من {count}",
+  "actionTakePhoto": "التقاط صورة",
+  "actionAddPhoto": "إضافة صورة",
+  "actionRetakePhoto": "إعادة التقاطها",
+  "actionRemovePhoto": "حذف",
+  "errorCamera": "تعذّر فتح الكاميرا.",
+  "errorPhoto": "تعذّر استخدام هذه الصورة. التقطها من جديد.",
+  "errorReportChanged": "تغيّر هذا البلاغ للتو. إليك القائمة المحدّثة."
 }

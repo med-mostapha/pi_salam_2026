@@ -279,4 +279,44 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionLeave => 'Fermer';
+
+  @override
+  String get captureTitle => 'Photo du problème';
+
+  @override
+  String captureText(int max) {
+    return 'Prenez une photo nette, depuis un endroit sûr. Vous pouvez en ajouter jusqu\'à $max.';
+  }
+
+  @override
+  String photoCount(int count, int max) {
+    return 'Photos : $count sur $max';
+  }
+
+  @override
+  String photoNumber(int number, int count) {
+    return 'Photo $number sur $count';
+  }
+
+  @override
+  String get actionTakePhoto => 'Prendre une photo';
+
+  @override
+  String get actionAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get actionRetakePhoto => 'Reprendre la photo';
+
+  @override
+  String get actionRemovePhoto => 'Supprimer';
+
+  @override
+  String get errorCamera => 'L\'appareil photo n\'a pas pu s\'ouvrir.';
+
+  @override
+  String get errorPhoto => 'Cette photo est inutilisable. Reprenez-la.';
+
+  @override
+  String get errorReportChanged =>
+      'Ce signalement vient de changer. Voici la liste à jour.';
 }

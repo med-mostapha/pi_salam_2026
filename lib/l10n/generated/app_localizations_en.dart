@@ -277,4 +277,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionLeave => 'Close';
+
+  @override
+  String get captureTitle => 'Photo of the problem';
+
+  @override
+  String captureText(int max) {
+    return 'Take a clear photo, from a safe place. You can add up to $max.';
+  }
+
+  @override
+  String photoCount(int count, int max) {
+    return 'Photos: $count of $max';
+  }
+
+  @override
+  String photoNumber(int number, int count) {
+    return 'Photo $number of $count';
+  }
+
+  @override
+  String get actionTakePhoto => 'Take a photo';
+
+  @override
+  String get actionAddPhoto => 'Add a photo';
+
+  @override
+  String get actionRetakePhoto => 'Take it again';
+
+  @override
+  String get actionRemovePhoto => 'Remove';
+
+  @override
+  String get errorCamera => 'The camera could not be opened.';
+
+  @override
+  String get errorPhoto => 'This photo could not be used. Take it again.';
+
+  @override
+  String get errorReportChanged =>
+      'This report has just changed. Here is the current list.';
 }

@@ -369,5 +369,70 @@
   "actionLeave": "Close",
   "@actionLeave": {
     "description": "Button that leaves the new report."
+  },
+  "captureTitle": "Photo of the problem",
+  "@captureTitle": {
+    "description": "Title of the first step of a new report."
+  },
+  "captureText": "Take a clear photo, from a safe place. You can add up to {max}.",
+  "@captureText": {
+    "description": "Below the title, before the first photo.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "photoCount": "Photos: {count} of {max}",
+  "@photoCount": {
+    "description": "Below the photos of a new report.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "photoNumber": "Photo {number} of {count}",
+  "@photoNumber": {
+    "description": "Title of the choices for one photo, also read aloud.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionTakePhoto": "Take a photo",
+  "@actionTakePhoto": {
+    "description": "Button that opens the camera."
+  },
+  "actionAddPhoto": "Add a photo",
+  "@actionAddPhoto": {
+    "description": "Button that opens the camera for one more photo."
+  },
+  "actionRetakePhoto": "Take it again",
+  "@actionRetakePhoto": {
+    "description": "Choice that replaces a photo."
+  },
+  "actionRemovePhoto": "Remove",
+  "@actionRemovePhoto": {
+    "description": "Choice that removes a photo."
+  },
+  "errorCamera": "The camera could not be opened.",
+  "@errorCamera": {
+    "description": "The phone has no camera, or it is refused."
+  },
+  "errorPhoto": "This photo could not be used. Take it again.",
+  "@errorPhoto": {
+    "description": "The phone could not read or save the photo."
+  },
+  "errorReportChanged": "This report has just changed. Here is the current list.",
+  "@errorReportChanged": {
+    "description": "Another person changed a report while the user was confirming it."
   }
 }

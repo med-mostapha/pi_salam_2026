@@ -597,6 +597,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get actionLeave;
+
+  /// Title of the first step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the problem'**
+  String get captureTitle;
+
+  /// Below the title, before the first photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a clear photo, from a safe place. You can add up to {max}.'**
+  String captureText(int max);
+
+  /// Below the photos of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos: {count} of {max}'**
+  String photoCount(int count, int max);
+
+  /// Title of the choices for one photo, also read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number} of {count}'**
+  String photoNumber(int number, int count);
+
+  /// Button that opens the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get actionTakePhoto;
+
+  /// Button that opens the camera for one more photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get actionAddPhoto;
+
+  /// Choice that replaces a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it again'**
+  String get actionRetakePhoto;
+
+  /// Choice that removes a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get actionRemovePhoto;
+
+  /// The phone has no camera, or it is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not be opened.'**
+  String get errorCamera;
+
+  /// The phone could not read or save the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo could not be used. Take it again.'**
+  String get errorPhoto;
+
+  /// Another person changed a report while the user was confirming it.
+  ///
+  /// In en, this message translates to:
+  /// **'This report has just changed. Here is the current list.'**
+  String get errorReportChanged;
 }
 
 class _AppLocalizationsDelegate

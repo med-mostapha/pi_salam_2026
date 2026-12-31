@@ -16,6 +16,7 @@ import 'package:salam/features/auth/presentation/unsupported_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
+import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The addresses of the pages.
@@ -124,9 +125,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.newReport,
-        builder: (context, state) => PlaceholderPage(
-          title: AppLocalizations.of(context).newReportTitle,
-          icon: Icons.photo_camera_outlined,
+        builder: (context, state) => ReportScreen(
+          onClose: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.home),
         ),
       ),
       if (kDebugMode) ...[

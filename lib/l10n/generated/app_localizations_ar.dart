@@ -278,4 +278,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionLeave => 'إغلاق';
+
+  @override
+  String get captureTitle => 'صورة المشكلة';
+
+  @override
+  String captureText(int max) {
+    return 'التقط صورة واضحة من مكان آمن. يمكنك إضافة ما يصل إلى $max صور.';
+  }
+
+  @override
+  String photoCount(int count, int max) {
+    return 'الصور: $count من $max';
+  }
+
+  @override
+  String photoNumber(int number, int count) {
+    return 'الصورة $number من $count';
+  }
+
+  @override
+  String get actionTakePhoto => 'التقاط صورة';
+
+  @override
+  String get actionAddPhoto => 'إضافة صورة';
+
+  @override
+  String get actionRetakePhoto => 'إعادة التقاطها';
+
+  @override
+  String get actionRemovePhoto => 'حذف';
+
+  @override
+  String get errorCamera => 'تعذّر فتح الكاميرا.';
+
+  @override
+  String get errorPhoto => 'تعذّر استخدام هذه الصورة. التقطها من جديد.';
+
+  @override
+  String get errorReportChanged =>
+      'تغيّر هذا البلاغ للتو. إليك القائمة المحدّثة.';
 }
