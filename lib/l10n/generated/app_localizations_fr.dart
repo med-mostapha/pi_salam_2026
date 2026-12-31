@@ -522,4 +522,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get receiptAlready =>
       'Il était déjà arrivé au premier essai. Les modifications faites ensuite n\'ont pas été ajoutées.';
+
+  @override
+  String get leaveTitle => 'Supprimer ce signalement ?';
+
+  @override
+  String get leaveText =>
+      'Il n\'a pas été envoyé. Ses photos et son texte seront supprimés.';
+
+  @override
+  String get actionDeleteReport => 'Supprimer le signalement';
 }

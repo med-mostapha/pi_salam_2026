@@ -686,5 +686,17 @@
   "receiptAlready": "It had already arrived at the first try. Changes made after that were not added.",
   "@receiptAlready": {
     "description": "Text when an earlier try had reached the server."
+  },
+  "leaveTitle": "Delete this report?",
+  "@leaveTitle": {
+    "description": "Question before leaving a report that was not sent."
+  },
+  "leaveText": "It was not sent. Its photos and text will be deleted.",
+  "@leaveText": {
+    "description": "Below the question before leaving a report."
+  },
+  "actionDeleteReport": "Delete the report",
+  "@actionDeleteReport": {
+    "description": "Button that leaves a report and deletes it."
   }
 }

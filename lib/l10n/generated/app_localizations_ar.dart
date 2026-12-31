@@ -519,4 +519,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get receiptAlready =>
       'كان البلاغ قد وصل من المحاولة الأولى. ولم تُضف التعديلات التي أُجريت بعدها.';
+
+  @override
+  String get leaveTitle => 'هل تريد حذف هذا البلاغ؟';
+
+  @override
+  String get leaveText => 'لم يُرسل البلاغ بعد. ستُحذف صوره ونصه.';
+
+  @override
+  String get actionDeleteReport => 'حذف البلاغ';
 }

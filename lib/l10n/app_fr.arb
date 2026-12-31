@@ -149,5 +149,8 @@
   "receiptReference": "Référence",
   "receiptText": "Merci. Un opérateur va le vérifier.",
   "receiptGrouped": "Merci. Le même problème avait déjà été signalé ici : les deux signalements sont maintenant traités ensemble. Le vôtre garde sa propre référence.",
-  "receiptAlready": "Il était déjà arrivé au premier essai. Les modifications faites ensuite n'ont pas été ajoutées."
+  "receiptAlready": "Il était déjà arrivé au premier essai. Les modifications faites ensuite n'ont pas été ajoutées.",
+  "leaveTitle": "Supprimer ce signalement ?",
+  "leaveText": "Il n'a pas été envoyé. Ses photos et son texte seront supprimés.",
+  "actionDeleteReport": "Supprimer le signalement"
 }

@@ -518,4 +518,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get receiptAlready =>
       'It had already arrived at the first try. Changes made after that were not added.';
+
+  @override
+  String get leaveTitle => 'Delete this report?';
+
+  @override
+  String get leaveText =>
+      'It was not sent. Its photos and text will be deleted.';
+
+  @override
+  String get actionDeleteReport => 'Delete the report';
 }

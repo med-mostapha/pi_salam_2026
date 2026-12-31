@@ -408,12 +408,13 @@ class ReportFlowController extends Notifier<ReportFlow> {
   }
 
   /// Forgets the draft and its photos, and gets ready for the next report.
-  Future<void> discard() {
+  Future<void> discard() async {
+    if (!ref.mounted) return;
     _search++;
     _sending?.cancel();
     final photos = state.draft.photos;
     state = ReportFlow(draft: ReportDraft.empty());
-    return _folder.delete(photos);
+    await _folder.delete(photos);
   }
 
   /// Whether the user still works on the same draft after a wait.

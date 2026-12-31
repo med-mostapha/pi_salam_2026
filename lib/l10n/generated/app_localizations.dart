@@ -999,6 +999,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It had already arrived at the first try. Changes made after that were not added.'**
   String get receiptAlready;
+
+  /// Question before leaving a report that was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this report?'**
+  String get leaveTitle;
+
+  /// Below the question before leaving a report.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not sent. Its photos and text will be deleted.'**
+  String get leaveText;
+
+  /// Button that leaves a report and deletes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the report'**
+  String get actionDeleteReport;
 }
 
 class _AppLocalizationsDelegate

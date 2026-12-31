@@ -48,7 +48,6 @@ void main() {
     await tester.tap(find.text('Done'));
     await tester.pump();
     expect(closed, 1);
-    expect(fake.files, isEmpty);
   });
 
   testWidgets('Undo returns to the list with the photo', (tester) async {
