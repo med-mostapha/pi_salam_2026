@@ -8,6 +8,7 @@ import 'package:salam/features/reporting/presentation/category_step.dart';
 import 'package:salam/features/reporting/presentation/existing_step.dart';
 import 'package:salam/features/reporting/presentation/location_step.dart';
 import 'package:salam/features/reporting/presentation/step_page.dart';
+import 'package:salam/features/reporting/presentation/thanks_page.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The whole flow of a new report, one step at a time.
@@ -24,7 +25,9 @@ class ReportScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final step = ref.watch(reportFlowProvider.select((flow) => flow.step));
+    final (step, end) = ref.watch(
+      reportFlowProvider.select((flow) => (flow.step, flow.end)),
+    );
     void leave() => _leave(ref);
 
     return PopScope(
@@ -34,6 +37,7 @@ class ReportScreen extends ConsumerWidget {
         if (!ref.read(reportFlowProvider.notifier).goBack()) leave();
       },
       child: switch (step) {
+        _ when end is ReportConfirmed => ThanksPage(end, onDone: leave),
         ReportStep.capture => CaptureStep(onLeave: leave),
         ReportStep.category => CategoryStep(onLeave: leave),
         ReportStep.location => LocationStep(onLeave: leave),

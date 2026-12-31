@@ -120,5 +120,13 @@
   "reportIsConfirmed": "Vous l'avez déjà confirmé.",
   "reportPhoto": "Photo du signalement",
   "actionSameProblem": "C'est celui-ci",
-  "actionDifferent": "Le mien est différent"
+  "actionDifferent": "Le mien est différent",
+  "actionDone": "Terminé",
+  "actionUndo": "Annuler ma confirmation",
+  "thanksTitle": "Merci pour votre confirmation",
+  "thanksText": "Votre confirmation aide à montrer l'importance du problème. Votre photo n'a pas été envoyée, et vous ne recevrez pas de nouvelles de ce signalement.",
+  "thanksAgainText": "Vous aviez déjà confirmé ce signalement : rien de nouveau n'a été envoyé.",
+  "thanksMineTitle": "Vous l'avez déjà signalé",
+  "thanksMineText": "Votre premier signalement est toujours ouvert : rien de nouveau n'a été envoyé.",
+  "errorUndo": "Ce signalement a changé : votre confirmation ne peut plus être annulée."
 }

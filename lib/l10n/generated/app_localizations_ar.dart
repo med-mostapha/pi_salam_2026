@@ -420,4 +420,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionDifferent => 'مشكلتي مختلفة';
+
+  @override
+  String get actionDone => 'تم';
+
+  @override
+  String get actionUndo => 'التراجع';
+
+  @override
+  String get thanksTitle => 'شكرًا على تأكيدك';
+
+  @override
+  String get thanksText =>
+      'يساعد تأكيدك على إظهار أهمية المشكلة. لم تُرسل صورتك، ولن تصلك أخبار عن هذا البلاغ.';
+
+  @override
+  String get thanksAgainText =>
+      'سبق أن أكّدت هذا البلاغ، لذلك لم يُرسل أي شيء جديد.';
+
+  @override
+  String get thanksMineTitle => 'لقد أبلغت عنها من قبل';
+
+  @override
+  String get thanksMineText =>
+      'بلاغك الأول ما زال مفتوحًا، لذلك لم يُرسل أي شيء جديد.';
+
+  @override
+  String get errorUndo =>
+      'تغيّر هذا البلاغ، ولم يعد بالإمكان التراجع عن تأكيدك.';
 }

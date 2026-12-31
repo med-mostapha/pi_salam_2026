@@ -825,6 +825,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mine is different'**
   String get actionDifferent;
+
+  /// Button that leaves the last page of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
+  /// Button that takes a confirmation back.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// Title after a report nearby was confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for confirming'**
+  String get thanksTitle;
+
+  /// Text after a report nearby was confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your confirmation helps to show how important the problem is. Your photo was not sent, and you will not receive news of this report.'**
+  String get thanksText;
+
+  /// Text when the user had confirmed the report before.
+  ///
+  /// In en, this message translates to:
+  /// **'You had already confirmed this report, so nothing new was sent.'**
+  String get thanksAgainText;
+
+  /// Title when the report nearby is the user's own.
+  ///
+  /// In en, this message translates to:
+  /// **'You already reported it'**
+  String get thanksMineTitle;
+
+  /// Text when the report nearby is the user's own.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first report is still open, so nothing new was sent.'**
+  String get thanksMineText;
+
+  /// The server refuses to take a confirmation back.
+  ///
+  /// In en, this message translates to:
+  /// **'This report has changed, so your confirmation can no longer be undone.'**
+  String get errorUndo;
 }
 
 class _AppLocalizationsDelegate

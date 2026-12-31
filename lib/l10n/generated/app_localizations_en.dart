@@ -417,4 +417,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionDifferent => 'Mine is different';
+
+  @override
+  String get actionDone => 'Done';
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String get thanksTitle => 'Thank you for confirming';
+
+  @override
+  String get thanksText =>
+      'Your confirmation helps to show how important the problem is. Your photo was not sent, and you will not receive news of this report.';
+
+  @override
+  String get thanksAgainText =>
+      'You had already confirmed this report, so nothing new was sent.';
+
+  @override
+  String get thanksMineTitle => 'You already reported it';
+
+  @override
+  String get thanksMineText =>
+      'Your first report is still open, so nothing new was sent.';
+
+  @override
+  String get errorUndo =>
+      'This report has changed, so your confirmation can no longer be undone.';
 }

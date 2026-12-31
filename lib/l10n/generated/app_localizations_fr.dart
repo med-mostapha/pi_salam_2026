@@ -420,4 +420,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionDifferent => 'Le mien est différent';
+
+  @override
+  String get actionDone => 'Terminé';
+
+  @override
+  String get actionUndo => 'Annuler ma confirmation';
+
+  @override
+  String get thanksTitle => 'Merci pour votre confirmation';
+
+  @override
+  String get thanksText =>
+      'Votre confirmation aide à montrer l\'importance du problème. Votre photo n\'a pas été envoyée, et vous ne recevrez pas de nouvelles de ce signalement.';
+
+  @override
+  String get thanksAgainText =>
+      'Vous aviez déjà confirmé ce signalement : rien de nouveau n\'a été envoyé.';
+
+  @override
+  String get thanksMineTitle => 'Vous l\'avez déjà signalé';
+
+  @override
+  String get thanksMineText =>
+      'Votre premier signalement est toujours ouvert : rien de nouveau n\'a été envoyé.';
+
+  @override
+  String get errorUndo =>
+      'Ce signalement a changé : votre confirmation ne peut plus être annulée.';
 }

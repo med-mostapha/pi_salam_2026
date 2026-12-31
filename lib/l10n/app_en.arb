@@ -565,5 +565,37 @@
   "actionDifferent": "Mine is different",
   "@actionDifferent": {
     "description": "Button that goes on with a new report."
+  },
+  "actionDone": "Done",
+  "@actionDone": {
+    "description": "Button that leaves the last page of a new report."
+  },
+  "actionUndo": "Undo",
+  "@actionUndo": {
+    "description": "Button that takes a confirmation back."
+  },
+  "thanksTitle": "Thank you for confirming",
+  "@thanksTitle": {
+    "description": "Title after a report nearby was confirmed."
+  },
+  "thanksText": "Your confirmation helps to show how important the problem is. Your photo was not sent, and you will not receive news of this report.",
+  "@thanksText": {
+    "description": "Text after a report nearby was confirmed."
+  },
+  "thanksAgainText": "You had already confirmed this report, so nothing new was sent.",
+  "@thanksAgainText": {
+    "description": "Text when the user had confirmed the report before."
+  },
+  "thanksMineTitle": "You already reported it",
+  "@thanksMineTitle": {
+    "description": "Title when the report nearby is the user's own."
+  },
+  "thanksMineText": "Your first report is still open, so nothing new was sent.",
+  "@thanksMineText": {
+    "description": "Text when the report nearby is the user's own."
+  },
+  "errorUndo": "This report has changed, so your confirmation can no longer be undone.",
+  "@errorUndo": {
+    "description": "The server refuses to take a confirmation back."
   }
 }
