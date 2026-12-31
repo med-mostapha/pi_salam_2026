@@ -5,6 +5,7 @@ import 'package:salam/core/network/api_client.dart';
 import 'package:salam/design/theme/app_theme.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
+import 'package:salam/l10n/localizations_delegates.dart';
 
 /// The application with everything it needs around it.
 class SalamRoot extends StatelessWidget {
@@ -29,11 +30,7 @@ class SalamApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-    // Listed by hand: the generated list still uses the built-in library.
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-      ...GlobalMaterialLocalizations.delegates,
-    ],
+    localizationsDelegates: localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     theme: _latinTheme,
     // The language is known only here, below the localizations.
