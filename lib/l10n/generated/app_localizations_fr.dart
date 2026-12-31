@@ -590,4 +590,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportsMayBeOld => 'Ces signalements ont peut-être changé depuis.';
+
+  @override
+  String get reportTitle => 'Signalement';
+
+  @override
+  String get reportNotFound => 'Ce signalement est introuvable.';
+
+  @override
+  String get reportMayBeOld => 'Ce signalement a peut-être changé depuis.';
+
+  @override
+  String get reportLandmark => 'Point de repère';
+
+  @override
+  String get reportSentOn => 'Envoyé le';
 }

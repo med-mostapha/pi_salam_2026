@@ -168,5 +168,10 @@
   "reportsNoneActive": "Vous n'avez aucun signalement en cours.",
   "reportsNoneFinished": "Aucun signalement n'est terminé pour le moment.",
   "actionNewReport": "Signaler un problème",
-  "reportsMayBeOld": "Ces signalements ont peut-être changé depuis."
+  "reportsMayBeOld": "Ces signalements ont peut-être changé depuis.",
+  "reportTitle": "Signalement",
+  "reportNotFound": "Ce signalement est introuvable.",
+  "reportMayBeOld": "Ce signalement a peut-être changé depuis.",
+  "reportLandmark": "Point de repère",
+  "reportSentOn": "Envoyé le"
 }

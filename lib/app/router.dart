@@ -16,6 +16,7 @@ import 'package:salam/features/auth/presentation/unsupported_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
+import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -28,6 +29,7 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const newReport = '/new-report';
   static const editName = '/edit-name';
+  static String report(String id) => '/report/$id';
 
   /// Signed out.
   static const welcome = '/welcome';
@@ -74,9 +76,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           _tab(
             AppRoutes.reports,
-            // Its page comes with P5-06.
             (_) => MyReportsScreen(
-              onOpen: (_) {},
+              onOpen: (report) => router.push(AppRoutes.report(report.id)),
               onReport: () => router.push(AppRoutes.newReport),
             ),
           ),
@@ -124,6 +125,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.editName,
         builder: (context, state) => NameScreen(onSaved: () => context.pop()),
+      ),
+      GoRoute(
+        path: AppRoutes.report(':id'),
+        builder: (context, state) =>
+            ReportDetailScreen(state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.newReport,

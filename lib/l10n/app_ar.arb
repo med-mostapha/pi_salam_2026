@@ -168,5 +168,10 @@
   "reportsNoneActive": "ليست لديك بلاغات جارية.",
   "reportsNoneFinished": "لا توجد بلاغات منتهية بعد.",
   "actionNewReport": "الإبلاغ عن مشكلة",
-  "reportsMayBeOld": "ربما تغيّرت هذه البلاغات منذ ذلك الحين."
+  "reportsMayBeOld": "ربما تغيّرت هذه البلاغات منذ ذلك الحين.",
+  "reportTitle": "البلاغ",
+  "reportNotFound": "تعذّر العثور على هذا البلاغ.",
+  "reportMayBeOld": "ربما تغيّر هذا البلاغ منذ ذلك الحين.",
+  "reportLandmark": "معلم قريب",
+  "reportSentOn": "تاريخ الإرسال"
 }

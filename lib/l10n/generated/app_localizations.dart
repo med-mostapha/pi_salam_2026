@@ -1113,6 +1113,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These reports may have changed since.'**
   String get reportsMayBeOld;
+
+  /// Title of the page of one report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportTitle;
+
+  /// When the server does not know the report, or it belongs to someone else.
+  ///
+  /// In en, this message translates to:
+  /// **'This report was not found.'**
+  String get reportNotFound;
+
+  /// After the reason why the report could not be read again.
+  ///
+  /// In en, this message translates to:
+  /// **'This report may have changed since.'**
+  String get reportMayBeOld;
+
+  /// Name of the landmark on the page of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark'**
+  String get reportLandmark;
+
+  /// Name of the date on the page of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent on'**
+  String get reportSentOn;
 }
 
 class _AppLocalizationsDelegate

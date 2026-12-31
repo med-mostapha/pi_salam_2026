@@ -584,4 +584,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsMayBeOld => 'These reports may have changed since.';
+
+  @override
+  String get reportTitle => 'Report';
+
+  @override
+  String get reportNotFound => 'This report was not found.';
+
+  @override
+  String get reportMayBeOld => 'This report may have changed since.';
+
+  @override
+  String get reportLandmark => 'Landmark';
+
+  @override
+  String get reportSentOn => 'Sent on';
 }

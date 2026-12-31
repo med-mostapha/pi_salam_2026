@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/my_reports/application/my_reports.dart';
+import 'package:salam/features/my_reports/application/report_detail.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 
 import '../../support/auth_data.dart';
@@ -104,12 +105,15 @@ void main() {
   });
 
   test('reads the list again when a report has changed', () async {
+    container.listen(provider, (_, _) {});
     await container.read(provider.future);
-    controller().compare(myReport('1'));
+    container.read(latestReportProvider.notifier).announce(myReport('1'));
     await container.read(provider.future);
     expect(fake.calls, hasLength(1));
 
-    controller().compare(myReport('1', status: 'verified'));
+    container
+        .read(latestReportProvider.notifier)
+        .announce(myReport('1', status: 'verified'));
     await container.read(provider.future);
     expect(fake.calls, hasLength(2));
   });

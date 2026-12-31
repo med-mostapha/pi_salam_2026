@@ -582,4 +582,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportsMayBeOld => 'ربما تغيّرت هذه البلاغات منذ ذلك الحين.';
+
+  @override
+  String get reportTitle => 'البلاغ';
+
+  @override
+  String get reportNotFound => 'تعذّر العثور على هذا البلاغ.';
+
+  @override
+  String get reportMayBeOld => 'ربما تغيّر هذا البلاغ منذ ذلك الحين.';
+
+  @override
+  String get reportLandmark => 'معلم قريب';
+
+  @override
+  String get reportSentOn => 'تاريخ الإرسال';
 }

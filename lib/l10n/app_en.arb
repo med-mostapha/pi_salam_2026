@@ -765,5 +765,25 @@
   "reportsMayBeOld": "These reports may have changed since.",
   "@reportsMayBeOld": {
     "description": "After the reason why the list could not be read again."
+  },
+  "reportTitle": "Report",
+  "@reportTitle": {
+    "description": "Title of the page of one report."
+  },
+  "reportNotFound": "This report was not found.",
+  "@reportNotFound": {
+    "description": "When the server does not know the report, or it belongs to someone else."
+  },
+  "reportMayBeOld": "This report may have changed since.",
+  "@reportMayBeOld": {
+    "description": "After the reason why the report could not be read again."
+  },
+  "reportLandmark": "Landmark",
+  "@reportLandmark": {
+    "description": "Name of the landmark on the page of a report."
+  },
+  "reportSentOn": "Sent on",
+  "@reportSentOn": {
+    "description": "Name of the date on the page of a report."
   }
 }

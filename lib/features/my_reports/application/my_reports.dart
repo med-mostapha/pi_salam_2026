@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/my_reports/application/report_detail.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
@@ -41,6 +42,9 @@ class MyReports extends AsyncNotifier<MyReportsList> {
     );
     ref.listen(reportFlowProvider.select((flow) => flow.end), (_, end) {
       if (end is ReportSent) ref.invalidateSelf();
+    });
+    ref.listen(latestReportProvider, (_, report) {
+      if (report != null) _compare(report);
     });
     if (user == null) return const MyReportsList(reports: [], hasMore: false);
 
@@ -89,7 +93,7 @@ class MyReports extends AsyncNotifier<MyReportsList> {
   }
 
   /// Reads the list again when it says something else than [fresh].
-  void compare(MyReport fresh) {
+  void _compare(MyReport fresh) {
     final known = state.value?.reports
         .where((report) => report.id == fresh.id)
         .firstOrNull;

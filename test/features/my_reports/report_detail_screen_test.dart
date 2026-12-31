@@ -1,0 +1,126 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:salam/core/network/api_client.dart';
+import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/design/widgets/state_views.dart';
+import 'package:salam/features/my_reports/data/my_report.dart';
+import 'package:salam/features/my_reports/data/my_reports_repository.dart';
+import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
+
+import '../../support/fake_my_reports.dart';
+import '../../support/fake_reporting.dart';
+import '../../support/fixtures.dart';
+import '../../support/local_server.dart';
+import '../../support/phone_view.dart';
+import '../../support/pump_component.dart';
+
+void main() {
+  late FakeMyReports fake;
+  setUp(() => fake = FakeMyReports());
+
+  /// Opens a real answer of the server on a page that is high enough to show
+  /// it whole.
+  Future<void> open(
+    WidgetTester tester, {
+    String? fixture,
+    Map<String, Object?> changes = const {},
+    String language = 'en',
+  }) async {
+    if (fixture != null) {
+      fake.detail = MyReportDetail.fromJson(
+        reportFixture(fixture)..addAll(changes),
+      );
+    }
+    usePhoneView(tester, const Size(360, 2400));
+    await pumpComponent(
+      tester,
+      ProviderScope(
+        retry: (_, _) => null,
+        overrides: [
+          ...FakeReporting().overrides,
+          appConfigProvider.overrideWithValue(localConfig(8000)),
+          myReportsRepositoryProvider.overrideWithValue(fake),
+        ],
+        child: const ReportDetailScreen('report-1'),
+      ),
+      language: language,
+    );
+    await tester.pump();
+    await tester.pump();
+  }
+
+  testWidgets('shows what was sent', (tester) async {
+    await open(tester, fixture: 'verified');
+
+    expect(fake.calls, ['read report-1']);
+    expect(find.text('Pothole'), findsOneWidget);
+    expect(find.text('Verified'), findsOneWidget);
+    expect(find.text('A deep hole'), findsOneWidget);
+    expect(find.text('Near the market'), findsOneWidget);
+    expect(find.text(fake.detail!.report.reference), findsOneWidget);
+    expect(find.text('People are in danger'), findsNothing);
+  });
+
+  testWidgets('leaves out what the user did not give', (tester) async {
+    await open(
+      tester,
+      fixture: 'verified',
+      changes: {'address': '', 'people_in_danger': true},
+    );
+
+    expect(find.text('Landmark'), findsNothing);
+    expect(find.text('People are in danger'), findsOneWidget);
+  });
+
+  testWidgets('the reference is read from left to right in Arabic', (
+    tester,
+  ) async {
+    await open(tester, fixture: 'verified', language: 'ar');
+
+    expect(
+      tester.widget<SelectableText>(find.byType(SelectableText)).textDirection,
+      TextDirection.ltr,
+    );
+  });
+
+  testWidgets('a report of someone else is not found', (tester) async {
+    fake.failure = const NotFoundFailure();
+    await open(tester);
+
+    expect(find.textContaining('was not found'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+  });
+
+  testWidgets('loads, fails, and tries again', (tester) async {
+    fake
+      ..pause = Completer()
+      ..failure = const TimeoutFailure();
+    await open(tester);
+    expect(find.byType(LoadingCards), findsOneWidget);
+    fake.pause!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Try again'), findsOneWidget);
+
+    fake
+      ..failure = null
+      ..detail = MyReportDetail.fromJson(reportFixture('closed'));
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.text('Resolved'), findsOneWidget);
+  });
+
+  testWidgets('without internet, the report stays, with a warning', (
+    tester,
+  ) async {
+    await open(tester, fixture: 'verified');
+    fake.failure = const NetworkFailure();
+    await tester.fling(find.text('A deep hole'), const Offset(0, 600), 1000);
+    await tester.pumpAndSettle();
+
+    expect(find.text('A deep hole'), findsOneWidget);
+    expect(find.textContaining('may have changed'), findsOneWidget);
+  });
+}
