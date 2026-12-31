@@ -66,4 +66,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String stateOffline(String date) {
     return 'You are offline. This was saved on $date.';
   }
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabMap => 'Map';
+
+  @override
+  String get tabReports => 'Reports';
+
+  @override
+  String get tabProfile => 'Profile';
+
+  @override
+  String get actionReport => 'Report';
+
+  @override
+  String get reportsTitle => 'My reports';
+
+  @override
+  String get newReportTitle => 'New report';
+
+  @override
+  String get comingSoon => 'Coming soon.';
 }

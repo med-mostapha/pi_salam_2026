@@ -207,6 +207,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are offline. This was saved on {date}.'**
   String stateOffline(String date);
+
+  /// Tab in the bottom bar. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// Tab in the bottom bar and title of its page. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get tabMap;
+
+  /// Tab in the bottom bar: the reports of the user. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get tabReports;
+
+  /// Tab in the bottom bar and title of its page. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfile;
+
+  /// Button in the middle of the bottom bar: report an incident. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get actionReport;
+
+  /// Title of the page with the reports of the user
+  ///
+  /// In en, this message translates to:
+  /// **'My reports'**
+  String get reportsTitle;
+
+  /// Title of the page where an incident is reported
+  ///
+  /// In en, this message translates to:
+  /// **'New report'**
+  String get newReportTitle;
+
+  /// On a page that is not built yet
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon.'**
+  String get comingSoon;
 }
 
 class _AppLocalizationsDelegate

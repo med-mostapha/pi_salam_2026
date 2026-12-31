@@ -57,4 +57,7 @@ extension AppTextStyles on TextTheme {
   TextStyle get label => labelLarge!;
   TextStyle get body => bodyLarge!;
   TextStyle get caption => bodySmall!;
+
+  /// The selected tab.
+  TextStyle get captionStrong => caption.copyWith(fontWeight: FontWeight.bold);
 }

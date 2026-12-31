@@ -17,5 +17,13 @@
   "statusClosed": "تمت المعالجة",
   "statusRejected": "لم يُقبل",
   "statusUnknown": "حالة غير معروفة",
-  "stateOffline": "أنت غير متصل بالإنترنت. حُفظ هذا المحتوى في {date}."
+  "stateOffline": "أنت غير متصل بالإنترنت. حُفظ هذا المحتوى في {date}.",
+  "tabHome": "الرئيسية",
+  "tabMap": "الخريطة",
+  "tabReports": "بلاغاتي",
+  "tabProfile": "حسابي",
+  "actionReport": "إبلاغ",
+  "reportsTitle": "بلاغاتي",
+  "newReportTitle": "بلاغ جديد",
+  "comingSoon": "قريبًا."
 }

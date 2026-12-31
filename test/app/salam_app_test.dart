@@ -2,9 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
 
 import '../support/local_server.dart';
+import '../support/open_page.dart';
 
 /// Lets real network events reach the app until [finder] matches.
 Future<void> _pumpUntil(WidgetTester tester, Finder finder) async {
@@ -35,14 +37,18 @@ void main() {
       ),
     ))!;
     final config = localConfig(server.port);
+    Future<void> startApp() async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(SalamRoot(config: config));
+      await openPage(tester, AppRoutes.serverCheck);
+    }
 
-    await tester.pumpWidget(SalamRoot(config: config));
+    await startApp();
     await _pumpUntil(tester, find.text('Connected'));
 
     // A new start of the app while the database is down.
     isReady = false;
-    await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(SalamRoot(config: config));
+    await startApp();
     await _pumpUntil(tester, find.textContaining('has a problem'));
 
     isReady = true;
@@ -51,8 +57,7 @@ void main() {
 
     // The server itself is stopped.
     await tester.runAsync(() => server.close(force: true));
-    await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(SalamRoot(config: config));
+    await startApp();
     await _pumpUntil(tester, find.textContaining('cannot be reached'));
     expect(find.text('Try again'), findsOneWidget);
   });

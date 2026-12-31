@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:salam/app/router.dart';
 import 'package:salam/core/config/app_config.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/design/theme/app_theme.dart';
-import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 import 'package:salam/l10n/language.dart';
 import 'package:salam/l10n/localizations_delegates.dart';
@@ -33,7 +33,8 @@ class SalamApp extends ConsumerWidget {
   const SalamApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+    routerConfig: ref.watch(routerProvider),
     locale: ref.watch(languageProvider)?.locale,
     onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
     localizationsDelegates: localizationsDelegates,
@@ -46,6 +47,5 @@ class SalamApp extends ConsumerWidget {
           : _latinTheme,
       child: child!,
     ),
-    home: const ServerCheckScreen(),
   );
 }

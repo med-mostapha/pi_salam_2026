@@ -67,4 +67,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String stateOffline(String date) {
     return 'Vous êtes hors ligne. Contenu enregistré le $date.';
   }
+
+  @override
+  String get tabHome => 'Accueil';
+
+  @override
+  String get tabMap => 'Carte';
+
+  @override
+  String get tabReports => 'Suivi';
+
+  @override
+  String get tabProfile => 'Profil';
+
+  @override
+  String get actionReport => 'Signaler';
+
+  @override
+  String get reportsTitle => 'Mes signalements';
+
+  @override
+  String get newReportTitle => 'Nouveau signalement';
+
+  @override
+  String get comingSoon => 'Bientôt disponible.';
 }

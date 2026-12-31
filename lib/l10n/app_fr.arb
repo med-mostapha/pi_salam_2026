@@ -17,5 +17,13 @@
   "statusClosed": "Résolu",
   "statusRejected": "Non retenu",
   "statusUnknown": "Statut inconnu",
-  "stateOffline": "Vous êtes hors ligne. Contenu enregistré le {date}."
+  "stateOffline": "Vous êtes hors ligne. Contenu enregistré le {date}.",
+  "tabHome": "Accueil",
+  "tabMap": "Carte",
+  "tabReports": "Suivi",
+  "tabProfile": "Profil",
+  "actionReport": "Signaler",
+  "reportsTitle": "Mes signalements",
+  "newReportTitle": "Nouveau signalement",
+  "comingSoon": "Bientôt disponible."
 }

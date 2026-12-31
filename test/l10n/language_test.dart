@@ -60,16 +60,16 @@ void main() {
         Directionality.of(tester.element(find.text(title)));
 
     await startApp();
-    expect(direction('Server connection'), TextDirection.ltr);
+    expect(direction('Map'), TextDirection.ltr);
 
     final container = ProviderScope.containerOf(
       tester.element(find.byType(SalamApp)),
     );
     await container.read(languageProvider.notifier).choose(AppLanguage.ar);
     await tester.pumpAndSettle();
-    expect(direction('الاتصال بالخادم'), TextDirection.rtl);
+    expect(direction('الخريطة'), TextDirection.rtl);
 
     await startApp();
-    expect(direction('الاتصال بالخادم'), TextDirection.rtl);
+    expect(direction('الخريطة'), TextDirection.rtl);
   });
 }

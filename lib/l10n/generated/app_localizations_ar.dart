@@ -67,4 +67,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String stateOffline(String date) {
     return 'أنت غير متصل بالإنترنت. حُفظ هذا المحتوى في $date.';
   }
+
+  @override
+  String get tabHome => 'الرئيسية';
+
+  @override
+  String get tabMap => 'الخريطة';
+
+  @override
+  String get tabReports => 'بلاغاتي';
+
+  @override
+  String get tabProfile => 'حسابي';
+
+  @override
+  String get actionReport => 'إبلاغ';
+
+  @override
+  String get reportsTitle => 'بلاغاتي';
+
+  @override
+  String get newReportTitle => 'بلاغ جديد';
+
+  @override
+  String get comingSoon => 'قريبًا.';
 }

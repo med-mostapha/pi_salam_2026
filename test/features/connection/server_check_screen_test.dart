@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
@@ -11,6 +12,7 @@ import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/connection/data/connection_repository.dart';
 
 import '../../support/local_server.dart';
+import '../../support/open_page.dart';
 
 /// Each check waits until the test completes or fails it.
 class _FakeRepository implements ConnectionRepository {
@@ -68,7 +70,7 @@ void main() {
         child: const SalamApp(),
       ),
     );
-    await tester.pump();
+    await openPage(tester, AppRoutes.serverCheck);
   }
 
   for (final MapEntry(key: language, value: text) in _texts.entries) {

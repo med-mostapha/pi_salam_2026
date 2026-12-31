@@ -76,5 +76,37 @@
         "type": "String"
       }
     }
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Tab in the bottom bar. Keep it short"
+  },
+  "tabMap": "Map",
+  "@tabMap": {
+    "description": "Tab in the bottom bar and title of its page. Keep it short"
+  },
+  "tabReports": "Reports",
+  "@tabReports": {
+    "description": "Tab in the bottom bar: the reports of the user. Keep it short"
+  },
+  "tabProfile": "Profile",
+  "@tabProfile": {
+    "description": "Tab in the bottom bar and title of its page. Keep it short"
+  },
+  "actionReport": "Report",
+  "@actionReport": {
+    "description": "Button in the middle of the bottom bar: report an incident. Keep it short"
+  },
+  "reportsTitle": "My reports",
+  "@reportsTitle": {
+    "description": "Title of the page with the reports of the user"
+  },
+  "newReportTitle": "New report",
+  "@newReportTitle": {
+    "description": "Title of the page where an incident is reported"
+  },
+  "comingSoon": "Coming soon.",
+  "@comingSoon": {
+    "description": "On a page that is not built yet"
   }
 }
