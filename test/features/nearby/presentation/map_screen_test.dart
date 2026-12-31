@@ -8,6 +8,7 @@ import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/nearby/presentation/map_screen.dart';
+import 'package:salam/features/nearby/presentation/nearby_card.dart';
 import 'package:salam/features/nearby/presentation/report_pin.dart';
 import 'package:salam/features/reporting/data/location_service.dart';
 
@@ -212,5 +213,29 @@ void main() {
 
     expect(find.text('Try again'), findsNothing);
     expect(find.text('Search this area'), findsOneWidget);
+  });
+
+  testWidgets('shows the same reports as a list, and goes back', (
+    tester,
+  ) async {
+    fake.nearby = [here('1'), here('2')];
+    await open(tester);
+    final place = camera(tester).center;
+    await tester.tap(find.byTooltip('Show as a list'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NearbyCard), findsNWidgets(2));
+    expect(find.byType(ReportPin), findsNothing);
+    expect(find.text('2 open reports here'), findsOneWidget);
+
+    await tester.tap(find.byType(NearbyCard).first);
+    await tester.pumpAndSettle();
+    expect(find.text('I see it too'), findsOneWidget);
+    await tester.tapAt(const Offset(180, 60));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Show the map'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ReportPin), findsNWidgets(2));
+    expect(camera(tester).center, place);
   });
 }

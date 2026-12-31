@@ -13,6 +13,7 @@ import 'package:salam/features/nearby/application/nearby_reports.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/presentation/location_problem_view.dart';
 import 'package:salam/features/nearby/presentation/map_filters.dart';
+import 'package:salam/features/nearby/presentation/nearby_card.dart';
 import 'package:salam/features/nearby/presentation/nearby_sheet.dart';
 import 'package:salam/features/nearby/presentation/report_pin.dart';
 import 'package:salam/features/reporting/data/location_service.dart';
@@ -43,6 +44,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   /// Whether the last search covered the whole map.
   var _isWhole = true;
+
+  /// Shows the reports as cards instead of pins.
+  var _isList = false;
 
   NearbyReports get _controller => ref.read(_provider.notifier);
 
@@ -96,57 +100,77 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final view = ref.watch(_provider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.tabMap)),
+      appBar: AppBar(
+        title: Text(l10n.tabMap),
+        actions: [
+          IconButton(
+            onPressed: () => setState(() => _isList = !_isList),
+            tooltip: _isList ? l10n.actionShowMap : l10n.actionShowList,
+            icon: Icon(_isList ? Icons.map_outlined : Icons.list),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
             const MapFilters(),
             Expanded(
-              child: Stack(
+              // The map stays behind the list, at the same place.
+              child: IndexedStack(
+                sizing: StackFit.expand,
+                index: _isList ? 1 : 0,
                 children: [
-                  SalamMap(
-                    controller: _map,
-                    center: SalamMap.city,
-                    zoom: SalamMap.cityZoom,
-                    label: l10n.mapReportsLabel,
-                    onMoved: (_) => _controller.moved(),
-                    pins: [
-                      if (_place case final place?)
-                        Marker(
-                          point: place,
-                          child: const Icon(
-                            Icons.my_location,
-                            color: AppColors.asphalt,
+                  Stack(
+                    children: [
+                      SalamMap(
+                        controller: _map,
+                        center: SalamMap.city,
+                        zoom: SalamMap.cityZoom,
+                        label: l10n.mapReportsLabel,
+                        onMoved: (_) => _controller.moved(),
+                        pins: [
+                          if (_place case final place?)
+                            Marker(
+                              point: place,
+                              child: const Icon(
+                                Icons.my_location,
+                                color: AppColors.asphalt,
+                              ),
+                            ),
+                          // The nearest is drawn last, above the others.
+                          for (final report in view.reports.reversed)
+                            Marker(
+                              point: report.point,
+                              width: ReportPin.size,
+                              height: ReportPin.size,
+                              child: ReportPin(
+                                report,
+                                onTap: () => _open(report),
+                              ),
+                            ),
+                        ],
+                      ),
+                      if (view.hasMoved)
+                        Padding(
+                          padding: const EdgeInsets.all(AppSpacing.space12),
+                          child: SalamButton.primary(
+                            label: l10n.actionSearchArea,
+                            icon: Icons.search,
+                            onPressed: _searchHere,
                           ),
                         ),
-                      // The nearest is drawn last, above the others.
-                      for (final report in view.reports.reversed)
-                        Marker(
-                          point: report.point,
-                          width: ReportPin.size,
-                          height: ReportPin.size,
-                          child: ReportPin(report, onTap: () => _open(report)),
+                      Align(
+                        alignment: AlignmentDirectional.bottomEnd,
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.space12),
+                          child: MyPositionButton(
+                            onPressed: view.isLocating ? null : _locate,
+                          ),
                         ),
+                      ),
                     ],
                   ),
-                  if (view.hasMoved)
-                    Padding(
-                      padding: const EdgeInsets.all(AppSpacing.space12),
-                      child: SalamButton.primary(
-                        label: l10n.actionSearchArea,
-                        icon: Icons.search,
-                        onPressed: _searchHere,
-                      ),
-                    ),
-                  Align(
-                    alignment: AlignmentDirectional.bottomEnd,
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.space12),
-                      child: MyPositionButton(
-                        onPressed: view.isLocating ? null : _locate,
-                      ),
-                    ),
-                  ),
+                  _Cards(view.reports, onOpen: _open),
                 ],
               ),
             ),
@@ -161,6 +185,23 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       ),
     );
   }
+}
+
+/// The same reports as on the map, the nearest first.
+class _Cards extends StatelessWidget {
+  const _Cards(this.reports, {required this.onOpen});
+
+  final List<NearbyReport> reports;
+  final ValueChanged<NearbyReport> onOpen;
+
+  @override
+  Widget build(BuildContext context) => ListView.separated(
+    padding: const EdgeInsets.all(AppSpacing.space16),
+    itemCount: reports.length,
+    separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.space12),
+    itemBuilder: (_, index) =>
+        NearbyCard(reports[index], onTap: () => onOpen(reports[index])),
+  );
 }
 
 /// Says below the map what it shows.

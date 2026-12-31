@@ -746,4 +746,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mapLocationNotFound =>
       'Votre position est introuvable. Réessayez à l\'extérieur, ou déplacez la carte.';
+
+  @override
+  String get actionShowList => 'Afficher en liste';
+
+  @override
+  String get actionShowMap => 'Afficher la carte';
 }

@@ -740,4 +740,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mapLocationNotFound =>
       'Your position was not found. Try again outside, or move the map.';
+
+  @override
+  String get actionShowList => 'Show as a list';
+
+  @override
+  String get actionShowMap => 'Show the map';
 }

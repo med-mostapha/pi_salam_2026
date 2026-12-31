@@ -1371,6 +1371,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your position was not found. Try again outside, or move the map.'**
   String get mapLocationNotFound;
+
+  /// Button of the Map tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as a list'**
+  String get actionShowList;
+
+  /// Button of the Map tab, above the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the map'**
+  String get actionShowMap;
 }
 
 class _AppLocalizationsDelegate

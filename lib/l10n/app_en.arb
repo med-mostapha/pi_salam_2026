@@ -949,5 +949,13 @@
   "mapLocationNotFound": "Your position was not found. Try again outside, or move the map.",
   "@mapLocationNotFound": {
     "description": "Below the map of the Map tab, when the phone gives no position."
+  },
+  "actionShowList": "Show as a list",
+  "@actionShowList": {
+    "description": "Button of the Map tab."
+  },
+  "actionShowMap": "Show the map",
+  "@actionShowMap": {
+    "description": "Button of the Map tab, above the list."
   }
 }

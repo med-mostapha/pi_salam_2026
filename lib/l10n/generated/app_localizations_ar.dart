@@ -737,4 +737,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mapLocationNotFound =>
       'تعذّر تحديد موقعك. حاول مجددًا في الخارج، أو حرّك الخريطة.';
+
+  @override
+  String get actionShowList => 'عرض كقائمة';
+
+  @override
+  String get actionShowMap => 'عرض الخريطة';
 }
