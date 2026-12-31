@@ -50,3 +50,11 @@ Map<String, Object?> nearbyJson({
   'is_confirmed_by_me': isConfirmedByMe,
   'created_at': '2026-12-31T10:20:30.123456Z',
 };
+
+/// The answer to a report that was sent.
+Map<String, Object?> sentJson({String? duplicateOf}) => {
+  'id': 'report-9',
+  'reference': 'BLG-7K2M9QXA',
+  'status': duplicateOf == null ? 'submitted' : 'verified',
+  'duplicate_of': duplicateOf,
+};
