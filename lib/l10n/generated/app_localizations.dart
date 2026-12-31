@@ -555,6 +555,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use another number'**
   String get actionOtherNumber;
+
+  /// In the profile, instead of the name when there is none
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name'**
+  String get profileNoName;
+
+  /// Button that ends the session
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get actionSignOut;
+
+  /// Title of the question before the session ends
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// What happens after the session ends
+  ///
+  /// In en, this message translates to:
+  /// **'To sign in again, you will need a new code by SMS.'**
+  String get signOutText;
+
+  /// Button that closes a question without doing anything
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
 }
 
 class _AppLocalizationsDelegate

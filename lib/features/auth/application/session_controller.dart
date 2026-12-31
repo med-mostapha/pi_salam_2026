@@ -59,6 +59,10 @@ class SessionController extends Notifier<SessionState> {
     });
     ref.onDispose(expirations.cancel);
 
+    ref.listen(languageProvider, (_, language) {
+      if (language != null) unawaited(_saveLanguage(language));
+    });
+
     final user = ref.watch(savedUserProvider);
     return tokens.current == null || user == null
         ? const SignedOut()

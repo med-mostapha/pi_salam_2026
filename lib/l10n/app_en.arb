@@ -333,5 +333,25 @@
   "actionOtherNumber": "Use another number",
   "@actionOtherNumber": {
     "description": "Button that signs out and asks for another phone number"
+  },
+  "profileNoName": "Add your name",
+  "@profileNoName": {
+    "description": "In the profile, instead of the name when there is none"
+  },
+  "actionSignOut": "Sign out",
+  "@actionSignOut": {
+    "description": "Button that ends the session"
+  },
+  "signOutTitle": "Sign out?",
+  "@signOutTitle": {
+    "description": "Title of the question before the session ends"
+  },
+  "signOutText": "To sign in again, you will need a new code by SMS.",
+  "@signOutText": {
+    "description": "What happens after the session ends"
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "Button that closes a question without doing anything"
   }
 }

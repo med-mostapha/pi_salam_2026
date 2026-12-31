@@ -253,4 +253,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionOtherNumber => 'Use another number';
+
+  @override
+  String get profileNoName => 'Add your name';
+
+  @override
+  String get actionSignOut => 'Sign out';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutText =>
+      'To sign in again, you will need a new code by SMS.';
+
+  @override
+  String get actionCancel => 'Cancel';
 }

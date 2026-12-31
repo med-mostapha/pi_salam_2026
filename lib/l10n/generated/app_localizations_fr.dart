@@ -255,4 +255,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionOtherNumber => 'Utiliser un autre numéro';
+
+  @override
+  String get profileNoName => 'Ajouter votre nom';
+
+  @override
+  String get actionSignOut => 'Se déconnecter';
+
+  @override
+  String get signOutTitle => 'Se déconnecter ?';
+
+  @override
+  String get signOutText =>
+      'Pour vous reconnecter, il vous faudra un nouveau code par SMS.';
+
+  @override
+  String get actionCancel => 'Annuler';
 }

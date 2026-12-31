@@ -75,5 +75,10 @@
   "actionSkip": "Plus tard",
   "unsupportedTitle": "Compte non pris en charge",
   "unsupportedText": "Cette application est réservée aux citoyens. Le numéro {phone} a un compte professionnel.",
-  "actionOtherNumber": "Utiliser un autre numéro"
+  "actionOtherNumber": "Utiliser un autre numéro",
+  "profileNoName": "Ajouter votre nom",
+  "actionSignOut": "Se déconnecter",
+  "signOutTitle": "Se déconnecter ?",
+  "signOutText": "Pour vous reconnecter, il vous faudra un nouveau code par SMS.",
+  "actionCancel": "Annuler"
 }

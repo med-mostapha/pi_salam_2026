@@ -6,6 +6,7 @@ import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
+import 'package:salam/design/widgets/language_choice.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_fields.dart';
 import 'package:salam/design/widgets/salam_logo.dart';
@@ -28,22 +29,6 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
 
   /// In percent. Null follows the text size of the phone.
   int? _textSize;
-
-  Future<void> _chooseLanguage(AppLanguage current) async {
-    final l10n = AppLocalizations.of(context);
-    final language = await showOptions(
-      context,
-      title: l10n.languageLabel,
-      options: {
-        for (final language in AppLanguage.values)
-          language: l10n.languageName(language),
-      },
-      selected: current,
-    );
-    if (language != null) {
-      await ref.read(languageProvider.notifier).choose(language);
-    }
-  }
 
   Future<void> _chooseTextSize(int current) async {
     final size = await showOptions(
@@ -77,7 +62,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
               SalamSelectField(
                 label: l10n.languageLabel,
                 value: l10n.languageName(language),
-                onTap: () => _chooseLanguage(language),
+                onTap: () => chooseLanguage(context, ref),
               ),
               const SizedBox(height: AppSpacing.space16),
               SalamSelectField(

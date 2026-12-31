@@ -75,5 +75,10 @@
   "actionSkip": "ليس الآن",
   "unsupportedTitle": "حساب غير مدعوم",
   "unsupportedText": "هذا التطبيق مخصّص للمواطنين فقط. الرقم {phone} مرتبط بحساب موظف.",
-  "actionOtherNumber": "استخدام رقم آخر"
+  "actionOtherNumber": "استخدام رقم آخر",
+  "profileNoName": "إضافة اسمك",
+  "actionSignOut": "تسجيل الخروج",
+  "signOutTitle": "هل تريد تسجيل الخروج؟",
+  "signOutText": "لتسجيل الدخول من جديد، ستحتاج إلى رمز جديد برسالة نصية.",
+  "actionCancel": "إلغاء"
 }

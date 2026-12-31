@@ -254,4 +254,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionOtherNumber => 'استخدام رقم آخر';
+
+  @override
+  String get profileNoName => 'إضافة اسمك';
+
+  @override
+  String get actionSignOut => 'تسجيل الخروج';
+
+  @override
+  String get signOutTitle => 'هل تريد تسجيل الخروج؟';
+
+  @override
+  String get signOutText =>
+      'لتسجيل الدخول من جديد، ستحتاج إلى رمز جديد برسالة نصية.';
+
+  @override
+  String get actionCancel => 'إلغاء';
 }

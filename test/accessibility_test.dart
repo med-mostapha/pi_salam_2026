@@ -26,6 +26,7 @@ void main() {
     AppRoutes.reports: 640.0,
     AppRoutes.profile: 640.0,
     AppRoutes.newReport: 640.0,
+    AppRoutes.editName: 640.0,
     AppRoutes.serverCheck: 640.0,
     // High enough to build every component of the list at once.
     AppRoutes.gallery: 9000.0,

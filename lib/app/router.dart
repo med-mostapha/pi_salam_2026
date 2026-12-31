@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:salam/app/developer_links.dart';
 import 'package:salam/app/placeholder_page.dart';
 import 'package:salam/app/tabs_screen.dart';
 import 'package:salam/design/gallery/gallery_screen.dart';
@@ -14,6 +15,7 @@ import 'package:salam/features/auth/presentation/phone_screen.dart';
 import 'package:salam/features/auth/presentation/unsupported_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
+import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The addresses of the pages.
@@ -23,6 +25,7 @@ abstract final class AppRoutes {
   static const reports = '/reports';
   static const profile = '/profile';
   static const newReport = '/new-report';
+  static const editName = '/edit-name';
 
   /// Signed out.
   static const welcome = '/welcome';
@@ -41,14 +44,18 @@ abstract final class AppRoutes {
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
-  // Checks the page again each time someone signs in or out.
-  final session = ValueNotifier(ref.read(sessionProvider));
-  ref.listen(sessionProvider, (_, next) => session.value = next);
+  // The router checks its pages again when this changes. It must not do so for
+  // a new name or language: that can bring back a page that is closing.
+  final access = ValueNotifier(_Access.of(ref.read(sessionProvider)));
+  ref.listen(
+    sessionProvider,
+    (_, session) => access.value = _Access.of(session),
+  );
 
-  final router = GoRouter(
-    refreshListenable: session,
-    redirect: (context, state) =>
-        redirectFor(session.value, state.matchedLocation),
+  late final GoRouter router;
+  router = GoRouter(
+    refreshListenable: access,
+    redirect: (context, state) => access.value.redirect(state.matchedLocation),
     initialLocation: AppRoutes.home,
     routes: [
       StatefulShellRoute.indexedStack(
@@ -72,10 +79,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           _tab(
             AppRoutes.profile,
-            (l10n) => PlaceholderPage(
-              title: l10n.tabProfile,
-              icon: Icons.person_outline,
-              showDeveloperPages: kDebugMode,
+            (_) => ProfileScreen(
+              onEditName: () => router.push(AppRoutes.editName),
+              links: const [if (kDebugMode) DeveloperLinks()],
             ),
           ),
         ],
@@ -113,6 +119,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const UnsupportedScreen(),
       ),
       GoRoute(
+        path: AppRoutes.editName,
+        builder: (context, state) => NameScreen(onSaved: () => context.pop()),
+      ),
+      GoRoute(
         path: AppRoutes.newReport,
         builder: (context, state) => PlaceholderPage(
           title: AppLocalizations.of(context).newReportTitle,
@@ -133,31 +143,46 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
   ref
     ..onDispose(router.dispose)
-    ..onDispose(session.dispose);
+    ..onDispose(access.dispose);
   return router;
 });
 
-/// Where to go instead of [location], or null when [session] allows it.
-String? redirectFor(SessionState session, String location) {
-  // They help most when the sign-in itself does not work.
-  const forDevelopers = {AppRoutes.serverCheck, AppRoutes.gallery};
-  if (forDevelopers.contains(location)) return null;
+/// Which pages the session opens.
+enum _Access {
+  signIn,
+  signInAgain,
+  name,
+  unsupported,
+  citizen;
 
-  final isSignIn = location.startsWith(AppRoutes.welcome);
-  return switch (session) {
-    SignedOut() when isSignIn => null,
-    SignedOut(hasExpired: true) => AppRoutes.phone,
-    SignedOut() => AppRoutes.welcome,
-    SignedIn(:final user) when user.role != UserRole.citizen =>
-      AppRoutes.unsupported,
-    SignedIn(asksName: true) => AppRoutes.name,
-    SignedIn()
-        when isSignIn ||
-            location == AppRoutes.name ||
-            location == AppRoutes.unsupported =>
-      AppRoutes.home,
-    SignedIn() => null,
+  factory _Access.of(SessionState session) => switch (session) {
+    SignedOut(hasExpired: true) => signInAgain,
+    SignedOut() => signIn,
+    SignedIn(:final user) when user.role != UserRole.citizen => unsupported,
+    SignedIn(asksName: true) => name,
+    SignedIn() => citizen,
   };
+
+  /// Where to go instead of [location], or null when it is open.
+  String? redirect(String location) {
+    // They help most when the sign-in itself does not work.
+    const forDevelopers = {AppRoutes.serverCheck, AppRoutes.gallery};
+    if (forDevelopers.contains(location)) return null;
+
+    final isSignIn = location.startsWith(AppRoutes.welcome);
+    return switch (this) {
+      signIn => isSignIn ? null : AppRoutes.welcome,
+      signInAgain => isSignIn ? null : AppRoutes.phone,
+      name => AppRoutes.name,
+      unsupported => AppRoutes.unsupported,
+      citizen =>
+        isSignIn ||
+                location == AppRoutes.name ||
+                location == AppRoutes.unsupported
+            ? AppRoutes.home
+            : null,
+    };
+  }
 }
 
 StatefulShellBranch _tab(String path, Widget Function(AppLocalizations) page) =>
