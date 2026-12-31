@@ -34,12 +34,20 @@ class PlaceholderPage extends StatelessWidget {
       body: Column(
         children: [
           if (showDeveloperPages)
-            ListTile(
-              leading: const Icon(Icons.cloud_outlined),
-              title: Text(l10n.serverCheckTitle),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(AppRoutes.serverCheck),
-            ),
+            for (final (icon, title, route) in [
+              (Icons.widgets_outlined, l10n.galleryTitle, AppRoutes.gallery),
+              (
+                Icons.cloud_outlined,
+                l10n.serverCheckTitle,
+                AppRoutes.serverCheck,
+              ),
+            ])
+              ListTile(
+                leading: Icon(icon),
+                title: Text(title),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(route),
+              ),
           Expanded(
             child: icon == null
                 ? const Center(child: SalamLogo(height: AppSpacing.space64 * 2))

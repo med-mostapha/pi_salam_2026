@@ -91,4 +91,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get comingSoon => 'Bientôt disponible.';
+
+  @override
+  String get tagline => 'Des routes plus sûres. Ensemble.';
+
+  @override
+  String get languageLabel => 'Langue';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get actionSendReport => 'Envoyer le signalement';
+
+  @override
+  String get actionSaveDraft => 'Enregistrer le brouillon';
+
+  @override
+  String get actionContinue => 'Continuer';
+
+  @override
+  String get actionDeleteDraft => 'Supprimer le brouillon';
+
+  @override
+  String get fieldCategory => 'Catégorie';
+
+  @override
+  String get fieldCategoryHint => 'Choisir une catégorie';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldDescriptionHint => 'Décrivez le problème';
+
+  @override
+  String get errorRequired => 'Ce champ est obligatoire.';
+
+  @override
+  String get galleryTitle => 'Composants';
+
+  @override
+  String get galleryTextSize => 'Taille du texte';
+
+  @override
+  String get galleryLogo => 'Logo';
+
+  @override
+  String get galleryText => 'Texte';
+
+  @override
+  String get galleryButtons => 'Boutons';
+
+  @override
+  String get galleryFields => 'Champs';
+
+  @override
+  String get galleryStatuses => 'Statuts';
+
+  @override
+  String get galleryStates => 'États des pages';
 }

@@ -255,6 +255,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming soon.'**
   String get comingSoon;
+
+  /// The sentence under the name of the app
+  ///
+  /// In en, this message translates to:
+  /// **'Safer roads. Together.'**
+  String get tagline;
+
+  /// Label of the field that changes the language
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// Name of a language, always written in that language
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// Name of a language, always written in that language
+  ///
+  /// In en, this message translates to:
+  /// **'Français'**
+  String get languageFrench;
+
+  /// Name of a language, always written in that language
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Button that sends the report
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get actionSendReport;
+
+  /// Button that keeps an unfinished report on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get actionSaveDraft;
+
+  /// Button that goes to the next step
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get actionContinue;
+
+  /// Button that deletes an unfinished report
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get actionDeleteDraft;
+
+  /// Label: type of incident
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// Shown while no category is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get fieldCategoryHint;
+
+  /// Label: what the user writes about the incident
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fieldDescription;
+
+  /// Shown while the description is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem'**
+  String get fieldDescriptionHint;
+
+  /// Under a field that must not stay empty
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get errorRequired;
+
+  /// Development only: title of the page with all components
+  ///
+  /// In en, this message translates to:
+  /// **'Components'**
+  String get galleryTitle;
+
+  /// Development only: label of the field that changes the text size
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get galleryTextSize;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Logo'**
+  String get galleryLogo;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get galleryText;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons'**
+  String get galleryButtons;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Fields'**
+  String get galleryFields;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Statuses'**
+  String get galleryStatuses;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Page states'**
+  String get galleryStates;
 }
 
 class _AppLocalizationsDelegate

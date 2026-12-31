@@ -90,4 +90,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoon => 'Coming soon.';
+
+  @override
+  String get tagline => 'Safer roads. Together.';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get actionSendReport => 'Send report';
+
+  @override
+  String get actionSaveDraft => 'Save draft';
+
+  @override
+  String get actionContinue => 'Continue';
+
+  @override
+  String get actionDeleteDraft => 'Delete draft';
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldCategoryHint => 'Choose a category';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldDescriptionHint => 'Describe the problem';
+
+  @override
+  String get errorRequired => 'This field is required.';
+
+  @override
+  String get galleryTitle => 'Components';
+
+  @override
+  String get galleryTextSize => 'Text size';
+
+  @override
+  String get galleryLogo => 'Logo';
+
+  @override
+  String get galleryText => 'Text';
+
+  @override
+  String get galleryButtons => 'Buttons';
+
+  @override
+  String get galleryFields => 'Fields';
+
+  @override
+  String get galleryStatuses => 'Statuses';
+
+  @override
+  String get galleryStates => 'Page states';
 }

@@ -91,4 +91,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get comingSoon => 'قريبًا.';
+
+  @override
+  String get tagline => 'طرق أكثر أمانًا. معًا.';
+
+  @override
+  String get languageLabel => 'اللغة';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get actionSendReport => 'إرسال البلاغ';
+
+  @override
+  String get actionSaveDraft => 'حفظ المسودة';
+
+  @override
+  String get actionContinue => 'متابعة';
+
+  @override
+  String get actionDeleteDraft => 'حذف المسودة';
+
+  @override
+  String get fieldCategory => 'الفئة';
+
+  @override
+  String get fieldCategoryHint => 'اختر فئة';
+
+  @override
+  String get fieldDescription => 'الوصف';
+
+  @override
+  String get fieldDescriptionHint => 'صف المشكلة';
+
+  @override
+  String get errorRequired => 'هذا الحقل مطلوب.';
+
+  @override
+  String get galleryTitle => 'المكوّنات';
+
+  @override
+  String get galleryTextSize => 'حجم النص';
+
+  @override
+  String get galleryLogo => 'الشعار';
+
+  @override
+  String get galleryText => 'النصوص';
+
+  @override
+  String get galleryButtons => 'الأزرار';
+
+  @override
+  String get galleryFields => 'الحقول';
+
+  @override
+  String get galleryStatuses => 'الحالات';
+
+  @override
+  String get galleryStates => 'حالات الصفحات';
 }

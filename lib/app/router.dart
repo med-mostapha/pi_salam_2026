@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/placeholder_page.dart';
 import 'package:salam/app/tabs_screen.dart';
+import 'package:salam/design/gallery/gallery_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
@@ -17,6 +18,7 @@ abstract final class AppRoutes {
 
   /// Debug builds only.
   static const serverCheck = '/server-check';
+  static const gallery = '/gallery';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -59,11 +61,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           icon: Icons.photo_camera_outlined,
         ),
       ),
-      if (kDebugMode)
+      if (kDebugMode) ...[
         GoRoute(
           path: AppRoutes.serverCheck,
           builder: (context, state) => const ServerCheckScreen(),
         ),
+        GoRoute(
+          path: AppRoutes.gallery,
+          builder: (context, state) => const GalleryScreen(),
+        ),
+      ],
     ],
   );
   ref.onDispose(router.dispose);

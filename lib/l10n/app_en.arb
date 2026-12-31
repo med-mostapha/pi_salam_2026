@@ -108,5 +108,93 @@
   "comingSoon": "Coming soon.",
   "@comingSoon": {
     "description": "On a page that is not built yet"
+  },
+  "tagline": "Safer roads. Together.",
+  "@tagline": {
+    "description": "The sentence under the name of the app"
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Label of the field that changes the language"
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Name of a language, always written in that language"
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Name of a language, always written in that language"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of a language, always written in that language"
+  },
+  "actionSendReport": "Send report",
+  "@actionSendReport": {
+    "description": "Button that sends the report"
+  },
+  "actionSaveDraft": "Save draft",
+  "@actionSaveDraft": {
+    "description": "Button that keeps an unfinished report on the phone"
+  },
+  "actionContinue": "Continue",
+  "@actionContinue": {
+    "description": "Button that goes to the next step"
+  },
+  "actionDeleteDraft": "Delete draft",
+  "@actionDeleteDraft": {
+    "description": "Button that deletes an unfinished report"
+  },
+  "fieldCategory": "Category",
+  "@fieldCategory": {
+    "description": "Label: type of incident"
+  },
+  "fieldCategoryHint": "Choose a category",
+  "@fieldCategoryHint": {
+    "description": "Shown while no category is chosen"
+  },
+  "fieldDescription": "Description",
+  "@fieldDescription": {
+    "description": "Label: what the user writes about the incident"
+  },
+  "fieldDescriptionHint": "Describe the problem",
+  "@fieldDescriptionHint": {
+    "description": "Shown while the description is empty"
+  },
+  "errorRequired": "This field is required.",
+  "@errorRequired": {
+    "description": "Under a field that must not stay empty"
+  },
+  "galleryTitle": "Components",
+  "@galleryTitle": {
+    "description": "Development only: title of the page with all components"
+  },
+  "galleryTextSize": "Text size",
+  "@galleryTextSize": {
+    "description": "Development only: label of the field that changes the text size"
+  },
+  "galleryLogo": "Logo",
+  "@galleryLogo": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryText": "Text",
+  "@galleryText": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryButtons": "Buttons",
+  "@galleryButtons": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryFields": "Fields",
+  "@galleryFields": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryStatuses": "Statuses",
+  "@galleryStatuses": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryStates": "Page states",
+  "@galleryStates": {
+    "description": "Development only: section of the component page"
   }
 }

@@ -49,7 +49,7 @@ void main() {
   }
 
   test('Arabic texts are written in Arabic', () {
-    const names = {'appTitle'};
+    const names = {'appTitle', 'languageFrench', 'languageEnglish'};
 
     for (final MapEntry(:key, value: text) in textsOf('ar').entries) {
       if (names.contains(key)) continue;
