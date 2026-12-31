@@ -29,6 +29,64 @@ void main() {
     );
   });
 
+  group('screens use the design system', () {
+    const named =
+        'width|height|size|dimension|spacing|runSpacing|horizontal|vertical|'
+        'start|end|top|bottom|left|right|minWidth|minHeight|maxWidth|'
+        'maxHeight|thickness|strokeWidth|elevation|iconSize';
+    final rules = [
+      (
+        name: 'no raw color',
+        pattern: RegExp(r'\bColor(\.from\w+)?\(|\b(Cupertino)?Colors\.'),
+        bad: ['Color(0xFF000000)', 'Color.fromARGB(1, 2, 3, 4)', 'Colors.red'],
+        good: ['AppColors.lime', 'color: color'],
+      ),
+      (
+        name: 'no raw text style',
+        pattern: RegExp(r'\bTextStyle\(|\bfont(Size|Weight|Family):'),
+        bad: ['TextStyle(height: 1)', 'copyWith(fontSize: 14)'],
+        good: ['textTheme.title', 'DefaultTextStyle.merge('],
+      ),
+      (
+        name: 'no raw size',
+        pattern: RegExp(
+          '\\b($named):\\s*\\d*\\.?\\d*[1-9]|'
+          r'\b(EdgeInsets\.all|Radius\.circular|SizedBox\.square|Size|Offset)'
+          r'\(\s*\d*\.?\d*[1-9]',
+        ),
+        bad: ['SizedBox(height: 8)', 'EdgeInsets.all(12)', 'spacing: 0.5'],
+        good: ['height: AppSpacing.space8', 'elevation: 0', 'Size(a, b)'],
+      ),
+      (
+        name: 'no hard-coded text',
+        pattern: RegExp(
+          r'''\b(Text\(|(label|title|tooltip|message|semanticsLabel|semanticLabel|hintText|labelText|errorText):)\s*['"][^$'"]*\p{L}{2}''',
+          unicode: true,
+        ),
+        bad: ["Text('Send')", "tooltip: 'إرسال'", 'label: "OK now"'],
+        good: ['Text(l10n.actionRetry)', r"Text('$count')", "Text('•')"],
+      ),
+    ];
+
+    for (final rule in rules) {
+      test(rule.name, () {
+        expect(rule.bad.where((code) => !rule.pattern.hasMatch(code)), isEmpty);
+        expect(rule.good.where(rule.pattern.hasMatch), isEmpty);
+
+        final offenders = [
+          for (final file in _dartFiles(['lib']))
+            if (!file.path.startsWith('lib/design/tokens/') &&
+                !file.path.startsWith('lib/l10n/generated/'))
+              for (final match in rule.pattern.allMatches(
+                file.readAsStringSync(),
+              ))
+                '${file.path}: ${match[0]}',
+        ];
+        expect(offenders, isEmpty);
+      });
+    }
+  });
+
   group('Android manifest', () {
     const main = 'android/app/src/main';
     final manifest = File('$main/AndroidManifest.xml').readAsStringSync();
