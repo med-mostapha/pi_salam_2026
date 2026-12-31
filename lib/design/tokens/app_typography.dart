@@ -2,19 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 /// The type scale of the design system.
 abstract final class AppTypography {
-  static const _latinLineHeight = 1.35;
-
-  /// Arabic letters and their marks need more room than Latin ones.
-  static const _arabicLineHeight = 1.6;
+  /// Line heights. Arabic letters and their marks need more room, and large
+  /// text needs less.
+  static const _latin = (text: 1.35, heading: 1.2);
+  static const _arabic = (text: 1.6, heading: 1.4);
 
   /// Gives every text style of Material one of the sizes of the scale.
   static TextTheme textTheme({required bool isArabic}) {
+    final lineHeight = isArabic ? _arabic : _latin;
     TextStyle style(double size, FontWeight weight) => TextStyle(
       fontFamily: 'Arimo',
       fontFamilyFallback: const ['NotoSansArabic'],
       fontSize: size,
       fontWeight: weight,
-      height: isArabic ? _arabicLineHeight : _latinLineHeight,
+      height: size > 16 ? lineHeight.heading : lineHeight.text,
       leadingDistribution: TextLeadingDistribution.even,
       // Material adds some, which would separate the joined Arabic letters.
       letterSpacing: 0,

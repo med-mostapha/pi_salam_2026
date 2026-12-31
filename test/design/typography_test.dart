@@ -35,9 +35,10 @@ void main() {
   }
 
   test('Arabic lines are higher', () {
-    final latin = AppTypography.textTheme(isArabic: false).body;
-    final arabic = AppTypography.textTheme(isArabic: true).body;
+    final latin = AppTypography.textTheme(isArabic: false);
+    final arabic = AppTypography.textTheme(isArabic: true);
 
-    expect(arabic.height, greaterThan(latin.height!));
+    expect(arabic.body.height, greaterThan(latin.body.height!));
+    expect(arabic.heading.height, greaterThan(latin.heading.height!));
   });
 }
