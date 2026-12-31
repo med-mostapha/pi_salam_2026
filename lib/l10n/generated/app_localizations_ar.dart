@@ -185,4 +185,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String waitBeforeCode(String time) {
     return 'انتظر $time قبل طلب رمز.';
   }
+
+  @override
+  String get codeTitle => 'أدخل الرمز';
+
+  @override
+  String codeText(String phone) {
+    return 'أُرسل برسالة نصية إلى $phone.';
+  }
+
+  @override
+  String get fieldCode => 'رمز من 6 أرقام';
+
+  @override
+  String get actionSignIn => 'تسجيل الدخول';
+
+  @override
+  String get errorCode => 'هذا الرمز خاطئ أو انتهت صلاحيته.';
+
+  @override
+  String get errorCodeLength => 'أدخل أرقام الرمز الستة.';
+
+  @override
+  String waitBeforeTry(String time) {
+    return 'انتظر $time قبل إعادة المحاولة.';
+  }
 }

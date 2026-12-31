@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/placeholder_page.dart';
 import 'package:salam/app/tabs_screen.dart';
 import 'package:salam/design/gallery/gallery_screen.dart';
+import 'package:salam/features/auth/application/sign_in.dart';
+import 'package:salam/features/auth/presentation/code_screen.dart';
 import 'package:salam/features/auth/presentation/phone_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
@@ -73,10 +75,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'code',
-                builder: (context, state) => PlaceholderPage(
-                  title: AppLocalizations.of(context).comingSoon,
-                  icon: Icons.sms_outlined,
-                ),
+                // A code goes with the number that received it.
+                redirect: (context, state) =>
+                    ref.read(signInProvider).phone == null
+                    ? AppRoutes.phone
+                    : null,
+                builder: (context, state) => const CodeScreen(),
               ),
             ],
           ),

@@ -435,6 +435,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wait {time} before you ask for a code.'**
   String waitBeforeCode(String time);
+
+  /// Title of the page that asks for the SMS code
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get codeTitle;
+
+  /// Below the title. The phone number is already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'It was sent by SMS to {phone}.'**
+  String codeText(String phone);
+
+  /// Label of the field for the SMS code
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get fieldCode;
+
+  /// Button that sends the code
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get actionSignIn;
+
+  /// The server refused the SMS code, and does not say why
+  ///
+  /// In en, this message translates to:
+  /// **'This code is wrong or no longer valid.'**
+  String get errorCode;
+
+  /// The SMS code is too short
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits of the code.'**
+  String get errorCodeLength;
+
+  /// The server refuses attempts for a while. The time counts down, such as 0:42
+  ///
+  /// In en, this message translates to:
+  /// **'Wait {time} before you try again.'**
+  String waitBeforeTry(String time);
 }
 
 class _AppLocalizationsDelegate

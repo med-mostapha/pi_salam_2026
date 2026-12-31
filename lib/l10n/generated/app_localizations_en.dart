@@ -183,4 +183,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String waitBeforeCode(String time) {
     return 'Wait $time before you ask for a code.';
   }
+
+  @override
+  String get codeTitle => 'Enter the code';
+
+  @override
+  String codeText(String phone) {
+    return 'It was sent by SMS to $phone.';
+  }
+
+  @override
+  String get fieldCode => '6-digit code';
+
+  @override
+  String get actionSignIn => 'Sign in';
+
+  @override
+  String get errorCode => 'This code is wrong or no longer valid.';
+
+  @override
+  String get errorCodeLength => 'Enter the 6 digits of the code.';
+
+  @override
+  String waitBeforeTry(String time) {
+    return 'Wait $time before you try again.';
+  }
 }

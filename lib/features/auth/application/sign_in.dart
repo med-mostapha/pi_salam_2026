@@ -1,6 +1,7 @@
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/l10n/language.dart';
 
@@ -44,6 +45,18 @@ class SignInController extends Notifier<SignIn> {
       }
       rethrow;
     }
+  }
+
+  /// Opens the session with the [code] that the phone received.
+  ///
+  /// Throws an [ApiFailure] when the server cannot be asked or refuses.
+  Future<void> verifyCode(String code, AppLanguage language) async {
+    final session = await ref
+        .read(authRepositoryProvider)
+        .verifyCode(phone: state.phone!, code: code, language: language);
+    await ref.read(tokenStoreProvider).start(session.tokens);
+    // This code is used: the next sign-in needs another one.
+    state = const SignIn();
   }
 
   /// When the server accepts a request again.

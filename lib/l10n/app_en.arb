@@ -233,5 +233,43 @@
         "type": "String"
       }
     }
+  },
+  "codeTitle": "Enter the code",
+  "@codeTitle": {
+    "description": "Title of the page that asks for the SMS code"
+  },
+  "codeText": "It was sent by SMS to {phone}.",
+  "@codeText": {
+    "description": "Below the title. The phone number is already formatted",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldCode": "6-digit code",
+  "@fieldCode": {
+    "description": "Label of the field for the SMS code"
+  },
+  "actionSignIn": "Sign in",
+  "@actionSignIn": {
+    "description": "Button that sends the code"
+  },
+  "errorCode": "This code is wrong or no longer valid.",
+  "@errorCode": {
+    "description": "The server refused the SMS code, and does not say why"
+  },
+  "errorCodeLength": "Enter the 6 digits of the code.",
+  "@errorCodeLength": {
+    "description": "The SMS code is too short"
+  },
+  "waitBeforeTry": "Wait {time} before you try again.",
+  "@waitBeforeTry": {
+    "description": "The server refuses attempts for a while. The time counts down, such as 0:42",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

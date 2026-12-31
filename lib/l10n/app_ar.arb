@@ -55,5 +55,12 @@
   "actionSendCode": "إرسال الرمز",
   "errorPhone": "أدخل الأرقام الثمانية لرقم موريتاني.",
   "errorTooManyRequests": "محاولات كثيرة. يُرجى إعادة المحاولة لاحقًا.",
-  "waitBeforeCode": "انتظر {time} قبل طلب رمز."
+  "waitBeforeCode": "انتظر {time} قبل طلب رمز.",
+  "codeTitle": "أدخل الرمز",
+  "codeText": "أُرسل برسالة نصية إلى {phone}.",
+  "fieldCode": "رمز من 6 أرقام",
+  "actionSignIn": "تسجيل الدخول",
+  "errorCode": "هذا الرمز خاطئ أو انتهت صلاحيته.",
+  "errorCodeLength": "أدخل أرقام الرمز الستة.",
+  "waitBeforeTry": "انتظر {time} قبل إعادة المحاولة."
 }

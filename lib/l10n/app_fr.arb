@@ -55,5 +55,12 @@
   "actionSendCode": "Envoyer le code",
   "errorPhone": "Saisissez les 8 chiffres d'un numéro mauritanien.",
   "errorTooManyRequests": "Trop de tentatives. Réessayez plus tard.",
-  "waitBeforeCode": "Attendez {time} avant de demander un code."
+  "waitBeforeCode": "Attendez {time} avant de demander un code.",
+  "codeTitle": "Saisissez le code",
+  "codeText": "Il a été envoyé par SMS au {phone}.",
+  "fieldCode": "Code à 6 chiffres",
+  "actionSignIn": "Se connecter",
+  "errorCode": "Ce code est faux ou n'est plus valable.",
+  "errorCodeLength": "Saisissez les 6 chiffres du code.",
+  "waitBeforeTry": "Attendez {time} avant de réessayer."
 }
