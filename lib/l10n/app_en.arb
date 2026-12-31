@@ -271,5 +271,26 @@
         "type": "String"
       }
     }
+  },
+  "actionNewCode": "Send a new code",
+  "@actionNewCode": {
+    "description": "Button that asks for another SMS code"
+  },
+  "newCodeIn": "New code in {time}",
+  "@newCodeIn": {
+    "description": "On the disabled button that asks for another SMS code. The time counts down, such as 0:42",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newCodeSent": "We sent you a new code. The old one no longer works.",
+  "@newCodeSent": {
+    "description": "After another SMS code was sent"
+  },
+  "errorCodeBlocked": "Too many wrong codes. Ask for a new one.",
+  "@errorCodeBlocked": {
+    "description": "After 5 wrong codes, the server refuses even the right one"
   }
 }

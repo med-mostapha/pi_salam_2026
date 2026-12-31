@@ -210,4 +210,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String waitBeforeTry(String time) {
     return 'انتظر $time قبل إعادة المحاولة.';
   }
+
+  @override
+  String get actionNewCode => 'إرسال رمز جديد';
+
+  @override
+  String newCodeIn(String time) {
+    return 'رمز جديد بعد $time';
+  }
+
+  @override
+  String get newCodeSent =>
+      'أرسلنا إليك رمزًا جديدًا. الرمز القديم لم يعد صالحًا.';
+
+  @override
+  String get errorCodeBlocked => 'رموز خاطئة كثيرة. اطلب رمزًا جديدًا.';
 }

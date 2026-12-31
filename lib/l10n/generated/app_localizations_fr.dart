@@ -209,4 +209,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String waitBeforeTry(String time) {
     return 'Attendez $time avant de réessayer.';
   }
+
+  @override
+  String get actionNewCode => 'Envoyer un nouveau code';
+
+  @override
+  String newCodeIn(String time) {
+    return 'Nouveau code dans $time';
+  }
+
+  @override
+  String get newCodeSent =>
+      'Nous vous avons envoyé un nouveau code. L\'ancien ne marche plus.';
+
+  @override
+  String get errorCodeBlocked => 'Trop de codes faux. Demandez-en un nouveau.';
 }

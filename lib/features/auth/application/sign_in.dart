@@ -3,17 +3,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
+import 'package:salam/features/auth/data/session.dart';
 import 'package:salam/l10n/language.dart';
 
 /// Where someone is between the phone number and the session.
 class SignIn {
-  const SignIn({this.phone, this.nextCodeAt});
+  const SignIn({this.phone, this.nextCodeAt, this.wrongCodes = 0});
+
+  /// The server blocks a code after this many wrong attempts, without saying it.
+  static const _maxWrongCodes = 5;
 
   /// The number that received the last code, as the server stores it.
   final String? phone;
 
   /// When the server accepts to send another code to [phone].
   final DateTime? nextCodeAt;
+
+  /// Wrong attempts since the last code.
+  final int wrongCodes;
+
+  /// Whether only a new code can work.
+  bool get isBlocked => wrongCodes >= _maxWrongCodes;
 }
 
 final signInProvider = NotifierProvider<SignInController, SignIn>(
@@ -41,7 +51,12 @@ class SignInController extends Notifier<SignIn> {
       state = SignIn(phone: phone, nextCodeAt: clock.now().add(_delay));
     } on TooManyRequestsFailure catch (failure) {
       if (phone == lastPhone) {
-        state = SignIn(phone: phone, nextCodeAt: waitEnd(failure));
+        // The last code may still be good.
+        state = SignIn(
+          phone: phone,
+          nextCodeAt: waitEnd(failure),
+          wrongCodes: state.wrongCodes,
+        );
       }
       rethrow;
     }
@@ -51,9 +66,21 @@ class SignInController extends Notifier<SignIn> {
   ///
   /// Throws an [ApiFailure] when the server cannot be asked or refuses.
   Future<void> verifyCode(String code, AppLanguage language) async {
-    final session = await ref
-        .read(authRepositoryProvider)
-        .verifyCode(phone: state.phone!, code: code, language: language);
+    final Session session;
+    try {
+      session = await ref
+          .read(authRepositoryProvider)
+          .verifyCode(phone: state.phone!, code: code, language: language);
+    } on InvalidRequestFailure catch (failure) {
+      if (failure.concerns('code')) {
+        state = SignIn(
+          phone: state.phone,
+          nextCodeAt: state.nextCodeAt,
+          wrongCodes: state.wrongCodes + 1,
+        );
+      }
+      rethrow;
+    }
     await ref.read(tokenStoreProvider).start(session.tokens);
     // This code is used: the next sign-in needs another one.
     state = const SignIn();

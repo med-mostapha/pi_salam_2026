@@ -1,7 +1,9 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
+import 'package:salam/features/auth/application/sign_in.dart';
 import 'package:salam/l10n/language.dart';
 
 import 'support/local_server.dart';
@@ -14,6 +16,7 @@ void main() {
   const pages = {
     AppRoutes.welcome: 640.0,
     AppRoutes.phone: 640.0,
+    AppRoutes.code: 640.0,
     AppRoutes.home: 640.0,
     AppRoutes.map: 640.0,
     AppRoutes.reports: 640.0,
@@ -24,12 +27,24 @@ void main() {
     AppRoutes.gallery: 9000.0,
   };
 
+  SalamRoot app(AppLanguage language) => SalamRoot(
+    config: localConfig(8000),
+    savedLanguage: language,
+    overrides: [
+      // The Code page needs a number that waits for its code.
+      signInProvider.overrideWithBuild(
+        (ref, notifier) => SignIn(
+          phone: '+22222111222',
+          nextCodeAt: clock.now().add(const Duration(minutes: 1)),
+        ),
+      ),
+    ],
+  );
+
   for (final page in pages.keys) {
     testWidgets('$page can be read above the Android buttons', (tester) async {
       usePhoneView(tester, const Size(320, 640), textScale: 2);
-      await tester.pumpWidget(
-        SalamRoot(config: localConfig(8000), savedLanguage: AppLanguage.fr),
-      );
+      await tester.pumpWidget(app(AppLanguage.fr));
       await openPage(tester, page);
 
       await scrollToEnd(tester);
@@ -44,9 +59,7 @@ void main() {
           tester,
         ) async {
           usePhoneView(tester, Size(320, height), textScale: textScale);
-          await tester.pumpWidget(
-            SalamRoot(config: localConfig(8000), savedLanguage: language),
-          );
+          await tester.pumpWidget(app(language));
           await openPage(tester, page);
 
           final pageContext = tester.element(find.byType(SafeArea).first);

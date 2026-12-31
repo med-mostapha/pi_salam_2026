@@ -208,4 +208,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String waitBeforeTry(String time) {
     return 'Wait $time before you try again.';
   }
+
+  @override
+  String get actionNewCode => 'Send a new code';
+
+  @override
+  String newCodeIn(String time) {
+    return 'New code in $time';
+  }
+
+  @override
+  String get newCodeSent =>
+      'We sent you a new code. The old one no longer works.';
+
+  @override
+  String get errorCodeBlocked => 'Too many wrong codes. Ask for a new one.';
 }

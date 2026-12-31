@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/router.dart';
 import 'package:salam/core/config/app_config.dart';
@@ -11,10 +12,18 @@ import 'package:salam/l10n/localizations_delegates.dart';
 
 /// The application with everything it needs around it.
 class SalamRoot extends StatelessWidget {
-  const SalamRoot({required this.config, this.savedLanguage, super.key});
+  const SalamRoot({
+    required this.config,
+    this.savedLanguage,
+    this.overrides = const [],
+    super.key,
+  });
 
   final AppConfig config;
   final AppLanguage? savedLanguage;
+
+  /// Replaces parts of the app in tests.
+  final List<Override> overrides;
 
   @override
   Widget build(BuildContext context) => ProviderScope(
@@ -22,6 +31,7 @@ class SalamRoot extends StatelessWidget {
     overrides: [
       appConfigProvider.overrideWithValue(config),
       savedLanguageProvider.overrideWithValue(savedLanguage),
+      ...overrides,
     ],
     child: const SalamApp(),
   );

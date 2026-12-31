@@ -477,6 +477,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wait {time} before you try again.'**
   String waitBeforeTry(String time);
+
+  /// Button that asks for another SMS code
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get actionNewCode;
+
+  /// On the disabled button that asks for another SMS code. The time counts down, such as 0:42
+  ///
+  /// In en, this message translates to:
+  /// **'New code in {time}'**
+  String newCodeIn(String time);
+
+  /// After another SMS code was sent
+  ///
+  /// In en, this message translates to:
+  /// **'We sent you a new code. The old one no longer works.'**
+  String get newCodeSent;
+
+  /// After 5 wrong codes, the server refuses even the right one
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Ask for a new one.'**
+  String get errorCodeBlocked;
 }
 
 class _AppLocalizationsDelegate

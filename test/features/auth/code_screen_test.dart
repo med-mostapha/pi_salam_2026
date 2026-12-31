@@ -161,4 +161,69 @@ void main() {
     await tester.pump();
     expect(server.calls, hasLength(2));
   });
+
+  testWidgets('a new code can be asked after 60 seconds', (tester) async {
+    await open(tester);
+    expect(find.text('New code in 1:00'), findsOneWidget);
+    await tester.tap(find.text('New code in 1:00'));
+    await tester.pump(const Duration(seconds: 45));
+    expect(find.text('New code in 0:15'), findsOneWidget);
+    expect(server.calls, isEmpty);
+
+    await tester.pump(const Duration(seconds: 15));
+    await tester.tap(find.text('Send a new code'));
+    await tester.pumpAndSettle();
+
+    expect(server.calls, ['request +22222111222 en']);
+    expect(find.textContaining('a new code'), findsOneWidget);
+    expect(find.text('New code in 1:00'), findsOneWidget);
+  });
+
+  testWidgets('the wait for a new code is the one of the server', (
+    tester,
+  ) async {
+    server.failure = const TooManyRequestsFailure(
+      retryAfter: Duration(minutes: 42),
+    );
+    await open(tester);
+    await tester.pump(const Duration(seconds: 60));
+    await tester.tap(find.text('Send a new code'));
+    await tester.pumpAndSettle();
+    expect(find.text('New code in 42:00'), findsOneWidget);
+
+    // The last code still works.
+    server.failure = null;
+    await type(tester, '123456');
+    expect(container.read(tokenStoreProvider).current, isNotNull);
+  });
+
+  testWidgets('after 5 wrong codes, only a new code can work', (tester) async {
+    server.failure = _wrongCode;
+    await open(tester);
+    await tester.pump(const Duration(seconds: 60));
+    for (var i = 0; i < 5; i++) {
+      expect(find.textContaining('Too many wrong codes'), findsNothing);
+      await type(tester, '11111$i');
+    }
+    expect(find.textContaining('Too many wrong codes'), findsOneWidget);
+    expect(tester.widget<TextField>(find.byType(TextField)).readOnly, isTrue);
+    await tester.tap(find.text('Sign in'));
+    await tester.pump();
+    expect(server.calls, hasLength(5));
+
+    server.failure = null;
+    await tester.tap(find.text('Send a new code'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Too many wrong codes'), findsNothing);
+    await type(tester, '123456');
+    expect(container.read(tokenStoreProvider).current, isNotNull);
+  });
+
+  testWidgets('a connection problem is not a wrong code', (tester) async {
+    server.failure = const NetworkFailure();
+    await open(tester);
+    await type(tester, '123456');
+
+    expect(container.read(signInProvider).wrongCodes, 0);
+  });
 }

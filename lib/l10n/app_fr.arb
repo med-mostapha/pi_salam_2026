@@ -62,5 +62,9 @@
   "actionSignIn": "Se connecter",
   "errorCode": "Ce code est faux ou n'est plus valable.",
   "errorCodeLength": "Saisissez les 6 chiffres du code.",
-  "waitBeforeTry": "Attendez {time} avant de réessayer."
+  "waitBeforeTry": "Attendez {time} avant de réessayer.",
+  "actionNewCode": "Envoyer un nouveau code",
+  "newCodeIn": "Nouveau code dans {time}",
+  "newCodeSent": "Nous vous avons envoyé un nouveau code. L'ancien ne marche plus.",
+  "errorCodeBlocked": "Trop de codes faux. Demandez-en un nouveau."
 }

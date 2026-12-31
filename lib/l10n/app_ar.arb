@@ -62,5 +62,9 @@
   "actionSignIn": "تسجيل الدخول",
   "errorCode": "هذا الرمز خاطئ أو انتهت صلاحيته.",
   "errorCodeLength": "أدخل أرقام الرمز الستة.",
-  "waitBeforeTry": "انتظر {time} قبل إعادة المحاولة."
+  "waitBeforeTry": "انتظر {time} قبل إعادة المحاولة.",
+  "actionNewCode": "إرسال رمز جديد",
+  "newCodeIn": "رمز جديد بعد {time}",
+  "newCodeSent": "أرسلنا إليك رمزًا جديدًا. الرمز القديم لم يعد صالحًا.",
+  "errorCodeBlocked": "رموز خاطئة كثيرة. اطلب رمزًا جديدًا."
 }
