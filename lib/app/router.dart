@@ -17,6 +17,7 @@ import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
 import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
+import 'package:salam/features/nearby/presentation/home_screen.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -67,7 +68,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           _tab(
             AppRoutes.home,
-            (l10n) => PlaceholderPage.home(title: l10n.appTitle),
+            (_) => HomeScreen(onReport: () => router.push(AppRoutes.newReport)),
           ),
           _tab(
             AppRoutes.map,
