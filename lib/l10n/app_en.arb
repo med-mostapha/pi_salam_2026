@@ -666,5 +666,25 @@
   "sendAgainIsSafe": "Your report is kept, and it is never sent twice.",
   "@sendAgainIsSafe": {
     "description": "After the reason why a report was not sent."
+  },
+  "receiptTitle": "Report sent",
+  "@receiptTitle": {
+    "description": "Title after a report was received by the server."
+  },
+  "receiptReference": "Reference",
+  "@receiptReference": {
+    "description": "Above the reference of the report, such as BLG-7K2M9QXA."
+  },
+  "receiptText": "Thank you. An operator will check it.",
+  "@receiptText": {
+    "description": "Text after a new report."
+  },
+  "receiptGrouped": "Thank you. The same problem had already been reported here, so both reports are now handled together. Yours keeps its own reference.",
+  "@receiptGrouped": {
+    "description": "Text when the server joined the report to another one."
+  },
+  "receiptAlready": "It had already arrived at the first try. Changes made after that were not added.",
+  "@receiptAlready": {
+    "description": "Text when an earlier try had reached the server."
   }
 }

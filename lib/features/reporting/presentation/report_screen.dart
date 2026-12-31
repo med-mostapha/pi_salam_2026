@@ -7,6 +7,7 @@ import 'package:salam/features/reporting/presentation/capture_step.dart';
 import 'package:salam/features/reporting/presentation/category_step.dart';
 import 'package:salam/features/reporting/presentation/existing_step.dart';
 import 'package:salam/features/reporting/presentation/location_step.dart';
+import 'package:salam/features/reporting/presentation/receipt_page.dart';
 import 'package:salam/features/reporting/presentation/submit_step.dart';
 import 'package:salam/features/reporting/presentation/thanks_page.dart';
 
@@ -37,6 +38,7 @@ class ReportScreen extends ConsumerWidget {
       },
       child: switch (step) {
         _ when end is ReportConfirmed => ThanksPage(end, onDone: leave),
+        _ when end is ReportSent => ReceiptPage(end.report, onDone: leave),
         ReportStep.capture => CaptureStep(onLeave: leave),
         ReportStep.category => CategoryStep(onLeave: leave),
         ReportStep.location => LocationStep(onLeave: leave),

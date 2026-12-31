@@ -969,6 +969,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your report is kept, and it is never sent twice.'**
   String get sendAgainIsSafe;
+
+  /// Title after a report was received by the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent'**
+  String get receiptTitle;
+
+  /// Above the reference of the report, such as BLG-7K2M9QXA.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get receiptReference;
+
+  /// Text after a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. An operator will check it.'**
+  String get receiptText;
+
+  /// Text when the server joined the report to another one.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. The same problem had already been reported here, so both reports are now handled together. Yours keeps its own reference.'**
+  String get receiptGrouped;
+
+  /// Text when an earlier try had reached the server.
+  ///
+  /// In en, this message translates to:
+  /// **'It had already arrived at the first try. Changes made after that were not added.'**
+  String get receiptAlready;
 }
 
 class _AppLocalizationsDelegate

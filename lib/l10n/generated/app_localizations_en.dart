@@ -501,4 +501,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sendAgainIsSafe =>
       'Your report is kept, and it is never sent twice.';
+
+  @override
+  String get receiptTitle => 'Report sent';
+
+  @override
+  String get receiptReference => 'Reference';
+
+  @override
+  String get receiptText => 'Thank you. An operator will check it.';
+
+  @override
+  String get receiptGrouped =>
+      'Thank you. The same problem had already been reported here, so both reports are now handled together. Yours keeps its own reference.';
+
+  @override
+  String get receiptAlready =>
+      'It had already arrived at the first try. Changes made after that were not added.';
 }

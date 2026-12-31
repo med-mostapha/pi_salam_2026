@@ -502,4 +502,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sendAgainIsSafe => 'بلاغك محفوظ، ولن يُرسل مرتين أبدًا.';
+
+  @override
+  String get receiptTitle => 'تم إرسال البلاغ';
+
+  @override
+  String get receiptReference => 'الرقم المرجعي';
+
+  @override
+  String get receiptText => 'شكرًا لك. سيتحقق منه أحد المشغّلين.';
+
+  @override
+  String get receiptGrouped =>
+      'شكرًا لك. سبق الإبلاغ عن المشكلة نفسها هنا، لذلك يُعالج البلاغان معًا الآن. ويحتفظ بلاغك برقمه المرجعي.';
+
+  @override
+  String get receiptAlready =>
+      'كان البلاغ قد وصل من المحاولة الأولى. ولم تُضف التعديلات التي أُجريت بعدها.';
 }

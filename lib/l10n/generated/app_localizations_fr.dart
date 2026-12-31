@@ -505,4 +505,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sendAgainIsSafe =>
       'Votre signalement est conservé, et il n\'est jamais envoyé deux fois.';
+
+  @override
+  String get receiptTitle => 'Signalement envoyé';
+
+  @override
+  String get receiptReference => 'Référence';
+
+  @override
+  String get receiptText => 'Merci. Un opérateur va le vérifier.';
+
+  @override
+  String get receiptGrouped =>
+      'Merci. Le même problème avait déjà été signalé ici : les deux signalements sont maintenant traités ensemble. Le vôtre garde sa propre référence.';
+
+  @override
+  String get receiptAlready =>
+      'Il était déjà arrivé au premier essai. Les modifications faites ensuite n\'ont pas été ajoutées.';
 }
