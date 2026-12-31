@@ -87,6 +87,16 @@ void main() {
     expect(server.calls, ['update user null ar']);
   });
 
+  for (final entry in ['Language', 'Sign out']) {
+    testWidgets('$entry: no tab changes behind the sheet', (tester) async {
+      await open(tester);
+      await tester.tap(find.text(entry));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.text('Home').hitTestable(), findsNothing);
+    });
+  }
+
   testWidgets('sign-out asks first', (tester) async {
     await open(tester);
     await tester.tap(find.text('Sign out'));

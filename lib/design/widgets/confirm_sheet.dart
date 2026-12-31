@@ -18,6 +18,8 @@ Future<bool> confirm(
   final isConfirmed = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
+    // Covers the bottom bar too, so that no tab changes behind the sheet.
+    useRootNavigator: true,
     useSafeArea: true,
     builder: (context) {
       final styles = Theme.of(context).textTheme;

@@ -180,6 +180,8 @@ Future<T?> showOptions<T extends Object>(
 }) => showModalBottomSheet<T>(
   context: context,
   isScrollControlled: true,
+  // Covers the bottom bar too, so that no tab changes behind the sheet.
+  useRootNavigator: true,
   useSafeArea: true,
   // Material leaves the bottom of the sheet to its content.
   builder: (context) => SafeArea(
