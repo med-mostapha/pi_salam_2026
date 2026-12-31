@@ -1,8 +1,10 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/presentation/step_page.dart';
 
+import '../../support/phone_view.dart';
 import '../../support/pump_component.dart';
 
 void main() {
@@ -34,4 +36,30 @@ void main() {
       expect(left, 1);
     });
   }
+
+  testWidgets('the whole French title fits between the buttons', (
+    tester,
+  ) async {
+    usePhoneView(tester, const Size(320, 640));
+    await pumpComponent(
+      tester,
+      StepPage(
+        step: ReportStep.submit,
+        title: 'T',
+        icon: Icons.add,
+        onLeave: () {},
+        children: const [],
+      ),
+      language: 'fr',
+    );
+
+    final title = tester.renderObject<RenderParagraph>(
+      find.descendant(
+        of: find.text('Nouveau signalement'),
+        matching: find.byType(RichText),
+      ),
+    );
+    expect(title.didExceedMaxLines, isFalse);
+    expect(title.size.width, title.getMaxIntrinsicWidth(double.infinity));
+  });
 }

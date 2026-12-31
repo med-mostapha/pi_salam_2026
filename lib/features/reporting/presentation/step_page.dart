@@ -31,7 +31,11 @@ class StepScaffold extends StatelessWidget {
             ? null
             // The report screen decides where Back goes.
             : BackButton(onPressed: () => Navigator.maybePop(context)),
-        title: Text(l10n.newReportTitle),
+        // Between two buttons, the French title is a little too long.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(l10n.newReportTitle),
+        ),
         actions: [
           IconButton(
             onPressed: onLeave,
