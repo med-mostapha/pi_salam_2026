@@ -8,13 +8,13 @@ import 'package:salam/features/nearby/data/nearby_report.dart';
 /// A report on the map: a large icon for its category, and a small one for its
 /// status.
 class ReportPin extends StatelessWidget {
-  const ReportPin(this.report, {this.onTap, super.key});
+  const ReportPin(this.report, {required this.onTap, super.key});
 
   /// Large enough for a finger.
   static const size = AppSpacing.space48;
 
   final NearbyReport report;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => GestureDetector(

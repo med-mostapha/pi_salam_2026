@@ -73,7 +73,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               onOpenMine: (id) => router.push(AppRoutes.report(id)),
             ),
           ),
-          _tab(AppRoutes.map, (_) => const MapScreen()),
+          _tab(
+            AppRoutes.map,
+            (_) => MapScreen(
+              onOpenMine: (id) => router.push(AppRoutes.report(id)),
+            ),
+          ),
           _tab(
             AppRoutes.reports,
             (_) => MyReportsScreen(

@@ -14,6 +14,7 @@ import 'package:salam/features/my_reports/presentation/latest_report.dart';
 import 'package:salam/features/nearby/application/nearby_reports.dart';
 import 'package:salam/features/nearby/presentation/location_problem_view.dart';
 import 'package:salam/features/nearby/presentation/nearby_card.dart';
+import 'package:salam/features/nearby/presentation/nearby_sheet.dart';
 import 'package:salam/features/reporting/data/location_service.dart';
 import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -126,7 +127,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   itemCount: count,
                   separatorBuilder: (_, _) =>
                       const SizedBox(height: AppSpacing.space12),
-                  itemBuilder: (_, index) => NearbyCard(reports[index]),
+                  itemBuilder: (_, index) => NearbyCard(
+                    reports[index],
+                    onTap: () => showNearbyReport(
+                      context,
+                      page: NearbyPage.home,
+                      report: reports[index],
+                      onOpenMine: widget.onOpenMine,
+                    ),
+                  ),
                 ),
               ),
             ],

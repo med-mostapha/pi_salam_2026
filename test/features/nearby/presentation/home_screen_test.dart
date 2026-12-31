@@ -1,15 +1,14 @@
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/my_reports/presentation/report_card.dart';
 import 'package:salam/features/nearby/presentation/home_screen.dart';
 import 'package:salam/features/nearby/presentation/nearby_card.dart';
+import 'package:salam/features/nearby/presentation/nearby_details.dart';
 import 'package:salam/features/reporting/data/location_service.dart';
 
 import '../../../support/auth_data.dart';
@@ -33,16 +32,13 @@ void main() {
     usePhoneView(tester, const Size(360, 1200));
     await pumpComponent(
       tester,
-      ProviderScope(
-        retry: neverRetry,
-        overrides: [
-          ...fake.overrides,
-          sessionProvider.overrideWithBuild(
-            (ref, _) => SignedIn(savedSession().user),
-          ),
-        ],
-        child: HomeScreen(onReport: () => newReports++, onOpenMine: opened.add),
-      ),
+      HomeScreen(onReport: () => newReports++, onOpenMine: opened.add),
+      overrides: [
+        ...fake.overrides,
+        sessionProvider.overrideWithBuild(
+          (ref, _) => SignedIn(savedSession().user),
+        ),
+      ],
     );
     await tester.pump();
     await tester.pump();
@@ -174,5 +170,18 @@ void main() {
   testWidgets('leaves my latest report out when there is none', (tester) async {
     await open(tester);
     expect(find.text('Your latest report'), findsNothing);
+  });
+
+  testWidgets('a card opens its report, which hides what is not verified', (
+    tester,
+  ) async {
+    fake.nearby = [nearbyJson(status: 'submitted', description: '')];
+    await open(tester);
+    await tester.tap(find.byType(NearbyCard));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NearbyDetails), findsOneWidget);
+    expect(find.textContaining('once it has been verified'), findsOneWidget);
+    expect(find.text('Follow this report'), findsNothing);
   });
 }

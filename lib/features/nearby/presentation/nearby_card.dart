@@ -8,10 +8,10 @@ import 'package:salam/l10n/language.dart';
 
 /// One report nearby in a list.
 class NearbyCard extends StatelessWidget {
-  const NearbyCard(this.report, {this.onTap, super.key});
+  const NearbyCard(this.report, {required this.onTap, super.key});
 
   final NearbyReport report;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_map/flutter_map.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_client.dart';
@@ -20,23 +19,24 @@ import '../../../support/report_data.dart';
 
 void main() {
   late FakeReporting fake;
-  setUp(() => fake = FakeReporting());
+  late List<String> opened;
+  setUp(() {
+    fake = FakeReporting();
+    opened = [];
+  });
 
   Future<void> open(WidgetTester tester) async {
     usePhoneView(tester, const Size(360, 720));
     await pumpComponent(
       tester,
-      ProviderScope(
-        retry: neverRetry,
-        overrides: [
-          ...fake.overrides,
-          appConfigProvider.overrideWithValue(localConfig(8000)),
-          sessionProvider.overrideWithBuild(
-            (ref, _) => SignedIn(savedSession().user),
-          ),
-        ],
-        child: const MapScreen(),
-      ),
+      MapScreen(onOpenMine: opened.add),
+      overrides: [
+        ...fake.overrides,
+        appConfigProvider.overrideWithValue(localConfig(8000)),
+        sessionProvider.overrideWithBuild(
+          (ref, _) => SignedIn(savedSession().user),
+        ),
+      ],
     );
     for (var i = 0; i < 4; i++) {
       await tester.pump();
@@ -168,5 +168,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Other incident'), findsOneWidget);
     expect(find.textContaining('cannot be reached'), findsNothing);
+  });
+
+  testWidgets('a pin opens its report, and mine leads to its page', (
+    tester,
+  ) async {
+    fake.nearby = [here('1')..['is_mine'] = true];
+    await open(tester);
+    await tester.tap(find.byType(ReportPin));
+    await tester.pumpAndSettle();
+    expect(find.text('You sent this report.'), findsOneWidget);
+
+    await tester.tap(find.text('Follow this report'));
+    await tester.pumpAndSettle();
+    expect(opened, ['1']);
+    expect(find.text('You sent this report.'), findsNothing);
   });
 }

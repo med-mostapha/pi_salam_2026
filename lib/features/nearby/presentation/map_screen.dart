@@ -10,14 +10,19 @@ import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/nearby/application/nearby_reports.dart';
+import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/presentation/map_filters.dart';
+import 'package:salam/features/nearby/presentation/nearby_sheet.dart';
 import 'package:salam/features/nearby/presentation/report_pin.dart';
 import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The open reports on a map.
 class MapScreen extends ConsumerStatefulWidget {
-  const MapScreen({super.key});
+  const MapScreen({required this.onOpenMine, super.key});
+
+  /// Opens the report of the user with this id.
+  final ValueChanged<String> onOpenMine;
 
   @override
   ConsumerState<MapScreen> createState() => _MapScreenState();
@@ -74,6 +79,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     return _controller.search(area);
   }
 
+  void _open(NearbyReport report) => unawaited(
+    showNearbyReport(
+      context,
+      page: NearbyPage.map,
+      report: report,
+      onOpenMine: widget.onOpenMine,
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -109,7 +123,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                           point: report.point,
                           width: ReportPin.size,
                           height: ReportPin.size,
-                          child: ReportPin(report),
+                          child: ReportPin(report, onTap: () => _open(report)),
                         ),
                     ],
                   ),
