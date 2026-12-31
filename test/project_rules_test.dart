@@ -40,12 +40,14 @@ void main() {
         pattern: RegExp(r'\bColor(\.from\w+)?\(|\b(Cupertino)?Colors\.'),
         bad: ['Color(0xFF000000)', 'Color.fromARGB(1, 2, 3, 4)', 'Colors.red'],
         good: ['AppColors.lime', 'color: color'],
+        allowed: ['lib/design/tokens/'],
       ),
       (
         name: 'no raw text style',
         pattern: RegExp(r'\bTextStyle\(|\bfont(Size|Weight|Family):'),
         bad: ['TextStyle(height: 1)', 'copyWith(fontSize: 14)'],
         good: ['textTheme.title', 'DefaultTextStyle.merge('],
+        allowed: ['lib/design/tokens/'],
       ),
       (
         name: 'no raw size',
@@ -56,6 +58,7 @@ void main() {
         ),
         bad: ['SizedBox(height: 8)', 'EdgeInsets.all(12)', 'spacing: 0.5'],
         good: ['height: AppSpacing.space8', 'elevation: 0', 'Size(a, b)'],
+        allowed: ['lib/design/tokens/'],
       ),
       (
         name: 'no hard-coded text',
@@ -65,6 +68,14 @@ void main() {
         ),
         bad: ["Text('Send')", "tooltip: 'إرسال'", 'label: "OK now"'],
         good: ['Text(l10n.actionRetry)', r"Text('$count')", "Text('•')"],
+        allowed: <String>[],
+      ),
+      (
+        name: 'no date format of its own',
+        pattern: RegExp(r'\bDateFormat\b'),
+        bad: ['DateFormat.yMMMd()'],
+        good: ['formatDateTime(date, language)'],
+        allowed: ['lib/core/utils/dates.dart'],
       ),
     ];
 
@@ -75,7 +86,7 @@ void main() {
 
         final offenders = [
           for (final file in _dartFiles(['lib']))
-            if (!file.path.startsWith('lib/design/tokens/') &&
+            if (!rule.allowed.any(file.path.startsWith) &&
                 !file.path.startsWith('lib/l10n/generated/'))
               for (final match in rule.pattern.allMatches(
                 file.readAsStringSync(),

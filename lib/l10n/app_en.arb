@@ -12,10 +12,6 @@
   "@serverCheckTitle": {
     "description": "Title of the development screen that checks the server"
   },
-  "serverCheckLoading": "Checking the server…",
-  "@serverCheckLoading": {
-    "description": "Shown while the app waits for the server"
-  },
   "serverCheckConnected": "Connected",
   "@serverCheckConnected": {
     "description": "Shown when the server is ready"
@@ -71,5 +67,14 @@
   "statusUnknown": "Unknown status",
   "@statusUnknown": {
     "description": "Status of a report that this version of the app does not know"
+  },
+  "stateOffline": "You are offline. This was saved on {date}.",
+  "@stateOffline": {
+    "description": "Above content that was saved on the phone",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

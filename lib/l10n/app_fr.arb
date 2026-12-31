@@ -3,7 +3,6 @@
   "appTitle": "Salam",
   "actionRetry": "Réessayer",
   "serverCheckTitle": "Connexion au serveur",
-  "serverCheckLoading": "Vérification du serveur…",
   "serverCheckConnected": "Connecté",
   "errorNetwork": "Impossible de joindre le serveur. Vérifiez votre connexion internet, puis réessayez.",
   "errorTimeout": "Le serveur met trop de temps à répondre. Réessayez dans un instant.",
@@ -17,5 +16,6 @@
   "statusResolved": "Travaux terminés, contrôle en cours",
   "statusClosed": "Résolu",
   "statusRejected": "Non retenu",
-  "statusUnknown": "Statut inconnu"
+  "statusUnknown": "Statut inconnu",
+  "stateOffline": "Vous êtes hors ligne. Contenu enregistré le {date}."
 }

@@ -118,12 +118,6 @@ abstract class AppLocalizations {
   /// **'Server connection'**
   String get serverCheckTitle;
 
-  /// Shown while the app waits for the server
-  ///
-  /// In en, this message translates to:
-  /// **'Checking the server…'**
-  String get serverCheckLoading;
-
   /// Shown when the server is ready
   ///
   /// In en, this message translates to:
@@ -207,6 +201,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown status'**
   String get statusUnknown;
+
+  /// Above content that was saved on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. This was saved on {date}.'**
+  String stateOffline(String date);
 }
 
 class _AppLocalizationsDelegate

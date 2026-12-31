@@ -19,9 +19,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverCheckTitle => 'Server connection';
 
   @override
-  String get serverCheckLoading => 'Checking the server…';
-
-  @override
   String get serverCheckConnected => 'Connected';
 
   @override
@@ -64,4 +61,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusUnknown => 'Unknown status';
+
+  @override
+  String stateOffline(String date) {
+    return 'You are offline. This was saved on $date.';
+  }
 }

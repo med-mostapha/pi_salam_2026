@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_client.dart';
+import 'package:salam/design/tokens/app_spacing.dart';
+import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/connection/application/server_check.dart';
-import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// Shows whether the server answers. For development only.
@@ -12,44 +13,29 @@ class ServerCheckScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final check = ref.watch(serverCheckProvider);
-
-    final (icon, text) = switch (check) {
-      AsyncValue(isLoading: true) => (
-        const CircularProgressIndicator(),
-        l10n.serverCheckLoading,
-      ),
-      AsyncError(:final error) => (
-        const Icon(Icons.cloud_off_outlined),
-        l10n.failure(error),
-      ),
-      _ => (const Icon(Icons.cloud_done_outlined), l10n.serverCheckConnected),
-    };
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.serverCheckTitle)),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Screen readers announce each new state.
-              Semantics(
-                liveRegion: true,
-                child: ListTile(
-                  leading: icon,
-                  title: Text(text),
-                  subtitle: Text(ref.watch(appConfigProvider).apiBaseUrl),
-                ),
+      body: Column(
+        children: [
+          Expanded(
+            child: switch (ref.watch(serverCheckProvider)) {
+              AsyncValue(isLoading: true) => const LoadingCards(count: 1),
+              AsyncError(:final error) => ErrorView(
+                error: error,
+                onRetry: () => ref.invalidate(serverCheckProvider),
               ),
-              if (check.hasError && !check.isLoading)
-                FilledButton(
-                  onPressed: () => ref.invalidate(serverCheckProvider),
-                  child: Text(l10n.actionRetry),
-                ),
-            ],
+              _ => MessageView(
+                icon: Icons.cloud_done_outlined,
+                message: l10n.serverCheckConnected,
+              ),
+            },
           ),
-        ),
+          SafeArea(
+            minimum: const EdgeInsets.all(AppSpacing.space16),
+            child: Text(ref.watch(appConfigProvider).apiBaseUrl),
+          ),
+        ],
       ),
     );
   }

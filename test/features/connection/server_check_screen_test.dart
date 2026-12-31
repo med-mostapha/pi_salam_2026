@@ -7,6 +7,7 @@ import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/tokens/app_typography.dart';
+import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/connection/data/connection_repository.dart';
 
 import '../../support/local_server.dart';
@@ -25,7 +26,6 @@ class _FakeRepository implements ConnectionRepository {
 const _texts = {
   'en': (
     title: 'Server connection',
-    loading: 'Checking the server…',
     connected: 'Connected',
     retry: 'Try again',
     network:
@@ -34,7 +34,6 @@ const _texts = {
   ),
   'fr': (
     title: 'Connexion au serveur',
-    loading: 'Vérification du serveur…',
     connected: 'Connecté',
     retry: 'Réessayer',
     network:
@@ -43,7 +42,6 @@ const _texts = {
   ),
   'ar': (
     title: 'الاتصال بالخادم',
-    loading: 'جارٍ التحقق من الخادم…',
     connected: 'تم الاتصال',
     retry: 'إعادة المحاولة',
     network:
@@ -78,15 +76,14 @@ void main() {
       await openScreen(tester, language);
 
       expect(find.text(text.title), findsOneWidget);
-      expect(find.text(text.loading), findsOneWidget);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(LoadingCards), findsOneWidget);
       expect(find.text(text.retry), findsNothing);
       expect(
-        Directionality.of(tester.element(find.text(text.loading))),
+        Directionality.of(tester.element(find.text(text.title))),
         language == 'ar' ? TextDirection.rtl : TextDirection.ltr,
       );
       expect(
-        Theme.of(tester.element(find.text(text.loading))).textTheme.body.height,
+        Theme.of(tester.element(find.text(text.title))).textTheme.body.height,
         language == 'ar' ? 1.6 : 1.35,
       );
 
@@ -96,7 +93,7 @@ void main() {
 
       await tester.tap(find.text(text.retry));
       await tester.pump();
-      expect(find.text(text.loading), findsOneWidget);
+      expect(find.byType(LoadingCards), findsOneWidget);
       expect(find.text(text.retry), findsNothing);
       expect(repository.checks, hasLength(2));
 

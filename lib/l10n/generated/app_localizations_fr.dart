@@ -19,9 +19,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get serverCheckTitle => 'Connexion au serveur';
 
   @override
-  String get serverCheckLoading => 'Vérification du serveur…';
-
-  @override
   String get serverCheckConnected => 'Connecté';
 
   @override
@@ -65,4 +62,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statusUnknown => 'Statut inconnu';
+
+  @override
+  String stateOffline(String date) {
+    return 'Vous êtes hors ligne. Contenu enregistré le $date.';
+  }
 }

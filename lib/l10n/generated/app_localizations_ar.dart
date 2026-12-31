@@ -19,9 +19,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get serverCheckTitle => 'الاتصال بالخادم';
 
   @override
-  String get serverCheckLoading => 'جارٍ التحقق من الخادم…';
-
-  @override
   String get serverCheckConnected => 'تم الاتصال';
 
   @override
@@ -65,4 +62,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statusUnknown => 'حالة غير معروفة';
+
+  @override
+  String stateOffline(String date) {
+    return 'أنت غير متصل بالإنترنت. حُفظ هذا المحتوى في $date.';
+  }
 }
