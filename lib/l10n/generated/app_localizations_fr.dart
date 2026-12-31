@@ -705,4 +705,16 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get actionSearchArea => 'Chercher ici';
+
+  @override
+  String mapFull(Object count) {
+    return 'Seuls les $count plus proches du centre sont affichés. Zoomez pour voir les autres.';
+  }
+
+  @override
+  String get mapTooWide =>
+      'Seuls les signalements à moins de 5 km du centre sont affichés.';
 }

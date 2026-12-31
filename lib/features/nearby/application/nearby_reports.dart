@@ -15,6 +15,19 @@ enum NearbyPage { home, map }
 /// A circle to search in, with its [radius] in metres.
 typedef NearbyArea = ({LatLng center, int radius});
 
+/// The circle that covers a map, from its [center] to its [corner]. A wide map
+/// shows more than the server can search: then `isWhole` is false.
+({NearbyArea area, bool isWhole}) areaOfMap(LatLng center, LatLng corner) {
+  final distance = const Distance().distance(center, corner).ceil();
+  return (
+    area: (
+      center: center,
+      radius: distance.clamp(NearbyReports.minRadius, NearbyReports.maxRadius),
+    ),
+    isWhole: distance <= NearbyReports.maxRadius,
+  );
+}
+
 /// The reports around a place, and how they were searched.
 class NearbyView {
   const NearbyView({
@@ -113,7 +126,8 @@ final lastNearbyChangeProvider =
 
 /// Searches only when it is told to: never while the user moves the map.
 class NearbyReports extends Notifier<NearbyView> {
-  /// The most that the server accepts, in metres.
+  /// The least and the most that the server accepts, in metres.
+  static const minRadius = 10;
   static const maxRadius = 5000;
 
   /// The most reports that the server gives at once.

@@ -200,5 +200,8 @@
   "homeLatest": "Votre dernier signalement",
   "mapReportsLabel": "Carte des signalements ouverts",
   "mapSearching": "Recherche des signalements…",
-  "mapCount": "{count, plural, =0{Aucun signalement ouvert ici.} one{1 signalement ouvert ici} other{{count} signalements ouverts ici}}"
+  "mapCount": "{count, plural, =0{Aucun signalement ouvert ici.} one{1 signalement ouvert ici} other{{count} signalements ouverts ici}}",
+  "actionSearchArea": "Chercher ici",
+  "mapFull": "Seuls les {count} plus proches du centre sont affichés. Zoomez pour voir les autres.",
+  "mapTooWide": "Seuls les signalements à moins de 5 km du centre sont affichés."
 }

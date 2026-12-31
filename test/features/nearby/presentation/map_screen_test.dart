@@ -87,4 +87,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1 open report here'), findsOneWidget);
   });
+
+  testWidgets('searches where the map was moved, only when told', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(find.text('Search this area'), findsNothing);
+    final before = fake.calls.length;
+
+    await tester.drag(find.byType(FlutterMap), const Offset(0, 200));
+    await tester.pumpAndSettle();
+    expect(fake.calls, hasLength(before));
+
+    fake.nearby = [here('1')];
+    await tester.tap(find.text('Search this area'));
+    await tester.pumpAndSettle();
+    expect(fake.calls, hasLength(before + 1));
+    expect(find.text('1 open report here'), findsOneWidget);
+    expect(find.text('Search this area'), findsNothing);
+  });
+
+  testWidgets('says when the server has more, or the map is too wide', (
+    tester,
+  ) async {
+    fake.nearby = [for (var i = 0; i < 50; i++) here('$i')];
+    await open(tester);
+    expect(find.textContaining('Zoom in to see the others'), findsOneWidget);
+
+    fake.nearby = [];
+    final map = tester.widget<SalamMap>(find.byType(SalamMap));
+    map.controller.move(camera(tester).center, 10);
+    map.onMoved!(camera(tester).center);
+    await tester.pump();
+    await tester.tap(find.text('Search this area'));
+    await tester.pumpAndSettle();
+    expect(fake.calls.last, 'nearby null 5000');
+    expect(find.textContaining('within 5 km of the middle'), findsOneWidget);
+  });
 }

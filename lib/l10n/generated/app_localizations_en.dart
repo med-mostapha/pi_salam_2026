@@ -699,4 +699,16 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get actionSearchArea => 'Search this area';
+
+  @override
+  String mapFull(Object count) {
+    return 'Only the $count nearest to the middle are shown. Zoom in to see the others.';
+  }
+
+  @override
+  String get mapTooWide =>
+      'Only the reports within 5 km of the middle are shown.';
 }

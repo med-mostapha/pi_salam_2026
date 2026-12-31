@@ -902,5 +902,20 @@
     "count": {
       "type": "int"
     }
+  },
+  "actionSearchArea": "Search this area",
+  "@actionSearchArea": {
+    "description": "Button on the map, after the user moved it."
+  },
+  "mapFull": "Only the {count} nearest to the middle are shown. Zoom in to see the others.",
+  "@mapFull": {
+    "description": "Below the map, when the server has more reports than it gives at once.",
+    "count": {
+      "type": "int"
+    }
+  },
+  "mapTooWide": "Only the reports within 5 km of the middle are shown.",
+  "@mapTooWide": {
+    "description": "Below the map, when it shows more than the server can search."
   }
 }

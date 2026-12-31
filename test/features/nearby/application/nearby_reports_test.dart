@@ -42,6 +42,18 @@ void main() {
   NearbyView view() => container.read(provider);
   List<String> ids() => [for (final report in view().reports) report.id];
 
+  test('the radius goes from the middle of the map to its corner', () {
+    const center = LatLng(18, -16);
+    final street = areaOfMap(center, const LatLng(18.001, -16));
+    expect(street.area.radius, inInclusiveRange(110, 112));
+    expect(street.isWhole, isTrue);
+
+    expect(areaOfMap(center, center).area.radius, 10);
+    final country = areaOfMap(center, const LatLng(20, -14));
+    expect(country.area.radius, 5000);
+    expect(country.isWhole, isFalse);
+  });
+
   test('searches the place, and leaves the emergencies out', () async {
     fake.nearby = [
       nearbyJson(),

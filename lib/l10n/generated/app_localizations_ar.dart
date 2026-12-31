@@ -698,4 +698,15 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get actionSearchArea => 'البحث هنا';
+
+  @override
+  String mapFull(Object count) {
+    return 'تظهر فقط أقرب $count إلى وسط الخريطة. قرّب الخريطة لرؤية البقية.';
+  }
+
+  @override
+  String get mapTooWide => 'تظهر فقط البلاغات ضمن 5 كم من وسط الخريطة.';
 }

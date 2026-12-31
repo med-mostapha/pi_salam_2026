@@ -33,6 +33,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   /// Where the phone was found.
   LatLng? _place;
 
+  /// Whether the last search covered the whole map.
+  var _isWhole = true;
+
   NearbyReports get _controller => ref.read(_provider.notifier);
 
   @override
@@ -60,10 +63,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     await _searchHere();
   }
 
-  Future<void> _searchHere() => _controller.search((
-    center: _map.camera.center,
-    radius: NearbyReports.maxRadius,
-  ));
+  Future<void> _searchHere() {
+    final camera = _map.camera;
+    final (:area, :isWhole) = areaOfMap(
+      camera.center,
+      camera.visibleBounds.northEast,
+    );
+    setState(() => _isWhole = isWhole);
+    return _controller.search(area);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +111,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         ),
                     ],
                   ),
+                  if (view.hasMoved)
+                    Padding(
+                      padding: const EdgeInsets.all(AppSpacing.space12),
+                      child: SalamButton.primary(
+                        label: l10n.actionSearchArea,
+                        icon: Icons.search,
+                        onPressed: _searchHere,
+                      ),
+                    ),
                   Align(
                     alignment: AlignmentDirectional.bottomEnd,
                     child: Padding(
@@ -115,7 +132,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 ],
               ),
             ),
-            _Panel(view, onRetry: _controller.refresh),
+            _Panel(view, isWhole: _isWhole, onRetry: _controller.refresh),
           ],
         ),
       ),
@@ -125,13 +142,14 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
 /// Says below the map what it shows.
 class _Panel extends StatelessWidget {
-  const _Panel(this.view, {required this.onRetry});
+  const _Panel(this.view, {required this.isWhole, required this.onRetry});
 
   /// It scrolls when it needs more, so that the map stays usable with very
   /// large text.
   static const _maxPart = 0.4;
 
   final NearbyView view;
+  final bool isWhole;
   final VoidCallback onRetry;
 
   @override
@@ -166,6 +184,11 @@ class _Panel extends StatelessWidget {
                       : l10n.mapCount(view.reports.length),
                 ),
               ),
+            // One is enough: both have the same answer, a closer map.
+            if (view.isFull)
+              Notice.info(l10n.mapFull(NearbyReports.maxReports))
+            else if (!isWhole)
+              Notice.info(l10n.mapTooWide),
           ],
         ),
       ),

@@ -1305,6 +1305,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No open report here.} one{1 open report here} other{{count} open reports here}}'**
   String mapCount(num count);
+
+  /// Button on the map, after the user moved it.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this area'**
+  String get actionSearchArea;
+
+  /// Below the map, when the server has more reports than it gives at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the {count} nearest to the middle are shown. Zoom in to see the others.'**
+  String mapFull(Object count);
+
+  /// Below the map, when it shows more than the server can search.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the reports within 5 km of the middle are shown.'**
+  String get mapTooWide;
 }
 
 class _AppLocalizationsDelegate
