@@ -38,4 +38,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorUnexpected => 'Une erreur s\'est produite. Réessayez.';
+
+  @override
+  String get stateLoading => 'Chargement…';
 }

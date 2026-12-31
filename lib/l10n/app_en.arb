@@ -35,5 +35,9 @@
   "errorUnexpected": "Something went wrong. Try again.",
   "@errorUnexpected": {
     "description": "Any other error"
+  },
+  "stateLoading": "Loading…",
+  "@stateLoading": {
+    "description": "Read aloud and shown while content is on its way"
   }
 }

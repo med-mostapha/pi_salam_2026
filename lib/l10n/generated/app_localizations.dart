@@ -153,6 +153,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get errorUnexpected;
+
+  /// Read aloud and shown while content is on its way
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get stateLoading;
 }
 
 class _AppLocalizationsDelegate

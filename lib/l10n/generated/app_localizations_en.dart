@@ -37,4 +37,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnexpected => 'Something went wrong. Try again.';
+
+  @override
+  String get stateLoading => 'Loading…';
 }

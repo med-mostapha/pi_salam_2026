@@ -38,4 +38,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorUnexpected => 'حدث خطأ ما. يُرجى إعادة المحاولة.';
+
+  @override
+  String get stateLoading => 'جارٍ التحميل…';
 }
