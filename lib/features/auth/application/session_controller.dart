@@ -134,6 +134,9 @@ class SessionController extends Notifier<SessionState> {
       } on ApiFailure {
         return;
       }
+      // The user may have changed it again before the answer.
+      final latest = ref.read(languageProvider) ?? language;
+      if (latest != language) await _saveLanguage(latest);
     }
   }
 

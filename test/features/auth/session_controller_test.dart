@@ -12,6 +12,8 @@ import 'package:salam/features/auth/data/session.dart';
 import 'package:salam/features/auth/data/session_store.dart';
 import 'package:salam/features/auth/data/user.dart';
 import 'package:salam/l10n/language.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import '../../support/auth_data.dart';
 import '../../support/fake_auth_repository.dart';
@@ -93,6 +95,21 @@ void main() {
     final next = await restart(language: AppLanguage.en);
     await next.read(sessionProvider.notifier).reload();
     expect(server.calls, ['read user', 'update user null en']);
+  });
+
+  test('the last of two quick choices reaches the server', () async {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+    final container = await signIn();
+    final language = container.read(languageProvider.notifier);
+    server.pause = Completer();
+    await language.choose(AppLanguage.ar);
+    await language.choose(AppLanguage.en);
+    server.pause!.complete();
+    await pumpEventQueue();
+
+    expect(server.user['language'], 'en');
+    expect(user(container)!.language, AppLanguage.en);
   });
 
   test('the end of the session deletes everything', () async {
