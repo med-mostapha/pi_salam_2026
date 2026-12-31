@@ -5,18 +5,23 @@ import 'package:salam/core/network/api_client.dart';
 import 'package:salam/design/theme/app_theme.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
+import 'package:salam/l10n/language.dart';
 import 'package:salam/l10n/localizations_delegates.dart';
 
 /// The application with everything it needs around it.
 class SalamRoot extends StatelessWidget {
-  const SalamRoot({required this.config, super.key});
+  const SalamRoot({required this.config, this.savedLanguage, super.key});
 
   final AppConfig config;
+  final AppLanguage? savedLanguage;
 
   @override
   Widget build(BuildContext context) => ProviderScope(
     retry: neverRetry,
-    overrides: [appConfigProvider.overrideWithValue(config)],
+    overrides: [
+      appConfigProvider.overrideWithValue(config),
+      savedLanguageProvider.overrideWithValue(savedLanguage),
+    ],
     child: const SalamApp(),
   );
 }
@@ -24,11 +29,12 @@ class SalamRoot extends StatelessWidget {
 final _latinTheme = appTheme(isArabic: false);
 final _arabicTheme = appTheme(isArabic: true);
 
-class SalamApp extends StatelessWidget {
+class SalamApp extends ConsumerWidget {
   const SalamApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) => MaterialApp(
+    locale: ref.watch(languageProvider)?.locale,
     onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
     localizationsDelegates: localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,

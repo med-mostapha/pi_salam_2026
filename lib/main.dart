@@ -2,8 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/config/app_config.dart';
 import 'package:salam/design/font_licenses.dart';
+import 'package:salam/l10n/language.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   registerFontLicenses();
-  runApp(SalamRoot(config: AppConfig.fromEnvironment()));
+
+  runApp(
+    SalamRoot(
+      config: AppConfig.fromEnvironment(),
+      savedLanguage: await LanguageStore().read(),
+    ),
+  );
 }
