@@ -585,6 +585,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get actionCancel;
+
+  /// Above the title of each step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {number} of {count}'**
+  String stepOf(int number, int count);
+
+  /// Button that leaves the new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionLeave;
 }
 
 class _AppLocalizationsDelegate

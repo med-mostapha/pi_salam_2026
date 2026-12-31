@@ -71,7 +71,7 @@ void main() {
   );
 
   test('gives the position with its accuracy', () async {
-    final position = await service.find();
+    final position = await service.locate();
 
     expect(position.point.latitude, 18.0866);
     expect(position.point.longitude, -15.975);
@@ -82,28 +82,28 @@ void main() {
 
   test('asks for the permission when it is needed', () async {
     phone.permission = LocationPermission.denied;
-    await service.find();
+    await service.locate();
     expect(phone.calls, ['ask']);
 
     phone.answer = LocationPermission.denied;
-    await expectLater(service.find(), failsWith(LocationProblem.denied));
+    await expectLater(service.locate(), failsWith(LocationProblem.denied));
   });
 
   test('does not ask again after a refusal for good', () async {
     phone.permission = LocationPermission.deniedForever;
 
-    await expectLater(service.find(), failsWith(LocationProblem.blocked));
+    await expectLater(service.locate(), failsWith(LocationProblem.blocked));
     expect(phone.calls, isEmpty);
   });
 
   test('says when the location is turned off', () async {
     phone.isOn = false;
-    await expectLater(service.find(), failsWith(LocationProblem.off));
+    await expectLater(service.locate(), failsWith(LocationProblem.off));
 
     phone
       ..isOn = true
       ..failure = const LocationServiceDisabledException();
-    await expectLater(service.find(), failsWith(LocationProblem.off));
+    await expectLater(service.locate(), failsWith(LocationProblem.off));
   });
 
   for (final failure in [
@@ -114,7 +114,7 @@ void main() {
     test('no position: ${failure.runtimeType}', () async {
       phone.failure = failure;
 
-      await expectLater(service.find(), failsWith(LocationProblem.notFound));
+      await expectLater(service.locate(), failsWith(LocationProblem.notFound));
     });
   }
 

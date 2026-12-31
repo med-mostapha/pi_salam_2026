@@ -80,5 +80,7 @@
   "actionSignOut": "تسجيل الخروج",
   "signOutTitle": "هل تريد تسجيل الخروج؟",
   "signOutText": "لتسجيل الدخول من جديد، ستحتاج إلى رمز جديد برسالة نصية.",
-  "actionCancel": "إلغاء"
+  "actionCancel": "إلغاء",
+  "stepOf": "الخطوة {number} من {count}",
+  "actionLeave": "إغلاق"
 }

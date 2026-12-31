@@ -269,4 +269,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionCancel => 'Cancel';
+
+  @override
+  String stepOf(int number, int count) {
+    return 'Step $number of $count';
+  }
+
+  @override
+  String get actionLeave => 'Close';
 }

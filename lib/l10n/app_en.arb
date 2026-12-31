@@ -353,5 +353,21 @@
   "actionCancel": "Cancel",
   "@actionCancel": {
     "description": "Button that closes a question without doing anything"
+  },
+  "stepOf": "Step {number} of {count}",
+  "@stepOf": {
+    "description": "Above the title of each step of a new report.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionLeave": "Close",
+  "@actionLeave": {
+    "description": "Button that leaves the new report."
   }
 }

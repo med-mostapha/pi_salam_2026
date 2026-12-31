@@ -270,4 +270,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionCancel => 'إلغاء';
+
+  @override
+  String stepOf(int number, int count) {
+    return 'الخطوة $number من $count';
+  }
+
+  @override
+  String get actionLeave => 'إغلاق';
 }

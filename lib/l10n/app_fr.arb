@@ -80,5 +80,7 @@
   "actionSignOut": "Se déconnecter",
   "signOutTitle": "Quitter ce compte ?",
   "signOutText": "Pour vous reconnecter, il vous faudra un nouveau code par SMS.",
-  "actionCancel": "Annuler"
+  "actionCancel": "Annuler",
+  "stepOf": "Étape {number} sur {count}",
+  "actionLeave": "Fermer"
 }

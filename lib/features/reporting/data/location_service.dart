@@ -34,7 +34,7 @@ class LocationService {
   /// Finds where the phone is, and asks for the permission when needed.
   ///
   /// Throws a [LocationFailure].
-  Future<ReportPosition> find() async {
+  Future<ReportPosition> locate() async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
         throw const LocationFailure(LocationProblem.off);
