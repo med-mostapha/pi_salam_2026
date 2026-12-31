@@ -8,6 +8,7 @@ import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/design/widgets/category_icon.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
+import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/design/widgets/status_badge.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
@@ -67,6 +68,8 @@ class _ReportCard extends StatelessWidget {
     required this.onConfirm,
   });
 
+  static const _coverShape = 16 / 9;
+
   final NearbyReport report;
   final bool isBusy;
   final VoidCallback onConfirm;
@@ -88,7 +91,11 @@ class _ReportCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.space12,
           children: [
-            if (report.cover case final cover?) _Cover(cover),
+            if (report.cover case final cover?)
+              AspectRatio(
+                aspectRatio: _coverShape,
+                child: ServerPhoto(cover, label: l10n.reportPhoto),
+              ),
             Row(
               spacing: AppSpacing.space12,
               children: [
@@ -130,34 +137,4 @@ class _ReportCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Cover extends StatelessWidget {
-  const _Cover(this.address);
-
-  static const _shape = 16 / 9;
-
-  /// Enough pixels for the width of a phone.
-  static const _pixels = 1080;
-
-  final String address;
-
-  @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: AppRadius.field,
-    child: AspectRatio(
-      aspectRatio: _shape,
-      child: ColoredBox(
-        color: AppColors.disabledFill,
-        child: Image.network(
-          address,
-          fit: BoxFit.cover,
-          cacheWidth: _pixels,
-          semanticLabel: AppLocalizations.of(context).reportPhoto,
-          errorBuilder: (_, _, _) =>
-              const Icon(Icons.broken_image_outlined, color: AppColors.gray),
-        ),
-      ),
-    ),
-  );
 }

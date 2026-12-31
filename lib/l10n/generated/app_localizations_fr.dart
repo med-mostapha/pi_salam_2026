@@ -568,4 +568,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get locationNotFoundNoMap =>
       'Votre position n\'a pas été trouvée. Allez dehors, puis réessayez.';
+
+  @override
+  String get reportGrouped => 'Regroupé avec un autre signalement';
 }

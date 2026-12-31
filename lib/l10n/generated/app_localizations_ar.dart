@@ -561,4 +561,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get locationNotFoundNoMap =>
       'تعذّر تحديد موقعك. اخرج إلى مكان مفتوح ثم أعد المحاولة.';
+
+  @override
+  String get reportGrouped => 'ضُمّ إلى بلاغ آخر';
 }

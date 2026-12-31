@@ -1071,6 +1071,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your position was not found. Go outside, then try again.'**
   String get locationNotFoundNoMap;
+
+  /// On a report that the server joined to a report of the same problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined to another report'**
+  String get reportGrouped;
 }
 
 class _AppLocalizationsDelegate

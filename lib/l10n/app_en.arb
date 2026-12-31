@@ -737,5 +737,9 @@
   "locationNotFoundNoMap": "Your position was not found. Go outside, then try again.",
   "@locationNotFoundNoMap": {
     "description": "As locationNotFound, when the map is missing."
+  },
+  "reportGrouped": "Joined to another report",
+  "@reportGrouped": {
+    "description": "On a report that the server joined to a report of the same problem."
   }
 }
