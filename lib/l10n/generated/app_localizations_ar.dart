@@ -709,4 +709,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapTooWide => 'تظهر فقط البلاغات ضمن 5 كم من وسط الخريطة.';
+
+  @override
+  String get filterStatus => 'الحالة';
+
+  @override
+  String get filterAll => 'الكل';
 }

@@ -717,4 +717,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mapTooWide =>
       'Seuls les signalements à moins de 5 km du centre sont affichés.';
+
+  @override
+  String get filterStatus => 'Statut';
+
+  @override
+  String get filterAll => 'Tous';
 }

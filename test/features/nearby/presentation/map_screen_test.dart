@@ -124,4 +124,49 @@ void main() {
     expect(fake.calls.last, 'nearby null 5000');
     expect(find.textContaining('within 5 km of the middle'), findsOneWidget);
   });
+
+  testWidgets('filters by category and by status', (tester) async {
+    fake.nearby = [here('1'), here('2', status: 'submitted')];
+    await open(tester);
+
+    await tester.tap(find.text('Category'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fire'), findsNothing, reason: 'No emergency.');
+    await tester.tap(find.text('Other incident'));
+    await tester.pumpAndSettle();
+    expect(fake.calls.last, startsWith('nearby other '));
+    expect(find.text('Other incident'), findsOneWidget);
+    final searches = fake.calls.length;
+
+    await tester.ensureVisible(find.text('Status'));
+    await tester.tap(find.text('Status'));
+    await tester.pumpAndSettle();
+    expect(find.text('Resolved'), findsNothing, reason: 'Only open reports.');
+    await tester.tap(find.text('Received'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 open report here'), findsOneWidget);
+    expect(fake.calls, hasLength(searches));
+
+    await tester.ensureVisible(find.text('Other incident'));
+    await tester.tap(find.text('Other incident'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('All'));
+    await tester.pumpAndSettle();
+    expect(fake.calls.last, startsWith('nearby null '));
+    expect(find.text('1 open report here'), findsOneWidget);
+  });
+
+  testWidgets('says why the categories are missing', (tester) async {
+    fake.categoryFailure = const NetworkFailure();
+    await open(tester);
+    await tester.tap(find.text('Category'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('cannot be reached'), findsOneWidget);
+
+    fake.categoryFailure = null;
+    await tester.tap(find.text('Category'));
+    await tester.pumpAndSettle();
+    expect(find.text('Other incident'), findsOneWidget);
+    expect(find.textContaining('cannot be reached'), findsNothing);
+  });
 }

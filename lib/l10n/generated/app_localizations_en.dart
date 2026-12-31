@@ -711,4 +711,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mapTooWide =>
       'Only the reports within 5 km of the middle are shown.';
+
+  @override
+  String get filterStatus => 'Status';
+
+  @override
+  String get filterAll => 'All';
 }

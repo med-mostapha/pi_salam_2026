@@ -10,6 +10,7 @@ import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/nearby/application/nearby_reports.dart';
+import 'package:salam/features/nearby/presentation/map_filters.dart';
 import 'package:salam/features/nearby/presentation/report_pin.dart';
 import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -83,6 +84,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       body: SafeArea(
         child: Column(
           children: [
+            const MapFilters(),
             Expanded(
               child: Stack(
                 children: [

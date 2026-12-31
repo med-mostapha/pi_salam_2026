@@ -1323,6 +1323,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the reports within 5 km of the middle are shown.'**
   String get mapTooWide;
+
+  /// Name of a filter on the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get filterStatus;
+
+  /// First choice of a filter: no filter.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
 }
 
 class _AppLocalizationsDelegate

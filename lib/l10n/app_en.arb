@@ -917,5 +917,13 @@
   "mapTooWide": "Only the reports within 5 km of the middle are shown.",
   "@mapTooWide": {
     "description": "Below the map, when it shows more than the server can search."
+  },
+  "filterStatus": "Status",
+  "@filterStatus": {
+    "description": "Name of a filter on the map."
+  },
+  "filterAll": "All",
+  "@filterAll": {
+    "description": "First choice of a filter: no filter."
   }
 }

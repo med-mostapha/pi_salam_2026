@@ -18,6 +18,21 @@ IconData statusIcon(ReportStatus status) => switch (status) {
   ReportStatus.unknown => Icons.help_outline,
 };
 
+extension StatusName on AppLocalizations {
+  /// The server says "closed" once the work is checked. Only then is the report
+  /// resolved for the citizen.
+  String statusName(ReportStatus status) => switch (status) {
+    ReportStatus.submitted => statusSubmitted,
+    ReportStatus.verified => statusVerified,
+    ReportStatus.assigned => statusAssigned,
+    ReportStatus.inProgress => statusInProgress,
+    ReportStatus.resolved => statusResolved,
+    ReportStatus.closed => statusClosed,
+    ReportStatus.rejected => statusRejected,
+    ReportStatus.unknown => statusUnknown,
+  };
+}
+
 /// Shows the status of a report with a color, an icon and a word.
 class StatusBadge extends StatelessWidget {
   const StatusBadge(this.status, {super.key});
@@ -27,49 +42,15 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // The server says "closed" once the work is checked. Only then is the
-    // report resolved for the citizen.
-    final (background, foreground, text) = switch (status) {
-      ReportStatus.submitted => (
-        AppColors.pending,
-        AppColors.asphalt,
-        l10n.statusSubmitted,
-      ),
-      ReportStatus.verified => (
-        AppColors.pending,
-        AppColors.asphalt,
-        l10n.statusVerified,
-      ),
-      ReportStatus.assigned => (
-        AppColors.pending,
-        AppColors.asphalt,
-        l10n.statusAssigned,
-      ),
-      ReportStatus.inProgress => (
-        AppColors.pending,
-        AppColors.asphalt,
-        l10n.statusInProgress,
-      ),
-      ReportStatus.resolved => (
-        AppColors.pending,
-        AppColors.asphalt,
-        l10n.statusResolved,
-      ),
-      ReportStatus.closed => (
-        AppColors.resolved,
-        AppColors.white,
-        l10n.statusClosed,
-      ),
-      ReportStatus.rejected => (
-        AppColors.gray,
-        AppColors.white,
-        l10n.statusRejected,
-      ),
-      ReportStatus.unknown => (
-        AppColors.gray,
-        AppColors.white,
-        l10n.statusUnknown,
-      ),
+    final (background, foreground) = switch (status) {
+      ReportStatus.submitted => (AppColors.pending, AppColors.asphalt),
+      ReportStatus.verified => (AppColors.pending, AppColors.asphalt),
+      ReportStatus.assigned => (AppColors.pending, AppColors.asphalt),
+      ReportStatus.inProgress => (AppColors.pending, AppColors.asphalt),
+      ReportStatus.resolved => (AppColors.pending, AppColors.asphalt),
+      ReportStatus.closed => (AppColors.resolved, AppColors.white),
+      ReportStatus.rejected => (AppColors.gray, AppColors.white),
+      ReportStatus.unknown => (AppColors.gray, AppColors.white),
     };
 
     return DecoratedBox(
@@ -93,7 +74,7 @@ class StatusBadge extends StatelessWidget {
             ),
             Flexible(
               child: Text(
-                text,
+                l10n.statusName(status),
                 style: Theme.of(context).textTheme.caption
                     .copyWith(color: foreground),
               ),
