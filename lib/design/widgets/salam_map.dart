@@ -29,7 +29,7 @@ enum MapStatus {
   missing,
 }
 
-/// The map under a fixed pin, with the names of its authors.
+/// The map, with the names of its authors, under a fixed pin or with [pins].
 class SalamMap extends ConsumerStatefulWidget {
   const SalamMap({
     required this.controller,
@@ -38,8 +38,14 @@ class SalamMap extends ConsumerStatefulWidget {
     this.onMoved,
     this.onStatus,
     this.canMove = true,
+    this.pins,
+    this.label,
     super.key,
   });
+
+  /// Nouakchott, where the map opens without a position.
+  static const city = LatLng(18.0866, -15.975);
+  static const cityZoom = 13.0;
 
   /// Close enough to see on which side of a street the pin is.
   static const closeZoom = 17.0;
@@ -69,6 +75,13 @@ class SalamMap extends ConsumerStatefulWidget {
 
   /// False for a map that only shows a place, inside a page that scrolls.
   final bool canMove;
+
+  /// Places on the map, instead of the fixed pin in the middle. Screen readers
+  /// skip them, so the page must offer the same as a list.
+  final List<Marker>? pins;
+
+  /// Read aloud. The default speaks about the fixed pin.
+  final String? label;
 
   @override
   ConsumerState<SalamMap> createState() => _SalamMapState();
@@ -183,7 +196,7 @@ class _SalamMapState extends ConsumerState<SalamMap> {
           excluding: isMissing,
           child: MergeSemantics(
             child: Semantics(
-              label: l10n.mapLabel,
+              label: widget.label ?? l10n.mapLabel,
               child: FlutterMap(
                 mapController: widget.controller,
                 options: MapOptions(
@@ -220,6 +233,8 @@ class _SalamMapState extends ConsumerState<SalamMap> {
                       return image;
                     },
                   ),
+                  if (widget.pins case final pins?)
+                    ExcludeSemantics(child: MarkerLayer(markers: pins)),
                 ],
               ),
             ),
@@ -238,7 +253,7 @@ class _SalamMapState extends ConsumerState<SalamMap> {
             ),
           ),
         ),
-        const CenterPin(),
+        if (widget.pins == null) const CenterPin(),
         if (isMissing)
           Positioned.fill(
             child: ColoredBox(
@@ -276,6 +291,25 @@ class _SmallMessage extends StatelessWidget {
         Expanded(child: Text(AppLocalizations.of(context).mapMissingSmall)),
       ],
     ),
+  );
+}
+
+/// Brings the map to the user.
+class MyPositionButton extends StatelessWidget {
+  const MyPositionButton({required this.onPressed, super.key});
+
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => IconButton.filled(
+    onPressed: onPressed,
+    tooltip: AppLocalizations.of(context).actionMyPosition,
+    style: IconButton.styleFrom(
+      backgroundColor: AppColors.asphalt,
+      foregroundColor: AppColors.lime,
+      disabledBackgroundColor: AppColors.disabledFill,
+    ),
+    icon: const Icon(Icons.my_location),
   );
 }
 

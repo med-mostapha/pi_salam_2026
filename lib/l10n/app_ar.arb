@@ -197,5 +197,8 @@
   "homeLocationNotFound": "تعذّر تحديد موقعك. حاول مجددًا في الخارج.",
   "nearbyNone": "لا توجد بلاغات مفتوحة ضمن 5 كم.",
   "nearbyFull": "تظهر أقرب {count} بلاغًا فقط.",
-  "homeLatest": "آخر بلاغ لك"
+  "homeLatest": "آخر بلاغ لك",
+  "mapReportsLabel": "خريطة البلاغات المفتوحة",
+  "mapSearching": "جارٍ البحث عن البلاغات…",
+  "mapCount": "{count, plural, =0{لا توجد بلاغات مفتوحة هنا.} one{بلاغ مفتوح واحد هنا} two{بلاغان مفتوحان هنا} few{{count} بلاغات مفتوحة هنا} many{{count} بلاغًا مفتوحًا هنا} other{{count} بلاغ مفتوح هنا}}"
 }

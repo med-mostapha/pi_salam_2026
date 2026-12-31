@@ -1287,6 +1287,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your latest report'**
   String get homeLatest;
+
+  /// Read aloud for the map of the Map tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the open reports'**
+  String get mapReportsLabel;
+
+  /// Below the map, during a search.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for reports…'**
+  String get mapSearching;
+
+  /// Below the map: how many reports it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No open report here.} one{1 open report here} other{{count} open reports here}}'**
+  String mapCount(num count);
 }
 
 class _AppLocalizationsDelegate

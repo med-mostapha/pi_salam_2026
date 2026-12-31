@@ -687,4 +687,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeLatest => 'Votre dernier signalement';
+
+  @override
+  String get mapReportsLabel => 'Carte des signalements ouverts';
+
+  @override
+  String get mapSearching => 'Recherche des signalements…';
+
+  @override
+  String mapCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count signalements ouverts ici',
+      one: '1 signalement ouvert ici',
+      zero: 'Aucun signalement ouvert ici.',
+    );
+    return '$_temp0';
+  }
 }

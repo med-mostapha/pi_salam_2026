@@ -1,0 +1,90 @@
+import 'dart:async';
+
+import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:salam/core/network/api_client.dart';
+import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/design/widgets/salam_map.dart';
+import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/nearby/presentation/map_screen.dart';
+import 'package:salam/features/nearby/presentation/report_pin.dart';
+
+import '../../../support/auth_data.dart';
+import '../../../support/fake_reporting.dart';
+import '../../../support/local_server.dart';
+import '../../../support/phone_view.dart';
+import '../../../support/pump_component.dart';
+import '../../../support/report_data.dart';
+
+void main() {
+  late FakeReporting fake;
+  setUp(() => fake = FakeReporting());
+
+  Future<void> open(WidgetTester tester) async {
+    usePhoneView(tester, const Size(360, 720));
+    await pumpComponent(
+      tester,
+      ProviderScope(
+        retry: neverRetry,
+        overrides: [
+          ...fake.overrides,
+          appConfigProvider.overrideWithValue(localConfig(8000)),
+          sessionProvider.overrideWithBuild(
+            (ref, _) => SignedIn(savedSession().user),
+          ),
+        ],
+        child: const MapScreen(),
+      ),
+    );
+    for (var i = 0; i < 4; i++) {
+      await tester.pump();
+    }
+  }
+
+  /// A report that the map shows when it is at [FakeReporting.position].
+  Map<String, Object?> here(String id, {String status = 'verified'}) =>
+      nearbyJson(id: id, status: status)
+        ..['latitude'] = fake.position.point.latitude
+        ..['longitude'] = fake.position.point.longitude;
+
+  MapCamera camera(WidgetTester tester) =>
+      tester.widget<SalamMap>(find.byType(SalamMap)).controller.camera;
+
+  testWidgets('goes to the user, and shows the reports there', (tester) async {
+    fake.nearby = [here('1'), here('2', status: 'in_progress')];
+    await open(tester);
+
+    expect(camera(tester).center, fake.position.point);
+    expect(find.byType(ReportPin), findsNWidgets(2));
+    expect(find.byType(CenterPin), findsNothing);
+    expect(find.text('2 open reports here'), findsOneWidget);
+    expect(find.byIcon(Icons.trip_origin), findsNWidgets(2));
+    expect(find.byIcon(Icons.construction_outlined), findsOneWidget);
+  });
+
+  testWidgets('searches, finds nothing, fails, and tries again', (
+    tester,
+  ) async {
+    fake.pause = Completer();
+    await open(tester);
+    expect(find.text('Looking for reports…'), findsOneWidget);
+
+    fake.pause!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('No open report here.'), findsOneWidget);
+
+    fake.nearbyFailure = const NetworkFailure();
+    await tester.tap(find.byTooltip('My position'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('cannot be reached'), findsOneWidget);
+
+    fake
+      ..nearbyFailure = null
+      ..nearby = [here('1')];
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 open report here'), findsOneWidget);
+  });
+}

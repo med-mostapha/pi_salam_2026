@@ -677,4 +677,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeLatest => 'آخر بلاغ لك';
+
+  @override
+  String get mapReportsLabel => 'خريطة البلاغات المفتوحة';
+
+  @override
+  String get mapSearching => 'جارٍ البحث عن البلاغات…';
+
+  @override
+  String mapCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بلاغ مفتوح هنا',
+      many: '$count بلاغًا مفتوحًا هنا',
+      few: '$count بلاغات مفتوحة هنا',
+      two: 'بلاغان مفتوحان هنا',
+      one: 'بلاغ مفتوح واحد هنا',
+      zero: 'لا توجد بلاغات مفتوحة هنا.',
+    );
+    return '$_temp0';
+  }
 }

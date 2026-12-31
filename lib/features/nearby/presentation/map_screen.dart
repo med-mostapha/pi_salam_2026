@@ -1,0 +1,174 @@
+import 'dart:async';
+
+import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:salam/design/tokens/app_colors.dart';
+import 'package:salam/design/tokens/app_spacing.dart';
+import 'package:salam/design/widgets/form_page.dart';
+import 'package:salam/design/widgets/salam_button.dart';
+import 'package:salam/design/widgets/salam_map.dart';
+import 'package:salam/features/nearby/application/nearby_reports.dart';
+import 'package:salam/features/nearby/presentation/report_pin.dart';
+import 'package:salam/l10n/failure_text.dart';
+import 'package:salam/l10n/generated/app_localizations.dart';
+
+/// The open reports on a map.
+class MapScreen extends ConsumerStatefulWidget {
+  const MapScreen({super.key});
+
+  @override
+  ConsumerState<MapScreen> createState() => _MapScreenState();
+}
+
+class _MapScreenState extends ConsumerState<MapScreen> {
+  static final _provider = nearbyReportsProvider(NearbyPage.map);
+
+  /// Shows a part of the city around the user.
+  static const _areaZoom = 14.0;
+
+  final _map = MapController();
+
+  /// Where the phone was found.
+  LatLng? _place;
+
+  NearbyReports get _controller => ref.read(_provider.notifier);
+
+  @override
+  void initState() {
+    super.initState();
+    // The map must have its size first.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _locate());
+  }
+
+  @override
+  void dispose() {
+    _map.dispose();
+    super.dispose();
+  }
+
+  /// Goes to the user and searches there. Without a position, it searches where
+  /// the map is, unless the user is moving it.
+  Future<void> _locate() async {
+    final place = await _controller.locate(mayAsk: true);
+    if (!mounted || (place == null && ref.read(_provider).hasMoved)) return;
+    if (place != null) {
+      setState(() => _place = place);
+      _map.move(place, _areaZoom);
+    }
+    await _searchHere();
+  }
+
+  Future<void> _searchHere() => _controller.search((
+    center: _map.camera.center,
+    radius: NearbyReports.maxRadius,
+  ));
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final view = ref.watch(_provider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.tabMap)),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  SalamMap(
+                    controller: _map,
+                    center: SalamMap.city,
+                    zoom: SalamMap.cityZoom,
+                    label: l10n.mapReportsLabel,
+                    onMoved: (_) => _controller.moved(),
+                    pins: [
+                      if (_place case final place?)
+                        Marker(
+                          point: place,
+                          child: const Icon(
+                            Icons.my_location,
+                            color: AppColors.asphalt,
+                          ),
+                        ),
+                      // The nearest is drawn last, above the others.
+                      for (final report in view.reports.reversed)
+                        Marker(
+                          point: report.point,
+                          width: ReportPin.size,
+                          height: ReportPin.size,
+                          child: ReportPin(report),
+                        ),
+                    ],
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.bottomEnd,
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.space12),
+                      child: MyPositionButton(
+                        onPressed: view.isLocating ? null : _locate,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _Panel(view, onRetry: _controller.refresh),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Says below the map what it shows.
+class _Panel extends StatelessWidget {
+  const _Panel(this.view, {required this.onRetry});
+
+  /// It scrolls when it needs more, so that the map stays usable with very
+  /// large text.
+  static const _maxPart = 0.4;
+
+  final NearbyView view;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final failure = view.failure;
+
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * _maxPart,
+      ),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.space16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.space12,
+          children: [
+            if (failure != null) ...[
+              Notice.error(l10n.failure(failure)),
+              SalamButton.secondary(
+                label: l10n.actionRetry,
+                icon: Icons.refresh,
+                isLoading: view.isSearching,
+                onPressed: onRetry,
+              ),
+            ] else
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  view.found == null || view.isSearching
+                      ? l10n.mapSearching
+                      : l10n.mapCount(view.reports.length),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

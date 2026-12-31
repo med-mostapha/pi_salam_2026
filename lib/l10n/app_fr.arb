@@ -197,5 +197,8 @@
   "homeLocationNotFound": "Votre position est introuvable. Réessayez à l'extérieur.",
   "nearbyNone": "Aucun signalement ouvert à moins de 5 km.",
   "nearbyFull": "Seuls les {count} signalements les plus proches sont affichés.",
-  "homeLatest": "Votre dernier signalement"
+  "homeLatest": "Votre dernier signalement",
+  "mapReportsLabel": "Carte des signalements ouverts",
+  "mapSearching": "Recherche des signalements…",
+  "mapCount": "{count, plural, =0{Aucun signalement ouvert ici.} one{1 signalement ouvert ici} other{{count} signalements ouverts ici}}"
 }

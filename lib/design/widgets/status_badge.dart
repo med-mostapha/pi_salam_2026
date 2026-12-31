@@ -6,6 +6,18 @@ import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
+/// The icon of a status, on its badge and on the map.
+IconData statusIcon(ReportStatus status) => switch (status) {
+  ReportStatus.submitted => Icons.inbox_outlined,
+  ReportStatus.verified => Icons.verified_outlined,
+  ReportStatus.assigned => Icons.groups_outlined,
+  ReportStatus.inProgress => Icons.construction_outlined,
+  ReportStatus.resolved => Icons.fact_check_outlined,
+  ReportStatus.closed => Icons.check_circle_outline,
+  ReportStatus.rejected => Icons.block_outlined,
+  ReportStatus.unknown => Icons.help_outline,
+};
+
 /// Shows the status of a report with a color, an icon and a word.
 class StatusBadge extends StatelessWidget {
   const StatusBadge(this.status, {super.key});
@@ -17,53 +29,45 @@ class StatusBadge extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     // The server says "closed" once the work is checked. Only then is the
     // report resolved for the citizen.
-    final (background, foreground, icon, text) = switch (status) {
+    final (background, foreground, text) = switch (status) {
       ReportStatus.submitted => (
         AppColors.pending,
         AppColors.asphalt,
-        Icons.inbox_outlined,
         l10n.statusSubmitted,
       ),
       ReportStatus.verified => (
         AppColors.pending,
         AppColors.asphalt,
-        Icons.verified_outlined,
         l10n.statusVerified,
       ),
       ReportStatus.assigned => (
         AppColors.pending,
         AppColors.asphalt,
-        Icons.groups_outlined,
         l10n.statusAssigned,
       ),
       ReportStatus.inProgress => (
         AppColors.pending,
         AppColors.asphalt,
-        Icons.construction_outlined,
         l10n.statusInProgress,
       ),
       ReportStatus.resolved => (
         AppColors.pending,
         AppColors.asphalt,
-        Icons.fact_check_outlined,
         l10n.statusResolved,
       ),
       ReportStatus.closed => (
         AppColors.resolved,
         AppColors.white,
-        Icons.check_circle_outline,
         l10n.statusClosed,
       ),
       ReportStatus.rejected => (
         AppColors.gray,
         AppColors.white,
-        Icons.block_outlined,
         l10n.statusRejected,
       ),
       ReportStatus.unknown => (
         AppColors.gray,
         AppColors.white,
-        Icons.help_outline,
         l10n.statusUnknown,
       ),
     };
@@ -82,7 +86,11 @@ class StatusBadge extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: AppSpacing.space8,
           children: [
-            Icon(icon, size: AppSpacing.space16, color: foreground),
+            Icon(
+              statusIcon(status),
+              size: AppSpacing.space16,
+              color: foreground,
+            ),
             Flexible(
               child: Text(
                 text,

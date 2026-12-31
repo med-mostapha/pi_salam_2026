@@ -681,4 +681,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeLatest => 'Your latest report';
+
+  @override
+  String get mapReportsLabel => 'Map of the open reports';
+
+  @override
+  String get mapSearching => 'Looking for reports…';
+
+  @override
+  String mapCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open reports here',
+      one: '1 open report here',
+      zero: 'No open report here.',
+    );
+    return '$_temp0';
+  }
 }

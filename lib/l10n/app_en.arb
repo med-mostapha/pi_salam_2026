@@ -887,5 +887,20 @@
   "homeLatest": "Your latest report",
   "@homeLatest": {
     "description": "Above the newest report of the user on the first page."
+  },
+  "mapReportsLabel": "Map of the open reports",
+  "@mapReportsLabel": {
+    "description": "Read aloud for the map of the Map tab."
+  },
+  "mapSearching": "Looking for reports…",
+  "@mapSearching": {
+    "description": "Below the map, during a search."
+  },
+  "mapCount": "{count, plural, =0{No open report here.} one{1 open report here} other{{count} open reports here}}",
+  "@mapCount": {
+    "description": "Below the map: how many reports it shows.",
+    "count": {
+      "type": "int"
+    }
   }
 }
