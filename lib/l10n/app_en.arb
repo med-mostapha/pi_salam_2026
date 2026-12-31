@@ -785,5 +785,17 @@
   "reportSentOn": "Sent on",
   "@reportSentOn": {
     "description": "Name of the date on the page of a report."
+  },
+  "reportPhotosBefore": "Photos of the problem",
+  "@reportPhotosBefore": {
+    "description": "Above the photos that the citizen sent."
+  },
+  "reportPhotosAfter": "Photos of the work",
+  "@reportPhotosAfter": {
+    "description": "Above the photos that the team took after the work."
+  },
+  "photoMissing": "This photo cannot be shown.",
+  "@photoMissing": {
+    "description": "In place of a photo on the whole screen."
   }
 }

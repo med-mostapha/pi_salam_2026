@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
@@ -122,5 +123,44 @@ void main() {
 
     expect(find.text('A deep hole'), findsOneWidget);
     expect(find.textContaining('may have changed'), findsOneWidget);
+  });
+
+  testWidgets('separates the photos of the problem and of the work', (
+    tester,
+  ) async {
+    await open(tester, fixture: 'verified');
+    expect(find.text('Photos of the problem'), findsOneWidget);
+    expect(find.text('Photos of the work'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, fixture: 'closed');
+    expect(find.text('Photos of the work'), findsOneWidget);
+    expect(find.byType(ServerPhoto), findsNWidgets(2));
+  });
+
+  testWidgets('opens the photo that was tapped on the whole screen', (
+    tester,
+  ) async {
+    final photo = (reportFixture('verified')['photos']! as List).first;
+    await open(
+      tester,
+      fixture: 'verified',
+      changes: {
+        'photos': [photo, photo, photo],
+      },
+    );
+    await tester.tap(find.byType(ServerPhoto).at(1));
+    await tester.pumpAndSettle();
+    expect(find.text('Photo 2 of 3'), findsOneWidget);
+
+    await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('Photo 3 of 3'), findsOneWidget);
+    // The test has no internet.
+    expect(find.textContaining('photo cannot be shown'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('A deep hole'), findsOneWidget);
   });
 }

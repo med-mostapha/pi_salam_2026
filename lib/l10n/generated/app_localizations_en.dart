@@ -599,4 +599,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportSentOn => 'Sent on';
+
+  @override
+  String get reportPhotosBefore => 'Photos of the problem';
+
+  @override
+  String get reportPhotosAfter => 'Photos of the work';
+
+  @override
+  String get photoMissing => 'This photo cannot be shown.';
 }

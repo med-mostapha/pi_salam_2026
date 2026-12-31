@@ -173,5 +173,8 @@
   "reportNotFound": "تعذّر العثور على هذا البلاغ.",
   "reportMayBeOld": "ربما تغيّر هذا البلاغ منذ ذلك الحين.",
   "reportLandmark": "معلم قريب",
-  "reportSentOn": "تاريخ الإرسال"
+  "reportSentOn": "تاريخ الإرسال",
+  "reportPhotosBefore": "صور المشكلة",
+  "reportPhotosAfter": "صور الأشغال",
+  "photoMissing": "تعذّر عرض هذه الصورة."
 }

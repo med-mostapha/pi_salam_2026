@@ -173,5 +173,8 @@
   "reportNotFound": "Ce signalement est introuvable.",
   "reportMayBeOld": "Ce signalement a peut-être changé depuis.",
   "reportLandmark": "Point de repère",
-  "reportSentOn": "Envoyé le"
+  "reportSentOn": "Envoyé le",
+  "reportPhotosBefore": "Photos du problème",
+  "reportPhotosAfter": "Photos des travaux",
+  "photoMissing": "Cette photo ne peut pas s'afficher."
 }

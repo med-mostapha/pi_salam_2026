@@ -605,4 +605,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportSentOn => 'Envoyé le';
+
+  @override
+  String get reportPhotosBefore => 'Photos du problème';
+
+  @override
+  String get reportPhotosAfter => 'Photos des travaux';
+
+  @override
+  String get photoMissing => 'Cette photo ne peut pas s\'afficher.';
 }

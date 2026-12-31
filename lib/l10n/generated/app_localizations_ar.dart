@@ -597,4 +597,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportSentOn => 'تاريخ الإرسال';
+
+  @override
+  String get reportPhotosBefore => 'صور المشكلة';
+
+  @override
+  String get reportPhotosAfter => 'صور الأشغال';
+
+  @override
+  String get photoMissing => 'تعذّر عرض هذه الصورة.';
 }

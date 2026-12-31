@@ -1143,6 +1143,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent on'**
   String get reportSentOn;
+
+  /// Above the photos that the citizen sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the problem'**
+  String get reportPhotosBefore;
+
+  /// Above the photos that the team took after the work.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the work'**
+  String get reportPhotosAfter;
+
+  /// In place of a photo on the whole screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo cannot be shown.'**
+  String get photoMissing;
 }
 
 class _AppLocalizationsDelegate

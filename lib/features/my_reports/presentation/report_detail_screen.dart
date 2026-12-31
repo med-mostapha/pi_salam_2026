@@ -7,6 +7,8 @@ import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/design/widgets/category_icon.dart';
 import 'package:salam/design/widgets/form_page.dart';
+import 'package:salam/design/widgets/photo_viewer.dart';
+import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/design/widgets/status_badge.dart';
 import 'package:salam/features/my_reports/application/report_detail.dart';
@@ -109,6 +111,10 @@ class _Detail extends StatelessWidget {
               StatusBadge(report.status),
             ],
           ),
+          if (detail.after.isNotEmpty)
+            _Photos(title: l10n.reportPhotosAfter, photos: detail.after),
+          if (detail.before.isNotEmpty)
+            _Photos(title: l10n.reportPhotosBefore, photos: detail.before),
           Text(report.description),
           if (report.landmark.isNotEmpty)
             _Fact(name: l10n.reportLandmark, value: report.landmark),
@@ -127,6 +133,60 @@ class _Detail extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Small photos. A tap shows them on the whole screen.
+class _Photos extends StatelessWidget {
+  const _Photos({required this.title, required this.photos});
+
+  static const _perRow = 3;
+  static const _pixels = 480;
+
+  final String title;
+  final List<String> photos;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.space12,
+      children: [
+        _SectionTitle(title),
+        GridView.count(
+          crossAxisCount: _perRow,
+          mainAxisSpacing: AppSpacing.space8,
+          crossAxisSpacing: AppSpacing.space8,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          children: [
+            for (final (index, photo) in photos.indexed)
+              Semantics(
+                button: true,
+                label: '$title. ${l10n.photoNumber(index + 1, photos.length)}',
+                child: GestureDetector(
+                  onTap: () => showPhotos(context, photos, first: index),
+                  child: ServerPhoto(photo, pixels: _pixels),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(text, style: Theme.of(context).textTheme.label),
+  );
 }
 
 class _Fact extends StatelessWidget {
