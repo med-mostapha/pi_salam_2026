@@ -10,7 +10,10 @@ import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// Loads the images of the map. Tests replace it, to stay off the internet.
 final mapTilesProvider = Provider<TileProvider Function()>(
-  (ref) => NetworkTileProvider.new,
+  // A server that refuses the app answers with a picture of its message. It
+  // must not look like a map.
+  (ref) =>
+      () => NetworkTileProvider(attemptDecodeOfHttpErrorResponses: false),
 );
 
 /// The map, with the names of its authors.
