@@ -34,6 +34,10 @@ class SalamMap extends ConsumerStatefulWidget {
   static const _maxZoom = 19.0;
   static const _minZoom = 5.0;
 
+  /// Tells the map server which app is asking. OpenStreetMap refuses an app
+  /// that does not say it.
+  static const _appId = 'mr.salam.app';
+
   final MapController controller;
 
   /// Where the map opens. The [controller] moves it later.
@@ -82,6 +86,7 @@ class _SalamMapState extends ConsumerState<SalamMap> {
               TileLayer(
                 urlTemplate: ref.watch(appConfigProvider).mapTileUrl,
                 tileProvider: _tiles,
+                userAgentPackageName: SalamMap._appId,
               ),
             ],
           ),
