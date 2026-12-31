@@ -26,7 +26,7 @@ void main() {
       tester,
       ProviderScope(
         overrides: fake.overrides,
-        child: ReportScreen(onClose: () => closed++),
+        child: ReportScreen(onOpenReport: (_) {}, onClose: () => closed++),
       ),
     );
     final controller = ProviderScope.containerOf(

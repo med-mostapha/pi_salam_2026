@@ -1239,6 +1239,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.'**
   String get reportGroupedText;
+
+  /// Button on the receipt that opens the page of the report.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow this report'**
+  String get actionFollowReport;
 }
 
 class _AppLocalizationsDelegate

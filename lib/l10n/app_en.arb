@@ -852,5 +852,9 @@
   "reportGroupedText": "Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.",
   "@reportGroupedText": {
     "description": "On the page of a report that the server joined to another one."
+  },
+  "actionFollowReport": "Follow this report",
+  "@actionFollowReport": {
+    "description": "Button on the receipt that opens the page of the report."
   }
 }

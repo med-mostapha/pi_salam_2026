@@ -658,4 +658,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportGroupedText =>
       'Quelqu\'un d\'autre a signalé le même problème : les deux signalements sont traités ensemble. Le statut et les photos des travaux sont les mêmes pour les deux.';
+
+  @override
+  String get actionFollowReport => 'Suivre ce signalement';
 }

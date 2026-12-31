@@ -652,4 +652,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportGroupedText =>
       'Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.';
+
+  @override
+  String get actionFollowReport => 'Follow this report';
 }

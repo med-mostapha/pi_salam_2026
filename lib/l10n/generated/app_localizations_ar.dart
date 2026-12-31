@@ -648,4 +648,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reportGroupedText =>
       'أبلغ شخص آخر عن المشكلة نفسها، لذلك يُعالَج البلاغان معًا. الحالة وصور الأشغال هي نفسها للبلاغين.';
+
+  @override
+  String get actionFollowReport => 'متابعة هذا البلاغ';
 }

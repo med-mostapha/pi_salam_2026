@@ -136,6 +136,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => ReportScreen(
           onClose: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.home),
+          onOpenReport: (id) => context.pushReplacement(AppRoutes.report(id)),
         ),
       ),
       if (kDebugMode) ...[
