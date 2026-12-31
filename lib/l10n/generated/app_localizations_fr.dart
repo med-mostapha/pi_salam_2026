@@ -532,4 +532,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionDeleteReport => 'Supprimer le signalement';
+
+  @override
+  String get mapLabel =>
+      'Carte. Déplacez-la pour changer l\'endroit sous l\'épingle.';
 }

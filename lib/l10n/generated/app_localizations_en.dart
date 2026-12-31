@@ -528,4 +528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionDeleteReport => 'Delete the report';
+
+  @override
+  String get mapLabel => 'Map. Move it to change the place under the pin.';
 }

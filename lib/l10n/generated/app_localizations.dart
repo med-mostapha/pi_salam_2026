@@ -1017,6 +1017,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete the report'**
   String get actionDeleteReport;
+
+  /// Read aloud for the map of the second step.
+  ///
+  /// In en, this message translates to:
+  /// **'Map. Move it to change the place under the pin.'**
+  String get mapLabel;
 }
 
 class _AppLocalizationsDelegate

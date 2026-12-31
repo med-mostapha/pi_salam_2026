@@ -54,29 +54,35 @@ class _SalamMapState extends ConsumerState<SalamMap> {
   @override
   Widget build(BuildContext context) => Stack(
     children: [
-      FlutterMap(
-        mapController: widget.controller,
-        options: MapOptions(
-          initialCenter: widget.center,
-          initialZoom: widget.zoom,
-          minZoom: SalamMap._minZoom,
-          maxZoom: SalamMap._maxZoom,
-          backgroundColor: AppColors.disabledFill,
-          interactionOptions: InteractionOptions(
-            flags: widget.canMove
-                ? InteractiveFlag.all & ~InteractiveFlag.rotate
-                : InteractiveFlag.none,
+      // One name for the map and its gestures, for screen readers.
+      MergeSemantics(
+        child: Semantics(
+          label: AppLocalizations.of(context).mapLabel,
+          child: FlutterMap(
+            mapController: widget.controller,
+            options: MapOptions(
+              initialCenter: widget.center,
+              initialZoom: widget.zoom,
+              minZoom: SalamMap._minZoom,
+              maxZoom: SalamMap._maxZoom,
+              backgroundColor: AppColors.disabledFill,
+              interactionOptions: InteractionOptions(
+                flags: widget.canMove
+                    ? InteractiveFlag.all & ~InteractiveFlag.rotate
+                    : InteractiveFlag.none,
+              ),
+              onPositionChanged: (camera, hasGesture) {
+                if (hasGesture) widget.onMoved?.call(camera.center);
+              },
+            ),
+            children: [
+              TileLayer(
+                urlTemplate: ref.watch(appConfigProvider).mapTileUrl,
+                tileProvider: _tiles,
+              ),
+            ],
           ),
-          onPositionChanged: (camera, hasGesture) {
-            if (hasGesture) widget.onMoved?.call(camera.center);
-          },
         ),
-        children: [
-          TileLayer(
-            urlTemplate: ref.watch(appConfigProvider).mapTileUrl,
-            tileProvider: _tiles,
-          ),
-        ],
       ),
       Align(
         alignment: AlignmentDirectional.bottomStart,

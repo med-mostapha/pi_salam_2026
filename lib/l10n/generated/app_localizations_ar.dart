@@ -528,4 +528,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionDeleteReport => 'حذف البلاغ';
+
+  @override
+  String get mapLabel => 'خريطة. حرّكها لتغيير المكان تحت الدبوس.';
 }

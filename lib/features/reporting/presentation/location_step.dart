@@ -34,8 +34,9 @@ class _LocationStepState extends ConsumerState<LocationStep> {
   /// In metres. Above it, the phone may show another street.
   static const _goodAccuracy = 50;
 
-  /// The panel leaves the rest of the page to the map.
-  static const _maxPanelPart = 0.45;
+  /// The panel scrolls when it needs more, so that the map stays usable with
+  /// very large text.
+  static const _maxPanelPart = 0.55;
 
   final _map = MapController();
   late final AppLifecycleListener _lifecycle;
@@ -119,19 +120,6 @@ class _LocationStepState extends ConsumerState<LocationStep> {
       body: LayoutBuilder(
         builder: (context, page) => Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.space24,
-                AppSpacing.space8,
-                AppSpacing.space24,
-                AppSpacing.space16,
-              ),
-              child: StepHeader(
-                step: ReportStep.location,
-                title: l10n.locationTitle,
-                icon: Icons.location_on_outlined,
-              ),
-            ),
             Expanded(
               child: Stack(
                 children: [
@@ -170,6 +158,11 @@ class _LocationStepState extends ConsumerState<LocationStep> {
                 child: Column(
                   spacing: AppSpacing.space16,
                   children: [
+                    StepHeader(
+                      step: ReportStep.location,
+                      title: l10n.locationTitle,
+                      icon: Icons.location_on_outlined,
+                    ),
                     if (failure != null)
                       Notice.error(l10n.flowFailure(failure)),
                     Semantics(

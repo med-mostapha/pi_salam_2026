@@ -698,5 +698,9 @@
   "actionDeleteReport": "Delete the report",
   "@actionDeleteReport": {
     "description": "Button that leaves a report and deletes it."
+  },
+  "mapLabel": "Map. Move it to change the place under the pin.",
+  "@mapLabel": {
+    "description": "Read aloud for the map of the second step."
   }
 }
