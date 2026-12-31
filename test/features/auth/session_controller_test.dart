@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -127,5 +128,43 @@ void main() {
     await signIn();
     await TokenStore().clear();
     expect(await readSavedSession(), isNull);
+  });
+
+  for (final failure in [
+    null,
+    const NetworkFailure(),
+    const ServerFailure(500),
+  ]) {
+    test('sign-out deletes everything, server answer: $failure', () async {
+      final container = await signIn();
+      server
+        ..calls.clear()
+        ..failure = failure;
+      await container.read(sessionProvider.notifier).signOut();
+
+      expect(server.calls, ['sign out']);
+      expect(
+        container.read(sessionProvider),
+        isA<SignedOut>().having((state) => state.hasExpired, 'expired', false),
+      );
+      expect(container.read(tokenStoreProvider).current, isNull);
+      expect(await UserStore().read(), isNull);
+      expect(await TokenStore.readSaved(), isNull);
+    });
+  }
+
+  test('sign-out does not wait for ever', () {
+    fakeAsync((time) {
+      late ProviderContainer container;
+      unawaited(signIn().then((value) => container = value));
+      time.flushMicrotasks();
+      server.pause = Completer();
+
+      unawaited(container.read(sessionProvider.notifier).signOut());
+      time.elapse(const Duration(seconds: 9));
+      expect(user(container), isNotNull);
+      time.elapse(const Duration(seconds: 1));
+      expect(user(container), isNull);
+    });
   });
 }

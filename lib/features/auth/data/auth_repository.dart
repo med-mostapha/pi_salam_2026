@@ -48,6 +48,10 @@ class AuthRepository {
     return Session.fromJson(response.data);
   });
 
+  /// Makes the server refuse the refresh token. The client adds the token.
+  Future<void> signOut(CancelToken limit) =>
+      callApi(() => _client.post<void>(ApiPaths.signOut, cancelToken: limit));
+
   /// The profile of the person who is signed in.
   Future<User> readUser() => callApi(
     () async => User.fromJson((await _client.get<Object?>(ApiPaths.me)).data),

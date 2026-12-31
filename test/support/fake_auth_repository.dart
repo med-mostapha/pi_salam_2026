@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart' show CancelToken;
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/features/auth/data/session.dart';
@@ -42,6 +43,12 @@ class FakeAuthRepository implements AuthRepository {
     await _answer('verify $phone $code ${language.name}');
     return session;
   }
+
+  @override
+  Future<void> signOut(CancelToken limit) => Future.any([
+    _answer('sign out'),
+    limit.whenCancel.then((_) => throw const CancelledFailure()),
+  ]);
 
   /// The profile on the server, as JSON.
   Map<String, Object?> user = userJson();

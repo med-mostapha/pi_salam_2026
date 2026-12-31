@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/storage/token_store.dart';
@@ -38,6 +39,9 @@ final sessionProvider = NotifierProvider<SessionController, SessionState>(
 );
 
 class SessionController extends Notifier<SessionState> {
+  /// How long the user waits for the server before the phone signs out alone.
+  static const _signOutLimit = Duration(seconds: 10);
+
   TokenStore get _tokens => ref.read(tokenStoreProvider);
   AuthRepository get _server => ref.read(authRepositoryProvider);
   UserStore get _users => ref.read(userStoreProvider);
@@ -70,6 +74,22 @@ class SessionController extends Notifier<SessionState> {
       asksName: session.isNewUser && session.user.fullName.isEmpty,
     );
     unawaited(_saveLanguage(language));
+  }
+
+  /// Signs out on the server when it answers, and always on this phone.
+  Future<void> signOut() async {
+    final limit = CancelToken();
+    final timer = Timer(_signOutLimit, limit.cancel);
+    try {
+      await _server.signOut(limit);
+    } on ApiFailure {
+      // The tokens leave the phone below, so nobody can use them any more.
+    } finally {
+      timer.cancel();
+    }
+    await _tokens.clear();
+    await _users.clear();
+    state = const SignedOut();
   }
 
   /// Reads the profile again: a name, a role or the whole account can change
