@@ -10,6 +10,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/reports/category.dart';
 import 'package:salam/design/widgets/salam_map.dart';
+import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/data/nearby_repository.dart';
 import 'package:salam/features/reporting/data/category_repository.dart';
@@ -19,6 +20,7 @@ import 'package:salam/features/reporting/data/photo_folder.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
 import 'package:salam/features/reporting/data/report_repository.dart';
 
+import 'fake_my_reports.dart';
 import 'report_data.dart';
 
 /// What the server of the map does.
@@ -74,6 +76,9 @@ class FakeReporting
 
   var mapImages = MapImages.load;
 
+  /// The reports of the user.
+  var myReports = FakeMyReports();
+
   /// The next failure of each part. None means success.
   Exception? cameraFailure;
   Exception? photoFailure;
@@ -122,6 +127,7 @@ class FakeReporting
   List<Override> get overrides => [
     categoryRepositoryProvider.overrideWithValue(this),
     nearbyRepositoryProvider.overrideWithValue(this),
+    myReportsRepositoryProvider.overrideWithValue(myReports),
     reportRepositoryProvider.overrideWithValue(this),
     photoCameraProvider.overrideWithValue(this),
     photoFolderProvider.overrideWithValue(this),

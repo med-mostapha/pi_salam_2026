@@ -7,11 +7,13 @@ import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/my_reports/presentation/report_card.dart';
 import 'package:salam/features/nearby/presentation/home_screen.dart';
 import 'package:salam/features/nearby/presentation/nearby_card.dart';
 import 'package:salam/features/reporting/data/location_service.dart';
 
 import '../../../support/auth_data.dart';
+import '../../../support/fake_my_reports.dart';
 import '../../../support/fake_reporting.dart';
 import '../../../support/phone_view.dart';
 import '../../../support/pump_component.dart';
@@ -20,9 +22,11 @@ import '../../../support/report_data.dart';
 void main() {
   late FakeReporting fake;
   late int newReports;
+  late List<String> opened;
   setUp(() {
     fake = FakeReporting();
     newReports = 0;
+    opened = [];
   });
 
   Future<void> open(WidgetTester tester) async {
@@ -37,7 +41,7 @@ void main() {
             (ref, _) => SignedIn(savedSession().user),
           ),
         ],
-        child: HomeScreen(onReport: () => newReports++),
+        child: HomeScreen(onReport: () => newReports++, onOpenMine: opened.add),
       ),
     );
     await tester.pump();
@@ -150,5 +154,25 @@ void main() {
 
     expect(find.byType(NearbyCard), findsOneWidget);
     expect(find.textContaining('may have changed'), findsOneWidget);
+  });
+
+  testWidgets('shows my latest report, open or finished', (tester) async {
+    fake.myReports
+      ..open = [
+        [myReport('old', createdAt: '2026-12-01T10:00:00Z')],
+      ]
+      ..finished = [
+        [myReport('new', status: 'closed', createdAt: '2026-12-02T10:00:00Z')],
+      ];
+    await open(tester);
+    expect(find.text('Your latest report'), findsOneWidget);
+    expect(find.byType(ReportCard), findsOneWidget);
+    await tester.tap(find.byType(ReportCard));
+    expect(opened, ['new']);
+  });
+
+  testWidgets('leaves my latest report out when there is none', (tester) async {
+    await open(tester);
+    expect(find.text('Your latest report'), findsNothing);
   });
 }

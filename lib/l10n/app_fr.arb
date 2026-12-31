@@ -196,5 +196,6 @@
   "homeLocationRefused": "Autorisez l'accès à votre position pour voir les signalements près de vous.",
   "homeLocationNotFound": "Votre position est introuvable. Réessayez à l'extérieur.",
   "nearbyNone": "Aucun signalement ouvert à moins de 5 km.",
-  "nearbyFull": "Seuls les {count} signalements les plus proches sont affichés."
+  "nearbyFull": "Seuls les {count} signalements les plus proches sont affichés.",
+  "homeLatest": "Votre dernier signalement"
 }

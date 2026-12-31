@@ -5,7 +5,6 @@ import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
-import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/l10n/language.dart';
 
 import '../../support/auth_data.dart';
@@ -57,10 +56,7 @@ void main() {
               config: localConfig(8000),
               savedLanguage: language,
               savedSession: savedSession(),
-              overrides: [
-                ...FakeReporting().overrides,
-                myReportsRepositoryProvider.overrideWithValue(server()),
-              ],
+              overrides: [...(FakeReporting()..myReports = server()).overrides],
             ),
           );
           await openPage(tester, route);

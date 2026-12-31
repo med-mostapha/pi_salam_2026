@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
-import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
 import 'package:salam/features/my_reports/presentation/report_card.dart';
 
@@ -30,8 +29,8 @@ void main() {
     ProviderScope(
       retry: (_, _) => null,
       overrides: [
-        ...FakeReporting().overrides,
-        myReportsRepositoryProvider.overrideWithValue(fake),
+        ...(FakeReporting()..myReports = fake).overrides,
+
         sessionProvider.overrideWithBuild(
           (ref, _) => SignedIn(savedSession().user),
         ),

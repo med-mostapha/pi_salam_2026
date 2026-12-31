@@ -674,4 +674,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String nearbyFull(Object count) {
     return 'تظهر أقرب $count بلاغًا فقط.';
   }
+
+  @override
+  String get homeLatest => 'آخر بلاغ لك';
 }

@@ -7,7 +7,10 @@ import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
+import 'package:salam/design/widgets/section_title.dart';
 import 'package:salam/design/widgets/state_views.dart';
+import 'package:salam/features/my_reports/application/my_reports.dart';
+import 'package:salam/features/my_reports/presentation/latest_report.dart';
 import 'package:salam/features/nearby/application/nearby_reports.dart';
 import 'package:salam/features/nearby/presentation/location_problem_view.dart';
 import 'package:salam/features/nearby/presentation/nearby_card.dart';
@@ -17,10 +20,17 @@ import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The first page: report a problem, and see what is already reported.
 class HomeScreen extends ConsumerStatefulWidget {
-  const HomeScreen({required this.onReport, super.key});
+  const HomeScreen({
+    required this.onReport,
+    required this.onOpenMine,
+    super.key,
+  });
 
   /// Starts a new report.
   final VoidCallback onReport;
+
+  /// Opens the report of the user with this id.
+  final ValueChanged<String> onOpenMine;
 
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
@@ -57,7 +67,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColors.asphalt,
-          onRefresh: () => _search(mayAsk: false),
+          onRefresh: () {
+            ref.invalidate(myReportsProvider);
+            return _search(mayAsk: false);
+          },
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
@@ -86,7 +99,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   horizontal: AppSpacing.space16,
                 ),
                 sliver: SliverToBoxAdapter(
-                  child: _SectionTitle(l10n.homeNearby),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      LatestReport(onOpen: widget.onOpenMine),
+                      SectionTitle(l10n.homeNearby),
+                    ],
+                  ),
                 ),
               ),
               SliverToBoxAdapter(
@@ -173,16 +192,4 @@ class _Notes extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Text(text, style: Theme.of(context).textTheme.label),
-  );
 }

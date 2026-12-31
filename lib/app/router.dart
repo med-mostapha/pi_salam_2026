@@ -68,7 +68,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           _tab(
             AppRoutes.home,
-            (_) => HomeScreen(onReport: () => router.push(AppRoutes.newReport)),
+            (_) => HomeScreen(
+              onReport: () => router.push(AppRoutes.newReport),
+              onOpenMine: (id) => router.push(AppRoutes.report(id)),
+            ),
           ),
           _tab(
             AppRoutes.map,

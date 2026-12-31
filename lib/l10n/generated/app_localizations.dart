@@ -1281,6 +1281,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the {count} nearest reports are shown.'**
   String nearbyFull(Object count);
+
+  /// Above the newest report of the user on the first page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest report'**
+  String get homeLatest;
 }
 
 class _AppLocalizationsDelegate

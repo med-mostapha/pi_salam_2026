@@ -684,4 +684,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String nearbyFull(Object count) {
     return 'Seuls les $count signalements les plus proches sont affichés.';
   }
+
+  @override
+  String get homeLatest => 'Votre dernier signalement';
 }

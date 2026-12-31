@@ -5,7 +5,6 @@ import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/application/sign_in.dart';
-import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/l10n/language.dart';
 
 import 'support/auth_data.dart';
@@ -44,19 +43,18 @@ void main() {
             role: page == AppRoutes.unsupported ? 'agent' : 'citizen',
           ),
     overrides: [
-      ...FakeReporting().overrides,
-      myReportsRepositoryProvider.overrideWithValue(
-        FakeMyReports()
-          ..open = [
-            [
-              for (final status in ['submitted', 'resolved', 'in_progress'])
-                myReport(status, status: status),
-            ],
-          ]
-          ..finished = [
-            [myReport('closed', status: 'closed')],
-          ],
-      ),
+      ...(FakeReporting()
+            ..myReports = (FakeMyReports()
+              ..open = [
+                [
+                  for (final status in ['submitted', 'resolved', 'in_progress'])
+                    myReport(status, status: status),
+                ],
+              ]
+              ..finished = [
+                [myReport('closed', status: 'closed')],
+              ]))
+          .overrides,
       // The Name page is for new users only.
       if (page == AppRoutes.name)
         sessionProvider.overrideWithBuild(

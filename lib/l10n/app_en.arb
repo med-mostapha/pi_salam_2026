@@ -883,5 +883,9 @@
     "count": {
       "type": "int"
     }
+  },
+  "homeLatest": "Your latest report",
+  "@homeLatest": {
+    "description": "Above the newest report of the user on the first page."
   }
 }

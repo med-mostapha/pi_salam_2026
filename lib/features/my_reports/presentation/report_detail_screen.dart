@@ -10,6 +10,7 @@ import 'package:salam/design/widgets/category_icon.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/photo_viewer.dart';
 import 'package:salam/design/widgets/place_map.dart';
+import 'package:salam/design/widgets/section_title.dart';
 import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/design/widgets/status_badge.dart';
@@ -144,7 +145,7 @@ class _Detail extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.space16,
             children: [
-              _SectionTitle(l10n.reportTimeline),
+              SectionTitle(l10n.reportTimeline),
               ReportTimeline(detail.timeline),
             ],
           ),
@@ -172,7 +173,7 @@ class _Photos extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.space12,
       children: [
-        _SectionTitle(title),
+        SectionTitle(title),
         GridView.count(
           crossAxisCount: _perRow,
           mainAxisSpacing: AppSpacing.space8,
@@ -194,18 +195,6 @@ class _Photos extends StatelessWidget {
       ],
     );
   }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: Text(text, style: Theme.of(context).textTheme.label),
-  );
 }
 
 class _Fact extends StatelessWidget {

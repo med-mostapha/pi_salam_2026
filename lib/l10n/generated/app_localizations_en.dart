@@ -678,4 +678,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String nearbyFull(Object count) {
     return 'Only the $count nearest reports are shown.';
   }
+
+  @override
+  String get homeLatest => 'Your latest report';
 }
