@@ -187,5 +187,6 @@
   "eventClosed": "Le problème est résolu.",
   "eventGrouped": "Il a été regroupé avec un autre signalement du même problème.",
   "eventUnknown": "Le signalement a été mis à jour.",
-  "eventReason": "Motif : {reason}"
+  "eventReason": "Motif : {reason}",
+  "reportSentBack": "Les travaux n'étaient pas terminés. L'équipe y travaille de nouveau."
 }

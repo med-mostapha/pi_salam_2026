@@ -187,5 +187,6 @@
   "eventClosed": "حُلّت المشكلة.",
   "eventGrouped": "ضُمّ إلى بلاغ آخر عن المشكلة نفسها.",
   "eventUnknown": "حُدّث البلاغ.",
-  "eventReason": "السبب: {reason}"
+  "eventReason": "السبب: {reason}",
+  "reportSentBack": "لم يكتمل العمل، والفريق يعمل عليه من جديد."
 }

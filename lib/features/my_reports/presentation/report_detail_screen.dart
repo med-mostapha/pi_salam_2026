@@ -113,6 +113,7 @@ class _Detail extends StatelessWidget {
               StatusBadge(report.status),
             ],
           ),
+          if (detail.isSentBack) Notice.info(l10n.reportSentBack),
           if (detail.after.isNotEmpty)
             _Photos(title: l10n.reportPhotosAfter, photos: detail.after),
           if (detail.before.isNotEmpty)

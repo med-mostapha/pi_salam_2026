@@ -644,4 +644,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String eventReason(Object reason) {
     return 'Reason: $reason';
   }
+
+  @override
+  String get reportSentBack =>
+      'The work was not finished. The team is working on it again.';
 }

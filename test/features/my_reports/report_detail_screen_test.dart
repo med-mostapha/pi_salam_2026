@@ -5,9 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/reports/report_status.dart';
 import 'package:salam/design/widgets/place_map.dart';
 import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
+import 'package:salam/design/widgets/status_badge.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
@@ -102,6 +104,26 @@ void main() {
       find.text('Reason: The photo does not show a road.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('the badge follows the status, not the last step', (
+    tester,
+  ) async {
+    await open(tester, fixture: 'sent_back');
+    expect(fake.detail!.timeline.last.type, ReportEventType.resolved);
+    expect(
+      tester.widget<StatusBadge>(find.byType(StatusBadge)).status,
+      ReportStatus.inProgress,
+    );
+    expect(find.textContaining('working on it again'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, fixture: 'resolved');
+    expect(
+      tester.widget<StatusBadge>(find.byType(StatusBadge)).status,
+      ReportStatus.resolved,
+    );
+    expect(find.textContaining('working on it again'), findsNothing);
   });
 
   testWidgets('leaves out what the user did not give', (tester) async {

@@ -1227,6 +1227,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reason: {reason}'**
   String eventReason(Object reason);
+
+  /// When the operator sent the team back after the work.
+  ///
+  /// In en, this message translates to:
+  /// **'The work was not finished. The team is working on it again.'**
+  String get reportSentBack;
 }
 
 class _AppLocalizationsDelegate

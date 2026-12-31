@@ -844,5 +844,9 @@
     "reason": {
       "type": "String"
     }
+  },
+  "reportSentBack": "The work was not finished. The team is working on it again.",
+  "@reportSentBack": {
+    "description": "When the operator sent the team back after the work."
   }
 }
