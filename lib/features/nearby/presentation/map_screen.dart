@@ -45,6 +45,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   /// Whether the last search covered the whole map.
   var _isWhole = true;
 
+  /// The images did not come, and a message covers the map.
+  var _hasNoMap = false;
+
   /// Shows the reports as cards instead of pins.
   var _isList = false;
 
@@ -128,6 +131,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         zoom: SalamMap.cityZoom,
                         label: l10n.mapReportsLabel,
                         onMoved: (_) => _controller.moved(),
+                        onStatus: (status) => setState(
+                          () => _hasNoMap = status == MapStatus.missing,
+                        ),
                         pins: [
                           if (_place case final place?)
                             Marker(
@@ -150,7 +156,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                             ),
                         ],
                       ),
-                      if (view.hasMoved)
+                      if (view.hasMoved && !_hasNoMap)
                         Padding(
                           padding: const EdgeInsets.all(AppSpacing.space12),
                           child: SalamButton.primary(
@@ -159,15 +165,16 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                             onPressed: _searchHere,
                           ),
                         ),
-                      Align(
-                        alignment: AlignmentDirectional.bottomEnd,
-                        child: Padding(
-                          padding: const EdgeInsets.all(AppSpacing.space12),
-                          child: MyPositionButton(
-                            onPressed: view.isLocating ? null : _locate,
+                      if (!_hasNoMap)
+                        Align(
+                          alignment: AlignmentDirectional.bottomEnd,
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppSpacing.space12),
+                            child: MyPositionButton(
+                              onPressed: view.isLocating ? null : _locate,
+                            ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                   _Cards(view.reports, onOpen: _open),

@@ -238,4 +238,18 @@ void main() {
     expect(find.byType(ReportPin), findsNWidgets(2));
     expect(camera(tester).center, place);
   });
+
+  testWidgets('without images, nothing covers the message', (tester) async {
+    fake
+      ..mapImages = MapImages.fail
+      ..nearby = [here('1')];
+    await open(tester);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('map cannot be shown'), findsOneWidget);
+    expect(find.byType(MyPositionButton), findsNothing);
+
+    await tester.tap(find.byTooltip('Show as a list'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NearbyCard), findsOneWidget);
+  });
 }
