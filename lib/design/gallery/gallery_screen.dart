@@ -58,9 +58,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final language = AppLanguage.values.byName(
-      Localizations.localeOf(context).languageCode,
-    );
+    final language = AppLanguage.of(context);
 
     final phone = MediaQuery.of(context);
     final chosenSize = _textSize;

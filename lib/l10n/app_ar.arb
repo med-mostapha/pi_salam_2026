@@ -47,5 +47,6 @@
   "galleryButtons": "الأزرار",
   "galleryFields": "الحقول",
   "galleryStatuses": "الحالات",
-  "galleryStates": "حالات الصفحات"
+  "galleryStates": "حالات الصفحات",
+  "welcomeText": "أبلغ عن خطر على الطريق بصورة، ثم تابع ما يتم بشأنه."
 }

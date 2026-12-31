@@ -387,6 +387,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page states'**
   String get galleryStates;
+
+  /// First page: what the app is for
+  ///
+  /// In en, this message translates to:
+  /// **'Report a danger on the road with a photo, then follow what is done about it.'**
+  String get welcomeText;
 }
 
 class _AppLocalizationsDelegate

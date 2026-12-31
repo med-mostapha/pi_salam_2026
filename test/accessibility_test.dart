@@ -12,6 +12,7 @@ import 'support/phone_view.dart';
 /// very large text.
 void main() {
   const pages = {
+    AppRoutes.welcome: 640.0,
     AppRoutes.home: 640.0,
     AppRoutes.map: 640.0,
     AppRoutes.reports: 640.0,
@@ -47,7 +48,7 @@ void main() {
           );
           await openPage(tester, page);
 
-          final pageContext = tester.element(find.byType(AppBar));
+          final pageContext = tester.element(find.byType(SafeArea).first);
           expect(
             MediaQuery.textScalerOf(pageContext).scale(10),
             10 * textScale,

@@ -47,5 +47,6 @@
   "galleryButtons": "Boutons",
   "galleryFields": "Champs",
   "galleryStatuses": "Statuts",
-  "galleryStates": "États des pages"
+  "galleryStates": "États des pages",
+  "welcomeText": "Signalez un danger sur la route avec une photo, puis suivez ce qui est fait."
 }

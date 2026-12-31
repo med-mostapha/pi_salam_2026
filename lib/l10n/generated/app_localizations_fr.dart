@@ -157,4 +157,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get galleryStates => 'États des pages';
+
+  @override
+  String get welcomeText =>
+      'Signalez un danger sur la route avec une photo, puis suivez ce qui est fait.';
 }

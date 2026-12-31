@@ -157,4 +157,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get galleryStates => 'حالات الصفحات';
+
+  @override
+  String get welcomeText =>
+      'أبلغ عن خطر على الطريق بصورة، ثم تابع ما يتم بشأنه.';
 }

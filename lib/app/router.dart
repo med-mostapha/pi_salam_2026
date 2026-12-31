@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/placeholder_page.dart';
 import 'package:salam/app/tabs_screen.dart';
 import 'package:salam/design/gallery/gallery_screen.dart';
+import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
@@ -15,6 +16,9 @@ abstract final class AppRoutes {
   static const reports = '/reports';
   static const profile = '/profile';
   static const newReport = '/new-report';
+
+  /// Signed out.
+  static const welcome = '/welcome';
 
   /// Debug builds only.
   static const serverCheck = '/server-check';
@@ -53,6 +57,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => WelcomeScreen(onContinue: () {}),
       ),
       GoRoute(
         path: AppRoutes.newReport,

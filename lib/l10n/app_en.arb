@@ -196,5 +196,9 @@
   "galleryStates": "Page states",
   "@galleryStates": {
     "description": "Development only: section of the component page"
+  },
+  "welcomeText": "Report a danger on the road with a photo, then follow what is done about it.",
+  "@welcomeText": {
+    "description": "First page: what the app is for"
   }
 }
