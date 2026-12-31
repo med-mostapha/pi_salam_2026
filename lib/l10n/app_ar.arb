@@ -9,5 +9,13 @@
   "errorTimeout": "يستغرق الخادم وقتًا طويلًا للرد. يُرجى إعادة المحاولة بعد قليل.",
   "errorServer": "توجد مشكلة في الخادم. يُرجى إعادة المحاولة لاحقًا.",
   "errorUnexpected": "حدث خطأ ما. يُرجى إعادة المحاولة.",
-  "stateLoading": "جارٍ التحميل…"
+  "stateLoading": "جارٍ التحميل…",
+  "statusSubmitted": "تم الاستلام",
+  "statusVerified": "تم التحقق",
+  "statusAssigned": "تم تكليف فريق",
+  "statusInProgress": "العمل جارٍ",
+  "statusResolved": "انتهى العمل، قيد المراجعة",
+  "statusClosed": "تمت المعالجة",
+  "statusRejected": "لم يُقبل",
+  "statusUnknown": "حالة غير معروفة"
 }

@@ -41,4 +41,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stateLoading => 'جارٍ التحميل…';
+
+  @override
+  String get statusSubmitted => 'تم الاستلام';
+
+  @override
+  String get statusVerified => 'تم التحقق';
+
+  @override
+  String get statusAssigned => 'تم تكليف فريق';
+
+  @override
+  String get statusInProgress => 'العمل جارٍ';
+
+  @override
+  String get statusResolved => 'انتهى العمل، قيد المراجعة';
+
+  @override
+  String get statusClosed => 'تمت المعالجة';
+
+  @override
+  String get statusRejected => 'لم يُقبل';
+
+  @override
+  String get statusUnknown => 'حالة غير معروفة';
 }

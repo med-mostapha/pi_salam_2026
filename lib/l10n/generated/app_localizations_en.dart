@@ -40,4 +40,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stateLoading => 'Loading…';
+
+  @override
+  String get statusSubmitted => 'Received';
+
+  @override
+  String get statusVerified => 'Verified';
+
+  @override
+  String get statusAssigned => 'Team assigned';
+
+  @override
+  String get statusInProgress => 'Work in progress';
+
+  @override
+  String get statusResolved => 'Work done, being checked';
+
+  @override
+  String get statusClosed => 'Resolved';
+
+  @override
+  String get statusRejected => 'Not accepted';
+
+  @override
+  String get statusUnknown => 'Unknown status';
 }

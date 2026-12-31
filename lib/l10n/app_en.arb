@@ -39,5 +39,37 @@
   "stateLoading": "Loading…",
   "@stateLoading": {
     "description": "Read aloud and shown while content is on its way"
+  },
+  "statusSubmitted": "Received",
+  "@statusSubmitted": {
+    "description": "Status of a report: the server has it"
+  },
+  "statusVerified": "Verified",
+  "@statusVerified": {
+    "description": "Status of a report: an operator has checked it"
+  },
+  "statusAssigned": "Team assigned",
+  "@statusAssigned": {
+    "description": "Status of a report: a team will go there"
+  },
+  "statusInProgress": "Work in progress",
+  "@statusInProgress": {
+    "description": "Status of a report: the team is working"
+  },
+  "statusResolved": "Work done, being checked",
+  "@statusResolved": {
+    "description": "Status of a report: the team has finished, an operator still has to check"
+  },
+  "statusClosed": "Resolved",
+  "@statusClosed": {
+    "description": "Status of a report: the work is checked and finished"
+  },
+  "statusRejected": "Not accepted",
+  "@statusRejected": {
+    "description": "Status of a report: an operator has refused it"
+  },
+  "statusUnknown": "Unknown status",
+  "@statusUnknown": {
+    "description": "Status of a report that this version of the app does not know"
   }
 }

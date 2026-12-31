@@ -41,4 +41,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stateLoading => 'Chargement…';
+
+  @override
+  String get statusSubmitted => 'Reçu';
+
+  @override
+  String get statusVerified => 'Vérifié';
+
+  @override
+  String get statusAssigned => 'Équipe désignée';
+
+  @override
+  String get statusInProgress => 'Intervention en cours';
+
+  @override
+  String get statusResolved => 'Travaux terminés, contrôle en cours';
+
+  @override
+  String get statusClosed => 'Résolu';
+
+  @override
+  String get statusRejected => 'Non retenu';
+
+  @override
+  String get statusUnknown => 'Statut inconnu';
 }

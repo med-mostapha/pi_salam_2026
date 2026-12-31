@@ -159,6 +159,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading…'**
   String get stateLoading;
+
+  /// Status of a report: the server has it
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get statusSubmitted;
+
+  /// Status of a report: an operator has checked it
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get statusVerified;
+
+  /// Status of a report: a team will go there
+  ///
+  /// In en, this message translates to:
+  /// **'Team assigned'**
+  String get statusAssigned;
+
+  /// Status of a report: the team is working
+  ///
+  /// In en, this message translates to:
+  /// **'Work in progress'**
+  String get statusInProgress;
+
+  /// Status of a report: the team has finished, an operator still has to check
+  ///
+  /// In en, this message translates to:
+  /// **'Work done, being checked'**
+  String get statusResolved;
+
+  /// Status of a report: the work is checked and finished
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get statusClosed;
+
+  /// Status of a report: an operator has refused it
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get statusRejected;
+
+  /// Status of a report that this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown status'**
+  String get statusUnknown;
 }
 
 class _AppLocalizationsDelegate

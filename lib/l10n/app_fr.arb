@@ -9,5 +9,13 @@
   "errorTimeout": "Le serveur met trop de temps à répondre. Réessayez dans un instant.",
   "errorServer": "Le serveur rencontre un problème. Réessayez plus tard.",
   "errorUnexpected": "Une erreur s'est produite. Réessayez.",
-  "stateLoading": "Chargement…"
+  "stateLoading": "Chargement…",
+  "statusSubmitted": "Reçu",
+  "statusVerified": "Vérifié",
+  "statusAssigned": "Équipe désignée",
+  "statusInProgress": "Intervention en cours",
+  "statusResolved": "Travaux terminés, contrôle en cours",
+  "statusClosed": "Résolu",
+  "statusRejected": "Non retenu",
+  "statusUnknown": "Statut inconnu"
 }
