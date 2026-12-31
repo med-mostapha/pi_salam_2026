@@ -52,6 +52,17 @@ void main() {
     });
   }
 
+  testWidgets('never offers an emergency', (tester) async {
+    await open(tester);
+
+    expect(
+      fake.categories.map((category) => category['name_en']),
+      contains('Fire'),
+      reason: 'The server does send it.',
+    );
+    expect(find.text('Fire'), findsNothing);
+  });
+
   testWidgets('a choice goes to the next step', (tester) async {
     await open(tester);
     await tester.tap(find.text('Pothole'));
