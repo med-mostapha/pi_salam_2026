@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/router.dart';
@@ -45,7 +46,10 @@ class SalamApp extends ConsumerWidget {
       data: Localizations.localeOf(context).languageCode == 'ar'
           ? _arabicTheme
           : _latinTheme,
-      child: child!,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: appSystemBars,
+        child: child!,
+      ),
     ),
   );
 }

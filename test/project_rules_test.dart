@@ -98,6 +98,13 @@ void main() {
     }
   });
 
+  test('Android has no dark theme, because the design has none', () {
+    // `flutter create` adds this folder. It makes the start of the app and the
+    // bar with the Android buttons black on a phone in dark mode.
+    final folder = Directory('android/app/src/main/res/values-night');
+    expect(folder.existsSync(), isFalse);
+  });
+
   group('Android manifest', () {
     const main = 'android/app/src/main';
     final manifest = File('$main/AndroidManifest.xml').readAsStringSync();

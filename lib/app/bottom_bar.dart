@@ -92,6 +92,7 @@ class _Item extends StatelessWidget {
         button: true,
         selected: isSelected,
         child: InkWell(
+          borderRadius: AppRadius.card,
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.space8),

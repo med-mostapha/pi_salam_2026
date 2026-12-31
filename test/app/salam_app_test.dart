@@ -1,9 +1,11 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
+import 'package:salam/design/tokens/app_colors.dart';
 
 import '../support/local_server.dart';
 import '../support/open_page.dart';
@@ -20,6 +22,16 @@ Future<void> _pumpUntil(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  testWidgets('the bars of Android are white with dark icons', (tester) async {
+    await tester.pumpWidget(SalamRoot(config: localConfig(8000)));
+    await tester.pumpAndSettle();
+
+    final bars = SystemChrome.latestStyle!;
+    expect(bars.statusBarIconBrightness, Brightness.dark);
+    expect(bars.systemNavigationBarIconBrightness, Brightness.dark);
+    expect(bars.systemNavigationBarColor, AppColors.white);
+  });
+
   testWidgets('the real app follows a server that stops and comes back', (
     tester,
   ) async {

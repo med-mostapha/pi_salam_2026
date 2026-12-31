@@ -1,9 +1,20 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_sizes.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
+
+/// The status bar and the bar with the Android buttons. The design has no dark
+/// version, so they stay light when the phone is in dark mode.
+const appSystemBars = SystemUiOverlayStyle(
+  statusBarColor: AppColors.white,
+  statusBarBrightness: Brightness.light,
+  statusBarIconBrightness: Brightness.dark,
+  systemNavigationBarColor: AppColors.white,
+  systemNavigationBarIconBrightness: Brightness.dark,
+);
 
 /// Material draws many small parts in `primary` on a white page. It is asphalt,
 /// because lime is too light there. Lime is the color of the containers.
