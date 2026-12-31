@@ -661,4 +661,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionFollowReport => 'Suivre ce signalement';
+
+  @override
+  String get homeNearby => 'Signalés près de vous';
+
+  @override
+  String get homeLocationOff =>
+      'La localisation de votre téléphone est désactivée. Activez-la pour voir les signalements près de vous.';
+
+  @override
+  String get homeLocationRefused =>
+      'Autorisez l\'accès à votre position pour voir les signalements près de vous.';
+
+  @override
+  String get homeLocationNotFound =>
+      'Votre position est introuvable. Réessayez à l\'extérieur.';
+
+  @override
+  String get nearbyNone => 'Aucun signalement ouvert à moins de 5 km.';
+
+  @override
+  String nearbyFull(Object count) {
+    return 'Seuls les $count signalements les plus proches sont affichés.';
+  }
 }

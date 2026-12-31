@@ -651,4 +651,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionFollowReport => 'متابعة هذا البلاغ';
+
+  @override
+  String get homeNearby => 'بلاغات قريبة منك';
+
+  @override
+  String get homeLocationOff =>
+      'خدمة الموقع في هاتفك متوقفة. فعّلها لرؤية البلاغات القريبة منك.';
+
+  @override
+  String get homeLocationRefused =>
+      'اسمح للتطبيق بمعرفة موقعك لرؤية البلاغات القريبة منك.';
+
+  @override
+  String get homeLocationNotFound =>
+      'تعذّر تحديد موقعك. حاول مجددًا في الخارج.';
+
+  @override
+  String get nearbyNone => 'لا توجد بلاغات مفتوحة ضمن 5 كم.';
+
+  @override
+  String nearbyFull(Object count) {
+    return 'تظهر أقرب $count بلاغًا فقط.';
+  }
 }

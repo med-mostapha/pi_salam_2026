@@ -1245,6 +1245,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow this report'**
   String get actionFollowReport;
+
+  /// Above the reports nearby on the first page.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported near you'**
+  String get homeNearby;
+
+  /// On the first page, in place of the reports nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'The location of your phone is turned off. Turn it on to see the reports near you.'**
+  String get homeLocationOff;
+
+  /// On the first page, when the permission is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the app to see your position to show the reports near you.'**
+  String get homeLocationRefused;
+
+  /// On the first page, when the phone gives no position.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Try again outside.'**
+  String get homeLocationNotFound;
+
+  /// When there is no report around the user.
+  ///
+  /// In en, this message translates to:
+  /// **'No open report within 5 km.'**
+  String get nearbyNone;
+
+  /// When the server has more reports than it gives at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the {count} nearest reports are shown.'**
+  String nearbyFull(Object count);
 }
 
 class _AppLocalizationsDelegate

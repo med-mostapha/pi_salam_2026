@@ -856,5 +856,32 @@
   "actionFollowReport": "Follow this report",
   "@actionFollowReport": {
     "description": "Button on the receipt that opens the page of the report."
+  },
+  "homeNearby": "Reported near you",
+  "@homeNearby": {
+    "description": "Above the reports nearby on the first page."
+  },
+  "homeLocationOff": "The location of your phone is turned off. Turn it on to see the reports near you.",
+  "@homeLocationOff": {
+    "description": "On the first page, in place of the reports nearby."
+  },
+  "homeLocationRefused": "Allow the app to see your position to show the reports near you.",
+  "@homeLocationRefused": {
+    "description": "On the first page, when the permission is missing."
+  },
+  "homeLocationNotFound": "Your position was not found. Try again outside.",
+  "@homeLocationNotFound": {
+    "description": "On the first page, when the phone gives no position."
+  },
+  "nearbyNone": "No open report within 5 km.",
+  "@nearbyNone": {
+    "description": "When there is no report around the user."
+  },
+  "nearbyFull": "Only the {count} nearest reports are shown.",
+  "@nearbyFull": {
+    "description": "When the server has more reports than it gives at once.",
+    "count": {
+      "type": "int"
+    }
   }
 }

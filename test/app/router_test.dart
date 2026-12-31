@@ -8,6 +8,7 @@ import 'package:salam/app/salam_app.dart';
 import 'package:salam/l10n/language.dart';
 
 import '../support/auth_data.dart';
+import '../support/fake_reporting.dart';
 import '../support/local_server.dart';
 
 void main() {
@@ -20,6 +21,7 @@ void main() {
         config: localConfig(8000),
         savedLanguage: language,
         savedSession: savedSession(),
+        overrides: FakeReporting().overrides,
       ),
     );
     await tester.pumpAndSettle();

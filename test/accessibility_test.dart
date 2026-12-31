@@ -10,6 +10,7 @@ import 'package:salam/l10n/language.dart';
 
 import 'support/auth_data.dart';
 import 'support/fake_my_reports.dart';
+import 'support/fake_reporting.dart';
 import 'support/local_server.dart';
 import 'support/open_page.dart';
 import 'support/phone_view.dart';
@@ -43,6 +44,7 @@ void main() {
             role: page == AppRoutes.unsupported ? 'agent' : 'citizen',
           ),
     overrides: [
+      ...FakeReporting().overrides,
       myReportsRepositoryProvider.overrideWithValue(
         FakeMyReports()
           ..open = [

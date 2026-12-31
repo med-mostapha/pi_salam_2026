@@ -655,4 +655,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionFollowReport => 'Follow this report';
+
+  @override
+  String get homeNearby => 'Reported near you';
+
+  @override
+  String get homeLocationOff =>
+      'The location of your phone is turned off. Turn it on to see the reports near you.';
+
+  @override
+  String get homeLocationRefused =>
+      'Allow the app to see your position to show the reports near you.';
+
+  @override
+  String get homeLocationNotFound =>
+      'Your position was not found. Try again outside.';
+
+  @override
+  String get nearbyNone => 'No open report within 5 km.';
+
+  @override
+  String nearbyFull(Object count) {
+    return 'Only the $count nearest reports are shown.';
+  }
 }

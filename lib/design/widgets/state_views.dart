@@ -122,7 +122,7 @@ class MessageView extends StatelessWidget {
 
   final IconData icon;
   final String message;
-  final SalamButton? action;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) => Center(
