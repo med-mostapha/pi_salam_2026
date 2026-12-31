@@ -448,4 +448,40 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorUndo =>
       'تغيّر هذا البلاغ، ولم يعد بالإمكان التراجع عن تأكيدك.';
+
+  @override
+  String get submitTitle => 'المراجعة والإرسال';
+
+  @override
+  String get submitMap => 'خريطة المكان الذي اخترته';
+
+  @override
+  String get fieldLandmark => 'معلم قريب (اختياري)';
+
+  @override
+  String get fieldLandmarkHint => 'قرب السوق مثلًا';
+
+  @override
+  String get fieldDanger => 'يوجد أشخاص في خطر';
+
+  @override
+  String get fieldDangerHint => 'يُعالج البلاغ بأولوية أعلى.';
+
+  @override
+  String get submitVisibility =>
+      'بعد التحقق من البلاغ، يمكن للأشخاص القريبين رؤية الصورة والوصف.';
+
+  @override
+  String get sending => 'جارٍ الإرسال…';
+
+  @override
+  String sendingPart(int percent) {
+    return 'جارٍ الإرسال… $percent%';
+  }
+
+  @override
+  String get sendingCheck => 'جارٍ التحقق من الصور…';
+
+  @override
+  String get actionStop => 'إيقاف الإرسال';
 }

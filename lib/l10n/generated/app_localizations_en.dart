@@ -445,4 +445,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorUndo =>
       'This report has changed, so your confirmation can no longer be undone.';
+
+  @override
+  String get submitTitle => 'Check and send';
+
+  @override
+  String get submitMap => 'Map of the place you chose';
+
+  @override
+  String get fieldLandmark => 'Landmark (optional)';
+
+  @override
+  String get fieldLandmarkHint => 'Near the market, for example';
+
+  @override
+  String get fieldDanger => 'People are in danger';
+
+  @override
+  String get fieldDangerHint => 'The report is handled with a higher priority.';
+
+  @override
+  String get submitVisibility =>
+      'After it has been verified, people nearby can see the photo and the description.';
+
+  @override
+  String get sending => 'Sending…';
+
+  @override
+  String sendingPart(int percent) {
+    return 'Sending… $percent%';
+  }
+
+  @override
+  String get sendingCheck => 'Checking the photos…';
+
+  @override
+  String get actionStop => 'Stop';
 }

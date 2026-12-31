@@ -7,9 +7,8 @@ import 'package:salam/features/reporting/presentation/capture_step.dart';
 import 'package:salam/features/reporting/presentation/category_step.dart';
 import 'package:salam/features/reporting/presentation/existing_step.dart';
 import 'package:salam/features/reporting/presentation/location_step.dart';
-import 'package:salam/features/reporting/presentation/step_page.dart';
+import 'package:salam/features/reporting/presentation/submit_step.dart';
 import 'package:salam/features/reporting/presentation/thanks_page.dart';
-import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The whole flow of a new report, one step at a time.
 class ReportScreen extends ConsumerWidget {
@@ -42,14 +41,7 @@ class ReportScreen extends ConsumerWidget {
         ReportStep.category => CategoryStep(onLeave: leave),
         ReportStep.location => LocationStep(onLeave: leave),
         ReportStep.existing => ExistingStep(onLeave: leave),
-        _ => StepPage(
-          key: ValueKey(step),
-          step: step,
-          title: AppLocalizations.of(context).comingSoon,
-          icon: Icons.construction_outlined,
-          onLeave: leave,
-          children: const [],
-        ),
+        ReportStep.submit => SubmitStep(onLeave: leave),
       },
     );
   }

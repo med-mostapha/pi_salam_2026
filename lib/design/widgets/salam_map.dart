@@ -20,6 +20,7 @@ class SalamMap extends ConsumerStatefulWidget {
     required this.center,
     required this.zoom,
     this.onMoved,
+    this.canMove = true,
     super.key,
   });
 
@@ -38,6 +39,9 @@ class SalamMap extends ConsumerStatefulWidget {
 
   /// The user, and not the app, moved the map to this center.
   final ValueChanged<LatLng>? onMoved;
+
+  /// False for a map that only shows a place, inside a page that scrolls.
+  final bool canMove;
 
   @override
   ConsumerState<SalamMap> createState() => _SalamMapState();
@@ -58,8 +62,10 @@ class _SalamMapState extends ConsumerState<SalamMap> {
           minZoom: SalamMap._minZoom,
           maxZoom: SalamMap._maxZoom,
           backgroundColor: AppColors.disabledFill,
-          interactionOptions: const InteractionOptions(
-            flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+          interactionOptions: InteractionOptions(
+            flags: widget.canMove
+                ? InteractiveFlag.all & ~InteractiveFlag.rotate
+                : InteractiveFlag.none,
           ),
           onPositionChanged: (camera, hasGesture) {
             if (hasGesture) widget.onMoved?.call(camera.center);

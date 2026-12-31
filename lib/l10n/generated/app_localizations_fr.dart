@@ -448,4 +448,41 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errorUndo =>
       'Ce signalement a changé : votre confirmation ne peut plus être annulée.';
+
+  @override
+  String get submitTitle => 'Vérifier et envoyer';
+
+  @override
+  String get submitMap => 'Carte de l\'endroit choisi';
+
+  @override
+  String get fieldLandmark => 'Point de repère (facultatif)';
+
+  @override
+  String get fieldLandmarkHint => 'Près du marché, par exemple';
+
+  @override
+  String get fieldDanger => 'Des personnes sont en danger';
+
+  @override
+  String get fieldDangerHint =>
+      'Le signalement est traité avec une priorité plus élevée.';
+
+  @override
+  String get submitVisibility =>
+      'Une fois le signalement vérifié, les personnes à proximité peuvent voir la photo et la description.';
+
+  @override
+  String get sending => 'Envoi en cours…';
+
+  @override
+  String sendingPart(int percent) {
+    return 'Envoi en cours… $percent %';
+  }
+
+  @override
+  String get sendingCheck => 'Vérification des photos…';
+
+  @override
+  String get actionStop => 'Arrêter l\'envoi';
 }

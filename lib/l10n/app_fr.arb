@@ -128,5 +128,16 @@
   "thanksAgainText": "Vous aviez déjà confirmé ce signalement : rien de nouveau n'a été envoyé.",
   "thanksMineTitle": "Vous l'avez déjà signalé",
   "thanksMineText": "Votre premier signalement est toujours ouvert : rien de nouveau n'a été envoyé.",
-  "errorUndo": "Ce signalement a changé : votre confirmation ne peut plus être annulée."
+  "errorUndo": "Ce signalement a changé : votre confirmation ne peut plus être annulée.",
+  "submitTitle": "Vérifier et envoyer",
+  "submitMap": "Carte de l'endroit choisi",
+  "fieldLandmark": "Point de repère (facultatif)",
+  "fieldLandmarkHint": "Près du marché, par exemple",
+  "fieldDanger": "Des personnes sont en danger",
+  "fieldDangerHint": "Le signalement est traité avec une priorité plus élevée.",
+  "submitVisibility": "Une fois le signalement vérifié, les personnes à proximité peuvent voir la photo et la description.",
+  "sending": "Envoi en cours…",
+  "sendingPart": "Envoi en cours… {percent} %",
+  "sendingCheck": "Vérification des photos…",
+  "actionStop": "Arrêter l'envoi"
 }

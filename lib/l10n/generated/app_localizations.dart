@@ -873,6 +873,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This report has changed, so your confirmation can no longer be undone.'**
   String get errorUndo;
+
+  /// Title of the last step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and send'**
+  String get submitTitle;
+
+  /// Read aloud for the small map of the last step.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the place you chose'**
+  String get submitMap;
+
+  /// Label of a text that helps to find the place.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark (optional)'**
+  String get fieldLandmark;
+
+  /// Example inside the landmark field.
+  ///
+  /// In en, this message translates to:
+  /// **'Near the market, for example'**
+  String get fieldLandmarkHint;
+
+  /// Switch of the last step.
+  ///
+  /// In en, this message translates to:
+  /// **'People are in danger'**
+  String get fieldDanger;
+
+  /// Below the switch about danger.
+  ///
+  /// In en, this message translates to:
+  /// **'The report is handled with a higher priority.'**
+  String get fieldDangerHint;
+
+  /// Above the button that sends a report.
+  ///
+  /// In en, this message translates to:
+  /// **'After it has been verified, people nearby can see the photo and the description.'**
+  String get submitVisibility;
+
+  /// Read aloud while a report is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get sending;
+
+  /// While a report is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending… {percent}%'**
+  String sendingPart(int percent);
+
+  /// After everything is sent, before the server answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the photos…'**
+  String get sendingCheck;
+
+  /// Button that stops the sending of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get actionStop;
 }
 
 class _AppLocalizationsDelegate

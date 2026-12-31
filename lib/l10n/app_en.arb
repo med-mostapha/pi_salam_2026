@@ -597,5 +597,54 @@
   "errorUndo": "This report has changed, so your confirmation can no longer be undone.",
   "@errorUndo": {
     "description": "The server refuses to take a confirmation back."
+  },
+  "submitTitle": "Check and send",
+  "@submitTitle": {
+    "description": "Title of the last step of a new report."
+  },
+  "submitMap": "Map of the place you chose",
+  "@submitMap": {
+    "description": "Read aloud for the small map of the last step."
+  },
+  "fieldLandmark": "Landmark (optional)",
+  "@fieldLandmark": {
+    "description": "Label of a text that helps to find the place."
+  },
+  "fieldLandmarkHint": "Near the market, for example",
+  "@fieldLandmarkHint": {
+    "description": "Example inside the landmark field."
+  },
+  "fieldDanger": "People are in danger",
+  "@fieldDanger": {
+    "description": "Switch of the last step."
+  },
+  "fieldDangerHint": "The report is handled with a higher priority.",
+  "@fieldDangerHint": {
+    "description": "Below the switch about danger."
+  },
+  "submitVisibility": "After it has been verified, people nearby can see the photo and the description.",
+  "@submitVisibility": {
+    "description": "Above the button that sends a report."
+  },
+  "sending": "Sending…",
+  "@sending": {
+    "description": "Read aloud while a report is sent."
+  },
+  "sendingPart": "Sending… {percent}%",
+  "@sendingPart": {
+    "description": "While a report is sent.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "sendingCheck": "Checking the photos…",
+  "@sendingCheck": {
+    "description": "After everything is sent, before the server answers."
+  },
+  "actionStop": "Stop",
+  "@actionStop": {
+    "description": "Button that stops the sending of a report."
   }
 }
