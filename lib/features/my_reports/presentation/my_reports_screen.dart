@@ -36,8 +36,11 @@ class MyReportsScreen extends StatelessWidget {
           title: Text(l10n.reportsTitle),
           bottom: TabBar(
             tabs: [
-              Tab(text: l10n.reportsActive),
-              Tab(text: l10n.reportsFinished),
+              for (final name in [l10n.reportsActive, l10n.reportsFinished])
+                // Very large text gets a little smaller instead of being cut.
+                Tab(
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(name)),
+                ),
             ],
           ),
         ),

@@ -62,8 +62,8 @@ void main() {
     expect(fake.calls, ['read report-1']);
     expect(find.text('Pothole'), findsOneWidget);
     expect(find.text('Verified'), findsOneWidget);
-    expect(find.text('A deep hole'), findsOneWidget);
-    expect(find.text('Near the market'), findsOneWidget);
+    expect(find.textContaining('A deep hole'), findsOneWidget);
+    expect(find.textContaining('Near the market'), findsOneWidget);
     expect(find.text(fake.detail!.report.reference), findsOneWidget);
     expect(find.text('People are in danger'), findsNothing);
   });
@@ -92,7 +92,7 @@ void main() {
     ]) {
       expect(find.text(step), findsOneWidget, reason: step);
     }
-    expect(find.text('Filled with asphalt.'), findsOneWidget);
+    expect(find.textContaining('Filled with asphalt.'), findsOneWidget);
     expect(find.textContaining('Team North'), findsNothing);
   });
 
@@ -101,7 +101,7 @@ void main() {
 
     expect(find.text('Not accepted'), findsOneWidget);
     expect(
-      find.text('Reason: The photo does not show a road.'),
+      find.text('Reason: \u2068The photo does not show a road.\u2069'),
       findsOneWidget,
     );
   });
@@ -163,7 +163,9 @@ void main() {
     await open(tester, fixture: 'verified', language: 'ar');
 
     expect(
-      tester.widget<SelectableText>(find.byType(SelectableText)).textDirection,
+      tester
+          .widget<Text>(find.text(fake.detail!.report.reference))
+          .textDirection,
       TextDirection.ltr,
     );
   });
@@ -199,10 +201,14 @@ void main() {
   ) async {
     await open(tester, fixture: 'verified');
     fake.failure = const NetworkFailure();
-    await tester.fling(find.text('A deep hole'), const Offset(0, 600), 1000);
+    await tester.fling(
+      find.textContaining('A deep hole'),
+      const Offset(0, 600),
+      1000,
+    );
     await tester.pumpAndSettle();
 
-    expect(find.text('A deep hole'), findsOneWidget);
+    expect(find.textContaining('A deep hole'), findsOneWidget);
     expect(find.textContaining('may have changed'), findsOneWidget);
   });
 
@@ -242,6 +248,6 @@ void main() {
 
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
-    expect(find.text('A deep hole'), findsOneWidget);
+    expect(find.textContaining('A deep hole'), findsOneWidget);
   });
 }

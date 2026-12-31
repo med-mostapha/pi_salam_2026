@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/utils/dates.dart';
+import 'package:salam/core/utils/written_text.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
@@ -56,10 +57,10 @@ class _Step extends StatelessWidget {
     // report that the user cannot open, or something unknown.
     final note = switch (event.type) {
       _ when event.note.isEmpty => null,
-      ReportEventType.rejected => l10n.eventReason(event.note),
+      ReportEventType.rejected => l10n.eventReason(writtenText(event.note)),
       ReportEventType.verified ||
       ReportEventType.resolved ||
-      ReportEventType.closed => event.note,
+      ReportEventType.closed => writtenText(event.note),
       _ => null,
     };
 

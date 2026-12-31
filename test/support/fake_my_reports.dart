@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 
@@ -17,6 +18,9 @@ class FakeMyReports implements MyReportsRepository {
   MyReportDetail? detail;
   Exception? failure;
 
+  /// Whether the server announces a next page, and then fails to give it.
+  var hasBrokenEnd = false;
+
   /// Holds the answers back until it completes.
   Completer<void>? pause;
 
@@ -30,7 +34,11 @@ class FakeMyReports implements MyReportsRepository {
     final failure = this.failure;
     await pause?.future;
     if (failure != null) throw failure;
-    return (reports: pages[page - 1], hasMore: page < pages.length);
+    if (hasBrokenEnd && page > pages.length) throw const NetworkFailure();
+    return (
+      reports: pages[page - 1],
+      hasMore: hasBrokenEnd || page < pages.length,
+    );
   }
 
   @override

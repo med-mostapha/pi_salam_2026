@@ -54,7 +54,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Received'));
     await tester.pumpAndSettle();
-    expect(find.text('A deep hole'), findsWidgets);
+    expect(find.textContaining('A deep hole'), findsWidgets);
     expect(find.byType(BottomBar), findsNothing);
 
     await tester.binding.handlePopRoute();
@@ -77,7 +77,7 @@ void main() {
     await tester.tap(find.text('Follow this report'));
     await tester.pumpAndSettle();
     expect(fake.calls, contains('read ${report.id}'));
-    expect(find.text('A deep hole'), findsOneWidget);
+    expect(find.textContaining('A deep hole'), findsOneWidget);
     final container = ProviderScope.containerOf(
       tester.element(find.byType(SalamApp)),
     );

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/utils/dates.dart';
+import 'package:salam/core/utils/written_text.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
@@ -121,10 +122,13 @@ class _Detail extends StatelessWidget {
             _Photos(title: l10n.reportPhotosAfter, photos: detail.after),
           if (detail.before.isNotEmpty)
             _Photos(title: l10n.reportPhotosBefore, photos: detail.before),
-          Text(report.description),
+          Text(writtenText(report.description)),
           PlaceMap(report.point, label: l10n.submitMap),
           if (report.landmark.isNotEmpty)
-            _Fact(name: l10n.reportLandmark, value: report.landmark),
+            _Fact(
+              name: l10n.reportLandmark,
+              value: writtenText(report.landmark),
+            ),
           if (report.peopleInDanger)
             _Fact(name: l10n.fieldDanger, value: l10n.fieldDangerHint),
           _Fact(
@@ -222,10 +226,12 @@ class _Fact extends StatelessWidget {
       children: [
         Text(name, style: styles.caption.copyWith(color: AppColors.gray)),
         if (isCode)
-          SelectableText(
-            value,
-            textDirection: TextDirection.ltr,
-            style: styles.label,
+          SelectionArea(
+            child: Text(
+              value,
+              textDirection: TextDirection.ltr,
+              style: styles.label,
+            ),
           )
         else
           Text(value),
