@@ -93,5 +93,8 @@
   "actionRemovePhoto": "Supprimer",
   "errorCamera": "L'appareil photo n'a pas pu s'ouvrir.",
   "errorPhoto": "Cette photo est inutilisable. Reprenez-la.",
-  "errorReportChanged": "Ce signalement vient de changer. Voici la liste à jour."
+  "errorReportChanged": "Ce signalement vient de changer. Voici la liste à jour.",
+  "categoryTitle": "Quel est le problème ?",
+  "groupRoad": "Dégâts sur la route",
+  "groupOther": "Autres problèmes"
 }

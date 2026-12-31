@@ -663,6 +663,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This report has just changed. Here is the current list.'**
   String get errorReportChanged;
+
+  /// Title of the choice of a category.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the problem?'**
+  String get categoryTitle;
+
+  /// Above the categories about the road itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Road damage'**
+  String get groupRoad;
+
+  /// Above the other categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Other problems'**
+  String get groupOther;
 }
 
 class _AppLocalizationsDelegate

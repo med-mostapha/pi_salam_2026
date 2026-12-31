@@ -317,4 +317,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorReportChanged =>
       'This report has just changed. Here is the current list.';
+
+  @override
+  String get categoryTitle => 'What is the problem?';
+
+  @override
+  String get groupRoad => 'Road damage';
+
+  @override
+  String get groupOther => 'Other problems';
 }

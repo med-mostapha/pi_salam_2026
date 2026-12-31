@@ -434,5 +434,17 @@
   "errorReportChanged": "This report has just changed. Here is the current list.",
   "@errorReportChanged": {
     "description": "Another person changed a report while the user was confirming it."
+  },
+  "categoryTitle": "What is the problem?",
+  "@categoryTitle": {
+    "description": "Title of the choice of a category."
+  },
+  "groupRoad": "Road damage",
+  "@groupRoad": {
+    "description": "Above the categories about the road itself."
+  },
+  "groupOther": "Other problems",
+  "@groupOther": {
+    "description": "Above the other categories."
   }
 }

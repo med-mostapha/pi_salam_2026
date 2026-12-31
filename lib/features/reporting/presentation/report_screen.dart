@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/presentation/capture_step.dart';
+import 'package:salam/features/reporting/presentation/category_step.dart';
 import 'package:salam/features/reporting/presentation/step_page.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
@@ -32,6 +33,7 @@ class ReportScreen extends ConsumerWidget {
       },
       child: switch (step) {
         ReportStep.capture => CaptureStep(onLeave: leave),
+        ReportStep.category => CategoryStep(onLeave: leave),
         _ => StepPage(
           key: ValueKey(step),
           step: step,

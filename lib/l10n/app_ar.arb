@@ -93,5 +93,8 @@
   "actionRemovePhoto": "حذف",
   "errorCamera": "تعذّر فتح الكاميرا.",
   "errorPhoto": "تعذّر استخدام هذه الصورة. التقطها من جديد.",
-  "errorReportChanged": "تغيّر هذا البلاغ للتو. إليك القائمة المحدّثة."
+  "errorReportChanged": "تغيّر هذا البلاغ للتو. إليك القائمة المحدّثة.",
+  "categoryTitle": "ما المشكلة؟",
+  "groupRoad": "أضرار الطريق",
+  "groupOther": "مشاكل أخرى"
 }

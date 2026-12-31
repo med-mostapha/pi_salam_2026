@@ -318,4 +318,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorReportChanged =>
       'تغيّر هذا البلاغ للتو. إليك القائمة المحدّثة.';
+
+  @override
+  String get categoryTitle => 'ما المشكلة؟';
+
+  @override
+  String get groupRoad => 'أضرار الطريق';
+
+  @override
+  String get groupOther => 'مشاكل أخرى';
 }

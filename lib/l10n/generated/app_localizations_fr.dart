@@ -319,4 +319,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errorReportChanged =>
       'Ce signalement vient de changer. Voici la liste à jour.';
+
+  @override
+  String get categoryTitle => 'Quel est le problème ?';
+
+  @override
+  String get groupRoad => 'Dégâts sur la route';
+
+  @override
+  String get groupOther => 'Autres problèmes';
 }
