@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/config/app_config.dart';
 import 'package:salam/core/network/api_client.dart';
+import 'package:salam/design/theme/app_theme.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
@@ -19,6 +20,9 @@ class SalamRoot extends StatelessWidget {
   );
 }
 
+final _latinTheme = appTheme(isArabic: false);
+final _arabicTheme = appTheme(isArabic: true);
+
 class SalamApp extends StatelessWidget {
   const SalamApp({super.key});
 
@@ -31,6 +35,14 @@ class SalamApp extends StatelessWidget {
       ...GlobalMaterialLocalizations.delegates,
     ],
     supportedLocales: AppLocalizations.supportedLocales,
+    theme: _latinTheme,
+    // The language is known only here, below the localizations.
+    builder: (context, child) => Theme(
+      data: Localizations.localeOf(context).languageCode == 'ar'
+          ? _arabicTheme
+          : _latinTheme,
+      child: child!,
+    ),
     home: const ServerCheckScreen(),
   );
 }

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/features/connection/data/connection_repository.dart';
 
 import '../../support/local_server.dart';
@@ -83,6 +84,10 @@ void main() {
       expect(
         Directionality.of(tester.element(find.text(text.loading))),
         language == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+      );
+      expect(
+        Theme.of(tester.element(find.text(text.loading))).textTheme.body.height,
+        language == 'ar' ? 1.6 : 1.35,
       );
 
       repository.checks.single.completeError(const NetworkFailure());
