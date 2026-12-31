@@ -122,4 +122,30 @@ void main() {
       expect((await UserStore().read())!.fullName, name);
     });
   }
+
+  testWidgets('a field agent can only use another number', (tester) async {
+    server.session = savedSession(role: 'agent');
+    await startApp(tester);
+    await signIn(tester);
+    expect(find.text('Account not supported'), findsOneWidget);
+    expect(find.textContaining('22\u00A011\u00A012\u00A022'), findsOneWidget);
+
+    await openPage(tester, AppRoutes.home);
+    expect(find.byType(BottomBar), findsNothing);
+
+    await tester.tap(find.text('Use another number'));
+    await tester.pumpAndSettle();
+    expect(find.text('Continue'), findsOneWidget);
+    expect(await readSavedSession(), isNull);
+  });
+
+  testWidgets('a citizen who becomes an agent leaves the tabs', (tester) async {
+    await UserStore().write(savedSession().user);
+    await TokenStore().start(savedSession().tokens);
+    server.user = userJson(role: 'agent');
+    await startApp(tester);
+
+    expect(find.byType(BottomBar), findsNothing);
+    expect(find.text('Account not supported'), findsOneWidget);
+  });
 }

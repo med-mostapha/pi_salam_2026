@@ -316,5 +316,22 @@
   "actionSkip": "Not now",
   "@actionSkip": {
     "description": "Button that goes on without giving a name"
+  },
+  "unsupportedTitle": "Account not supported",
+  "@unsupportedTitle": {
+    "description": "Title of the page for accounts of the road services"
+  },
+  "unsupportedText": "This app is only for citizens. The number {phone} has a staff account.",
+  "@unsupportedText": {
+    "description": "The number belongs to a field agent, who cannot use this app. The number is already formatted",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "actionOtherNumber": "Use another number",
+  "@actionOtherNumber": {
+    "description": "Button that signs out and asks for another phone number"
   }
 }

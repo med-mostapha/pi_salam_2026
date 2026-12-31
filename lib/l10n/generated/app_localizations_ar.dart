@@ -243,4 +243,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionSkip => 'ليس الآن';
+
+  @override
+  String get unsupportedTitle => 'حساب غير مدعوم';
+
+  @override
+  String unsupportedText(String phone) {
+    return 'هذا التطبيق مخصّص للمواطنين فقط. الرقم $phone مرتبط بحساب موظف.';
+  }
+
+  @override
+  String get actionOtherNumber => 'استخدام رقم آخر';
 }

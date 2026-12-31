@@ -242,4 +242,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionSkip => 'Not now';
+
+  @override
+  String get unsupportedTitle => 'Account not supported';
+
+  @override
+  String unsupportedText(String phone) {
+    return 'This app is only for citizens. The number $phone has a staff account.';
+  }
+
+  @override
+  String get actionOtherNumber => 'Use another number';
 }

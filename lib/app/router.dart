@@ -7,9 +7,11 @@ import 'package:salam/app/tabs_screen.dart';
 import 'package:salam/design/gallery/gallery_screen.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/application/sign_in.dart';
+import 'package:salam/features/auth/data/user.dart';
 import 'package:salam/features/auth/presentation/code_screen.dart';
 import 'package:salam/features/auth/presentation/name_screen.dart';
 import 'package:salam/features/auth/presentation/phone_screen.dart';
+import 'package:salam/features/auth/presentation/unsupported_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -29,6 +31,9 @@ abstract final class AppRoutes {
 
   /// Just after the first sign-in.
   static const name = '/name';
+
+  /// For the accounts that are not citizens.
+  static const unsupported = '/unsupported';
 
   /// Debug builds only.
   static const serverCheck = '/server-check';
@@ -104,6 +109,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             NameScreen(onSkip: ref.read(sessionProvider.notifier).skipName),
       ),
       GoRoute(
+        path: AppRoutes.unsupported,
+        builder: (context, state) => const UnsupportedScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.newReport,
         builder: (context, state) => PlaceholderPage(
           title: AppLocalizations.of(context).newReportTitle,
@@ -139,8 +148,14 @@ String? redirectFor(SessionState session, String location) {
     SignedOut() when isSignIn => null,
     SignedOut(hasExpired: true) => AppRoutes.phone,
     SignedOut() => AppRoutes.welcome,
+    SignedIn(:final user) when user.role != UserRole.citizen =>
+      AppRoutes.unsupported,
     SignedIn(asksName: true) => AppRoutes.name,
-    SignedIn() when isSignIn || location == AppRoutes.name => AppRoutes.home,
+    SignedIn()
+        when isSignIn ||
+            location == AppRoutes.name ||
+            location == AppRoutes.unsupported =>
+      AppRoutes.home,
     SignedIn() => null,
   };
 }

@@ -537,6 +537,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get actionSkip;
+
+  /// Title of the page for accounts of the road services
+  ///
+  /// In en, this message translates to:
+  /// **'Account not supported'**
+  String get unsupportedTitle;
+
+  /// The number belongs to a field agent, who cannot use this app. The number is already formatted
+  ///
+  /// In en, this message translates to:
+  /// **'This app is only for citizens. The number {phone} has a staff account.'**
+  String unsupportedText(String phone);
+
+  /// Button that signs out and asks for another phone number
+  ///
+  /// In en, this message translates to:
+  /// **'Use another number'**
+  String get actionOtherNumber;
 }
 
 class _AppLocalizationsDelegate

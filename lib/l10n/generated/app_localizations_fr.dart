@@ -244,4 +244,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionSkip => 'Plus tard';
+
+  @override
+  String get unsupportedTitle => 'Compte non pris en charge';
+
+  @override
+  String unsupportedText(String phone) {
+    return 'Cette application est réservée aux citoyens. Le numéro $phone a un compte professionnel.';
+  }
+
+  @override
+  String get actionOtherNumber => 'Utiliser un autre numéro';
 }

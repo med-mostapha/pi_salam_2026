@@ -20,6 +20,7 @@ void main() {
     AppRoutes.phone: 640.0,
     AppRoutes.code: 640.0,
     AppRoutes.name: 640.0,
+    AppRoutes.unsupported: 640.0,
     AppRoutes.home: 640.0,
     AppRoutes.map: 640.0,
     AppRoutes.reports: 640.0,
@@ -33,7 +34,11 @@ void main() {
   SalamRoot app(AppLanguage language, String page) => SalamRoot(
     config: localConfig(8000),
     savedLanguage: language,
-    savedSession: page.startsWith(AppRoutes.welcome) ? null : savedSession(),
+    savedSession: page.startsWith(AppRoutes.welcome)
+        ? null
+        : savedSession(
+            role: page == AppRoutes.unsupported ? 'agent' : 'citizen',
+          ),
     overrides: [
       // The Name page is for new users only.
       if (page == AppRoutes.name)

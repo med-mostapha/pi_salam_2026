@@ -72,5 +72,8 @@
   "nameText": "اختياري. يمكن لمن يراجعون بلاغاتك رؤيته.",
   "fieldName": "الاسم الكامل",
   "actionSave": "حفظ",
-  "actionSkip": "ليس الآن"
+  "actionSkip": "ليس الآن",
+  "unsupportedTitle": "حساب غير مدعوم",
+  "unsupportedText": "هذا التطبيق مخصّص للمواطنين فقط. الرقم {phone} مرتبط بحساب موظف.",
+  "actionOtherNumber": "استخدام رقم آخر"
 }

@@ -72,5 +72,8 @@
   "nameText": "Facultatif. Les personnes qui vérifient vos signalements peuvent le voir.",
   "fieldName": "Nom complet",
   "actionSave": "Enregistrer",
-  "actionSkip": "Plus tard"
+  "actionSkip": "Plus tard",
+  "unsupportedTitle": "Compte non pris en charge",
+  "unsupportedText": "Cette application est réservée aux citoyens. Le numéro {phone} a un compte professionnel.",
+  "actionOtherNumber": "Utiliser un autre numéro"
 }
