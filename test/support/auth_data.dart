@@ -1,3 +1,16 @@
+import 'package:salam/features/auth/data/session.dart';
+
+/// A session saved at the last start.
+Session savedSession({
+  String fullName = '',
+  String role = 'citizen',
+  String language = 'en',
+}) => Session.fromJson(
+  sessionJson(
+    user: userJson(fullName: fullName, role: role, language: language),
+  ),
+);
+
 /// The answers of the server about an account, as in
 /// `pi_srv/apps/accounts/serializers.py`.
 Map<String, Object?> userJson({

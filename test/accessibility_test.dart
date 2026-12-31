@@ -6,6 +6,7 @@ import 'package:salam/app/salam_app.dart';
 import 'package:salam/features/auth/application/sign_in.dart';
 import 'package:salam/l10n/language.dart';
 
+import 'support/auth_data.dart';
 import 'support/local_server.dart';
 import 'support/open_page.dart';
 import 'support/phone_view.dart';
@@ -27,9 +28,10 @@ void main() {
     AppRoutes.gallery: 9000.0,
   };
 
-  SalamRoot app(AppLanguage language) => SalamRoot(
+  SalamRoot app(AppLanguage language, String page) => SalamRoot(
     config: localConfig(8000),
     savedLanguage: language,
+    savedSession: page.startsWith(AppRoutes.welcome) ? null : savedSession(),
     overrides: [
       // The Code page needs a number that waits for its code.
       signInProvider.overrideWithBuild(
@@ -44,7 +46,7 @@ void main() {
   for (final page in pages.keys) {
     testWidgets('$page can be read above the Android buttons', (tester) async {
       usePhoneView(tester, const Size(320, 640), textScale: 2);
-      await tester.pumpWidget(app(AppLanguage.fr));
+      await tester.pumpWidget(app(AppLanguage.fr, page));
       await openPage(tester, page);
 
       await scrollToEnd(tester);
@@ -59,7 +61,7 @@ void main() {
           tester,
         ) async {
           usePhoneView(tester, Size(320, height), textScale: textScale);
-          await tester.pumpWidget(app(language));
+          await tester.pumpWidget(app(language, page));
           await openPage(tester, page);
 
           final pageContext = tester.element(find.byType(SafeArea).first);

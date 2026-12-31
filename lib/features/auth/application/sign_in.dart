@@ -1,7 +1,7 @@
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
-import 'package:salam/core/storage/token_store.dart';
+import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/features/auth/data/session.dart';
 import 'package:salam/l10n/language.dart';
@@ -81,7 +81,7 @@ class SignInController extends Notifier<SignIn> {
       }
       rethrow;
     }
-    await ref.read(tokenStoreProvider).start(session.tokens);
+    await ref.read(sessionProvider.notifier).start(session, language);
     // This code is used: the next sign-in needs another one.
     state = const SignIn();
   }

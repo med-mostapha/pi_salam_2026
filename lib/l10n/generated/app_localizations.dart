@@ -501,6 +501,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many wrong codes. Ask for a new one.'**
   String get errorCodeBlocked;
+
+  /// Above the phone number field, when the server has ended the session
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again.'**
+  String get sessionExpired;
 }
 
 class _AppLocalizationsDelegate

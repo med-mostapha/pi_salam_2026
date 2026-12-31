@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/placeholder_page.dart';
 import 'package:salam/app/tabs_screen.dart';
 import 'package:salam/design/gallery/gallery_screen.dart';
+import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/application/sign_in.dart';
 import 'package:salam/features/auth/presentation/code_screen.dart';
 import 'package:salam/features/auth/presentation/phone_screen.dart';
@@ -31,7 +32,14 @@ abstract final class AppRoutes {
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
+  // Checks the page again each time someone signs in or out.
+  final session = ValueNotifier(ref.read(sessionProvider));
+  ref.listen(sessionProvider, (_, next) => session.value = next);
+
   final router = GoRouter(
+    refreshListenable: session,
+    redirect: (context, state) =>
+        redirectFor(session.value, state.matchedLocation),
     initialLocation: AppRoutes.home,
     routes: [
       StatefulShellRoute.indexedStack(
@@ -105,9 +113,26 @@ final routerProvider = Provider<GoRouter>((ref) {
       ],
     ],
   );
-  ref.onDispose(router.dispose);
+  ref
+    ..onDispose(router.dispose)
+    ..onDispose(session.dispose);
   return router;
 });
+
+/// Where to go instead of [location], or null when [session] allows it.
+String? redirectFor(SessionState session, String location) {
+  // They help most when the sign-in itself does not work.
+  const forDevelopers = {AppRoutes.serverCheck, AppRoutes.gallery};
+  if (forDevelopers.contains(location)) return null;
+
+  final isSignIn = location.startsWith(AppRoutes.welcome);
+  return switch (session) {
+    SignedOut() when isSignIn => null,
+    SignedOut(hasExpired: true) => AppRoutes.phone,
+    SignedOut() => AppRoutes.welcome,
+    SignedIn() => isSignIn ? AppRoutes.home : null,
+  };
+}
 
 StatefulShellBranch _tab(String path, Widget Function(AppLocalizations) page) =>
     StatefulShellBranch(

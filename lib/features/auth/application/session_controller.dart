@@ -1,0 +1,98 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/storage/token_store.dart';
+import 'package:salam/features/auth/data/auth_repository.dart';
+import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/features/auth/data/session_store.dart';
+import 'package:salam/features/auth/data/user.dart';
+import 'package:salam/l10n/language.dart';
+
+/// Whether someone is signed in.
+sealed class SessionState {
+  const SessionState();
+}
+
+final class SignedOut extends SessionState {
+  const SignedOut({this.hasExpired = false});
+
+  /// Whether the server ended the session, not the user.
+  final bool hasExpired;
+}
+
+final class SignedIn extends SessionState {
+  const SignedIn(this.user);
+
+  final User user;
+}
+
+/// The profile of the last start, read before the first frame.
+final savedUserProvider = Provider<User?>((ref) => null);
+
+final sessionProvider = NotifierProvider<SessionController, SessionState>(
+  SessionController.new,
+);
+
+class SessionController extends Notifier<SessionState> {
+  TokenStore get _tokens => ref.read(tokenStoreProvider);
+  AuthRepository get _server => ref.read(authRepositoryProvider);
+  UserStore get _users => ref.read(userStoreProvider);
+
+  @override
+  SessionState build() {
+    final tokens = ref.watch(tokenStoreProvider);
+    final expirations = tokens.expirations.listen((_) {
+      state = const SignedOut(hasExpired: true);
+      unawaited(_users.clear());
+    });
+    ref.onDispose(expirations.cancel);
+
+    final user = ref.watch(savedUserProvider);
+    return tokens.current == null || user == null
+        ? const SignedOut()
+        : SignedIn(user);
+  }
+
+  /// Someone has just signed in, with the app in [language].
+  Future<void> start(Session session, AppLanguage language) async {
+    await _tokens.start(session.tokens);
+    await _users.write(session.user);
+    state = SignedIn(session.user);
+    unawaited(_saveLanguage(language));
+  }
+
+  /// Reads the profile again: a name, a role or the whole account can change
+  /// on the server. Without a connection, the saved profile stays.
+  Future<void> reload() async {
+    if (state is! SignedIn) return;
+    final session = _tokens.session;
+    try {
+      await _keep(await _server.readUser(), session);
+    } on ApiFailure {
+      return;
+    }
+    final language = ref.read(languageProvider);
+    if (language != null) await _saveLanguage(language);
+  }
+
+  /// Gives the server the language of the app, for its notifications. When it
+  /// fails, the next start of the app tries again.
+  Future<void> _saveLanguage(AppLanguage language) async {
+    if (state case SignedIn(:final user) when user.language != language) {
+      final session = _tokens.session;
+      try {
+        await _keep(await _server.updateUser(language: language), session);
+      } on ApiFailure {
+        return;
+      }
+    }
+  }
+
+  /// Shows and saves [user], unless the session has changed meanwhile.
+  Future<void> _keep(User user, int session) async {
+    if (session != _tokens.session) return;
+    state = SignedIn(user);
+    await _users.write(user);
+  }
+}

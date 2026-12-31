@@ -225,4 +225,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorCodeBlocked => 'رموز خاطئة كثيرة. اطلب رمزًا جديدًا.';
+
+  @override
+  String get sessionExpired => 'انتهت جلستك. يُرجى تسجيل الدخول من جديد.';
 }

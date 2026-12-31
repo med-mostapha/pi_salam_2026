@@ -292,5 +292,9 @@
   "errorCodeBlocked": "Too many wrong codes. Ask for a new one.",
   "@errorCodeBlocked": {
     "description": "After 5 wrong codes, the server refuses even the right one"
+  },
+  "sessionExpired": "Your session has expired. Sign in again.",
+  "@sessionExpired": {
+    "description": "Above the phone number field, when the server has ended the session"
   }
 }

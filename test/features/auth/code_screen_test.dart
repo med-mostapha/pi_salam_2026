@@ -13,6 +13,7 @@ import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/features/auth/presentation/code_screen.dart';
 import 'package:salam/l10n/language.dart';
 
+import '../../support/auth_data.dart';
 import '../../support/fake_auth_repository.dart';
 import '../../support/pump_component.dart';
 
@@ -65,6 +66,7 @@ void main() {
 
   for (final (language, code) in [('fr', '123456'), ('ar', '١٢٣٤٥٦')]) {
     testWidgets('$language: the last digit sends the code', (tester) async {
+      server.session = savedSession(language: language);
       await open(tester, language: language);
       expect(find.textContaining('22\u00A011\u00A012\u00A022'), findsOneWidget);
 

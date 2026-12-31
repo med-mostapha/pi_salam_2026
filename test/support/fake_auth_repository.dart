@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/features/auth/data/user.dart';
 import 'package:salam/l10n/language.dart';
 
 import 'auth_data.dart';
@@ -40,5 +41,21 @@ class FakeAuthRepository implements AuthRepository {
   }) async {
     await _answer('verify $phone $code ${language.name}');
     return session;
+  }
+
+  /// The profile on the server, as JSON.
+  Map<String, Object?> user = userJson();
+
+  @override
+  Future<User> readUser() async {
+    await _answer('read user');
+    return User.fromJson(user);
+  }
+
+  @override
+  Future<User> updateUser({String? fullName, AppLanguage? language}) async {
+    await _answer('update user $fullName ${language?.name}');
+    user = {...user, 'full_name': ?fullName, 'language': ?language?.name};
+    return User.fromJson(user);
   }
 }

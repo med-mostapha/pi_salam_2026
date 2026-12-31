@@ -5,9 +5,10 @@ import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/network/api_paths.dart';
 import 'package:salam/core/utils/digits.dart';
 import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/features/auth/data/user.dart';
 import 'package:salam/l10n/language.dart';
 
-/// Sign-in by SMS. Every method throws an [ApiFailure] when it fails.
+/// Sign-in by SMS, and the profile. Every method throws an [ApiFailure] when it fails.
 class AuthRepository {
   const AuthRepository(this._client);
 
@@ -46,6 +47,21 @@ class AuthRepository {
     );
     return Session.fromJson(response.data);
   });
+
+  /// The profile of the person who is signed in.
+  Future<User> readUser() => callApi(
+    () async => User.fromJson((await _client.get<Object?>(ApiPaths.me)).data),
+  );
+
+  /// Changes the values that are given, and gives the new profile.
+  Future<User> updateUser({String? fullName, AppLanguage? language}) =>
+      callApi(() async {
+        final response = await _client.patch<Object?>(
+          ApiPaths.me,
+          data: {'full_name': ?fullName, 'language': ?language?.name},
+        );
+        return User.fromJson(response.data);
+      });
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(

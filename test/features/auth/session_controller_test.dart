@@ -1,0 +1,131 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/storage/token_store.dart';
+import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/auth/data/auth_repository.dart';
+import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/features/auth/data/session_store.dart';
+import 'package:salam/features/auth/data/user.dart';
+import 'package:salam/l10n/language.dart';
+
+import '../../support/auth_data.dart';
+import '../../support/fake_auth_repository.dart';
+
+void main() {
+  late FakeAuthRepository server;
+
+  setUp(() {
+    FlutterSecureStorage.setMockInitialValues({});
+    server = FakeAuthRepository();
+  });
+
+  /// Starts the app with what the phone has kept.
+  Future<ProviderContainer> restart({AppLanguage? language}) async {
+    final saved = await readSavedSession();
+    return ProviderContainer.test(
+      overrides: [
+        authRepositoryProvider.overrideWithValue(server),
+        savedLanguageProvider.overrideWithValue(language),
+        savedTokensProvider.overrideWithValue(saved?.tokens),
+        savedUserProvider.overrideWithValue(saved?.user),
+      ],
+    );
+  }
+
+  Future<ProviderContainer> signIn([Session? session]) async {
+    final container = await restart();
+    await container
+        .read(sessionProvider.notifier)
+        .start(session ?? savedSession(), AppLanguage.en);
+    return container;
+  }
+
+  User? user(ProviderContainer container) =>
+      switch (container.read(sessionProvider)) {
+        SignedIn(:final user) => user,
+        SignedOut() => null,
+      };
+
+  test('nobody is signed in at first', () async {
+    final container = await restart();
+
+    expect(user(container), isNull);
+    await container.read(sessionProvider.notifier).reload();
+    expect(server.calls, isEmpty);
+  });
+
+  test('stays signed in after a restart, also without a connection', () async {
+    await signIn(savedSession(fullName: 'Mariem'));
+    server.failure = const NetworkFailure();
+    final container = await restart();
+    await container.read(sessionProvider.notifier).reload();
+
+    expect(user(container)!.fullName, 'Mariem');
+    expect(container.read(tokenStoreProvider).current!.refresh, 'refresh-1');
+  });
+
+  test('takes the changes made on the server, and keeps them', () async {
+    await signIn();
+    server.user = userJson(fullName: 'Mariem', role: 'agent');
+    final container = await restart();
+    await container.read(sessionProvider.notifier).reload();
+
+    expect(user(container)!.role, UserRole.agent);
+    expect((await UserStore().read())!.fullName, 'Mariem');
+  });
+
+  test('gives the server the language of the app when it differs', () async {
+    final container = await restart();
+    await container
+        .read(sessionProvider.notifier)
+        .start(savedSession(language: 'fr'), AppLanguage.ar);
+    await pumpEventQueue();
+    expect(server.calls, ['update user null ar']);
+    expect(user(container)!.language, AppLanguage.ar);
+
+    // A change that could not be sent is sent at the next start.
+    server.calls.clear();
+    final next = await restart(language: AppLanguage.en);
+    await next.read(sessionProvider.notifier).reload();
+    expect(server.calls, ['read user', 'update user null en']);
+  });
+
+  test('the end of the session deletes everything', () async {
+    final container = await signIn();
+    await container.read(tokenStoreProvider).expire();
+    await pumpEventQueue();
+
+    expect(
+      container.read(sessionProvider),
+      isA<SignedOut>().having((state) => state.hasExpired, 'expired', isTrue),
+    );
+    expect(await UserStore().read(), isNull);
+    expect(await readSavedSession(), isNull);
+  });
+
+  test('a profile that arrives after the end is ignored', () async {
+    final container = await signIn();
+    server.pause = Completer();
+    final reload = container.read(sessionProvider.notifier).reload();
+    await container.read(tokenStoreProvider).expire();
+    server.pause!.complete();
+    await reload;
+
+    expect(user(container), isNull);
+    expect(await UserStore().read(), isNull);
+  });
+
+  test('tokens without a profile, or the reverse, are not a session', () async {
+    await signIn();
+    await UserStore().clear();
+    expect(await readSavedSession(), isNull);
+
+    await signIn();
+    await TokenStore().clear();
+    expect(await readSavedSession(), isNull);
+  });
+}

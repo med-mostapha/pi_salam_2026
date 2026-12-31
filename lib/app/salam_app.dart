@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -5,7 +7,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/router.dart';
 import 'package:salam/core/config/app_config.dart';
 import 'package:salam/core/network/api_client.dart';
+import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/design/theme/app_theme.dart';
+import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/auth/data/session.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 import 'package:salam/l10n/language.dart';
 import 'package:salam/l10n/localizations_delegates.dart';
@@ -15,12 +20,14 @@ class SalamRoot extends StatelessWidget {
   const SalamRoot({
     required this.config,
     this.savedLanguage,
+    this.savedSession,
     this.overrides = const [],
     super.key,
   });
 
   final AppConfig config;
   final AppLanguage? savedLanguage;
+  final Session? savedSession;
 
   /// Replaces parts of the app in tests.
   final List<Override> overrides;
@@ -31,6 +38,8 @@ class SalamRoot extends StatelessWidget {
     overrides: [
       appConfigProvider.overrideWithValue(config),
       savedLanguageProvider.overrideWithValue(savedLanguage),
+      savedTokensProvider.overrideWithValue(savedSession?.tokens),
+      savedUserProvider.overrideWithValue(savedSession?.user),
       ...overrides,
     ],
     child: const SalamApp(),
@@ -40,11 +49,23 @@ class SalamRoot extends StatelessWidget {
 final _latinTheme = appTheme(isArabic: false);
 final _arabicTheme = appTheme(isArabic: true);
 
-class SalamApp extends ConsumerWidget {
+class SalamApp extends ConsumerStatefulWidget {
   const SalamApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+  ConsumerState<SalamApp> createState() => _SalamAppState();
+}
+
+class _SalamAppState extends ConsumerState<SalamApp> {
+  @override
+  void initState() {
+    super.initState();
+    // The app opens at once with the saved profile, then checks it.
+    unawaited(ref.read(sessionProvider.notifier).reload());
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
     routerConfig: ref.watch(routerProvider),
     locale: ref.watch(languageProvider)?.locale,
     onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

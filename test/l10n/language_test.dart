@@ -8,6 +8,7 @@ import 'package:shared_preferences_platform_interface/in_memory_shared_preferenc
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/types.dart';
 
+import '../support/auth_data.dart';
 import '../support/local_server.dart';
 
 final class _BrokenStorage extends InMemorySharedPreferencesAsync {
@@ -51,6 +52,7 @@ void main() {
         SalamRoot(
           config: localConfig(8000),
           savedLanguage: await LanguageStore().read(),
+          savedSession: savedSession(),
         ),
       );
       await tester.pumpAndSettle();

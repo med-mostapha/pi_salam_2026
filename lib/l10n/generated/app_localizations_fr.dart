@@ -224,4 +224,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorCodeBlocked => 'Trop de codes faux. Demandez-en un nouveau.';
+
+  @override
+  String get sessionExpired =>
+      'Votre session a expiré. Connectez-vous à nouveau.';
 }

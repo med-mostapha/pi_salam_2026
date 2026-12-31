@@ -9,6 +9,7 @@ import 'package:salam/design/widgets/countdown.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_fields.dart';
+import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/application/sign_in.dart';
 import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -83,11 +84,14 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final failure = _failure;
+    final session = ref.watch(sessionProvider);
 
     return FormPage(
       title: l10n.phoneTitle,
       text: l10n.phoneText,
       children: [
+        if (session case SignedOut(hasExpired: true))
+          Notice.info(l10n.sessionExpired),
         SalamTextField(
           label: l10n.fieldPhone,
           controller: _text,

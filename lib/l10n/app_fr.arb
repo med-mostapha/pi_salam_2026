@@ -66,5 +66,6 @@
   "actionNewCode": "Envoyer un nouveau code",
   "newCodeIn": "Nouveau code dans {time}",
   "newCodeSent": "Nous vous avons envoyé un nouveau code. L'ancien ne marche plus.",
-  "errorCodeBlocked": "Trop de codes faux. Demandez-en un nouveau."
+  "errorCodeBlocked": "Trop de codes faux. Demandez-en un nouveau.",
+  "sessionExpired": "Votre session a expiré. Connectez-vous à nouveau."
 }

@@ -19,7 +19,10 @@ void main() {
     received = [];
     final server = await startLocalServer((request) async {
       final body = await utf8.decodeStream(request);
-      received.add(['${request.method} ${request.uri}', jsonDecode(body)]);
+      received.add([
+        '${request.method} ${request.uri}',
+        body.isEmpty ? null : jsonDecode(body),
+      ]);
       await answer(request);
     });
     repository = AuthRepository(createApiClient(localConfig(server.port)));
@@ -112,5 +115,32 @@ void main() {
       ),
       throwsA(isA<UnexpectedFailure>()),
     );
+  });
+
+  test('reads the profile', () async {
+    answer = (request) => request.answerJson(200, userJson(fullName: 'Mariem'));
+
+    expect((await repository.readUser()).fullName, 'Mariem');
+    expect(received, [
+      ['GET /api/v1/me/', null],
+    ]);
+  });
+
+  test('changes only the values that are given', () async {
+    answer = (request) => request.answerJson(200, userJson());
+
+    await repository.updateUser(language: AppLanguage.ar);
+    await repository.updateUser(fullName: '');
+
+    expect(received, [
+      [
+        'PATCH /api/v1/me/',
+        {'language': 'ar'},
+      ],
+      [
+        'PATCH /api/v1/me/',
+        {'full_name': ''},
+      ],
+    ]);
   });
 }
