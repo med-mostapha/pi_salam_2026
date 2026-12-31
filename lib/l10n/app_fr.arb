@@ -153,5 +153,13 @@
   "leaveTitle": "Supprimer ce signalement ?",
   "leaveText": "Il n'a pas été envoyé. Ses photos et son texte seront supprimés.",
   "actionDeleteReport": "Supprimer le signalement",
-  "mapLabel": "Carte. Déplacez-la pour changer l'endroit sous l'épingle."
+  "mapLabel": "Carte. Déplacez-la pour changer l'endroit sous l'épingle.",
+  "mapMissing": "La carte ne peut pas s'afficher. Vérifiez votre connexion Internet.",
+  "mapMissingSmall": "La carte ne peut pas s'afficher, mais l'endroit est enregistré.",
+  "locationWithoutMap": "Votre position sera envoyée comme lieu du problème, à {meters} m près. Placez-vous à côté, et ajoutez un point de repère à la dernière étape.",
+  "locationKept": "L'endroit que vous aviez choisi est conservé.",
+  "locationMissing": "Sans la carte, l'endroit ne peut pas être choisi à la main. Utilisez votre position, ou affichez à nouveau la carte.",
+  "locationOffNoMap": "La localisation de votre téléphone est désactivée. Activez-la pour indiquer le lieu du problème.",
+  "locationRefusedNoMap": "L'application n'a pas accès à votre position. Autorisez-la pour indiquer le lieu du problème.",
+  "locationNotFoundNoMap": "Votre position n'a pas été trouvée. Allez dehors, puis réessayez."
 }

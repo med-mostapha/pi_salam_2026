@@ -209,16 +209,11 @@ class _SummaryState extends State<_Summary> {
               borderRadius: AppRadius.card,
               child: AspectRatio(
                 aspectRatio: _mapShape,
-                child: Stack(
-                  children: [
-                    SalamMap(
-                      controller: _map,
-                      center: position.point,
-                      zoom: SalamMap.closeZoom,
-                      canMove: false,
-                    ),
-                    const CenterPin(),
-                  ],
+                child: SalamMap(
+                  controller: _map,
+                  center: position.point,
+                  zoom: SalamMap.closeZoom,
+                  canMove: false,
                 ),
               ),
             ),

@@ -59,6 +59,12 @@ void main() {
       step: ReportStep.location,
       draft: ReportDraft.empty().copyWith(category: draft.category),
     ),
+    'no map': at(ReportStep.location),
+    'no map, no location': ReportFlow(
+      step: ReportStep.location,
+      draft: ReportDraft.empty().copyWith(category: draft.category),
+    ),
+    'submit, no map': at(ReportStep.submit),
     'existing': at(ReportStep.existing, failure: const ConflictFailure()),
     'submit': at(ReportStep.submit, failure: const NetworkFailure()),
     'sending': at(ReportStep.submit, progress: 0.4),
@@ -79,10 +85,12 @@ void main() {
     WidgetTester tester,
     AppLanguage language,
     ReportFlow flow,
-    double textScale,
-  ) async {
+    double textScale, {
+    required MapImages map,
+  }) async {
     usePhoneView(tester, const Size(320, 640), textScale: textScale);
     final fake = FakeReporting()
+      ..mapImages = map
       ..locationFailure = const LocationFailure(LocationProblem.blocked);
     await tester.pumpWidget(
       SalamRoot(
@@ -96,6 +104,13 @@ void main() {
       ),
     );
     await openPage(tester, AppRoutes.newReport);
+    // The images of the map have failed, and its message appears.
+    await tester.pump();
+    await tester.pump();
+    expect(
+      find.textContaining(RegExp('map cannot|carte ne peut|عرض الخريطة')),
+      map == MapImages.fail ? findsWidgets : findsNothing,
+    );
   }
 
   for (final MapEntry(key: name, value: flow) in pages.entries) {
@@ -104,7 +119,13 @@ void main() {
         testWidgets('${language.name} $name, text × $textScale', (
           tester,
         ) async {
-          await open(tester, language, flow, textScale);
+          await open(
+            tester,
+            language,
+            flow,
+            textScale,
+            map: name.contains('no map') ? MapImages.fail : MapImages.load,
+          );
 
           expect(tester.takeException(), isNull, reason: 'Nothing is cut.');
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -114,15 +135,19 @@ void main() {
             await expectLater(tester, meetsGuideline(textContrastGuideline));
           }
 
-          // The page itself, not a text field inside it.
-          final scrollable = find
-              .descendant(
-                of: find.byType(SingleChildScrollView),
-                matching: find.byType(Scrollable),
-              )
-              .first;
-          final position = tester.state<ScrollableState>(scrollable).position;
-          position.jumpTo(position.maxScrollExtent);
+          // The page, and the message in place of the map. A text field, which
+          // also scrolls, is not a direct part of them.
+          for (final view
+              in find.byType(SingleChildScrollView).evaluate().toList()) {
+            final scrollable = find
+                .descendant(
+                  of: find.byWidget(view.widget),
+                  matching: find.byType(Scrollable),
+                )
+                .first;
+            final position = tester.state<ScrollableState>(scrollable).position;
+            position.jumpTo(position.maxScrollExtent);
+          }
           await tester.pump();
           expect(tester.takeException(), isNull);
           expectTextAboveAndroidButtons(tester);

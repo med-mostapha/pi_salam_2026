@@ -536,4 +536,36 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mapLabel =>
       'Carte. Déplacez-la pour changer l\'endroit sous l\'épingle.';
+
+  @override
+  String get mapMissing =>
+      'La carte ne peut pas s\'afficher. Vérifiez votre connexion Internet.';
+
+  @override
+  String get mapMissingSmall =>
+      'La carte ne peut pas s\'afficher, mais l\'endroit est enregistré.';
+
+  @override
+  String locationWithoutMap(Object meters) {
+    return 'Votre position sera envoyée comme lieu du problème, à $meters m près. Placez-vous à côté, et ajoutez un point de repère à la dernière étape.';
+  }
+
+  @override
+  String get locationKept => 'L\'endroit que vous aviez choisi est conservé.';
+
+  @override
+  String get locationMissing =>
+      'Sans la carte, l\'endroit ne peut pas être choisi à la main. Utilisez votre position, ou affichez à nouveau la carte.';
+
+  @override
+  String get locationOffNoMap =>
+      'La localisation de votre téléphone est désactivée. Activez-la pour indiquer le lieu du problème.';
+
+  @override
+  String get locationRefusedNoMap =>
+      'L\'application n\'a pas accès à votre position. Autorisez-la pour indiquer le lieu du problème.';
+
+  @override
+  String get locationNotFoundNoMap =>
+      'Votre position n\'a pas été trouvée. Allez dehors, puis réessayez.';
 }

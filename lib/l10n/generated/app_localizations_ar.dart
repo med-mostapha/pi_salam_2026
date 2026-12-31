@@ -531,4 +531,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapLabel => 'خريطة. حرّكها لتغيير المكان تحت الدبوس.';
+
+  @override
+  String get mapMissing => 'تعذّر عرض الخريطة. تحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get mapMissingSmall => 'تعذّر عرض الخريطة، لكن المكان محفوظ.';
+
+  @override
+  String locationWithoutMap(Object meters) {
+    return 'سيُرسل موقعك على أنه مكان المشكلة، بدقة $meters م. قف بجانبها، وأضف معلمًا قريبًا في الخطوة الأخيرة.';
+  }
+
+  @override
+  String get locationKept => 'المكان الذي اخترته من قبل محفوظ.';
+
+  @override
+  String get locationMissing =>
+      'لا يمكن اختيار المكان يدويًا دون الخريطة. استخدم موقعك، أو أعد عرض الخريطة.';
+
+  @override
+  String get locationOffNoMap =>
+      'خدمة الموقع في هاتفك متوقفة. شغّلها لتحديد مكان المشكلة.';
+
+  @override
+  String get locationRefusedNoMap =>
+      'لا يُسمح للتطبيق بمعرفة موقعك. اسمح له لتحديد مكان المشكلة.';
+
+  @override
+  String get locationNotFoundNoMap =>
+      'تعذّر تحديد موقعك. اخرج إلى مكان مفتوح ثم أعد المحاولة.';
 }

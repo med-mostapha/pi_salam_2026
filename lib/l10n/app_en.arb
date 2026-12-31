@@ -702,5 +702,40 @@
   "mapLabel": "Map. Move it to change the place under the pin.",
   "@mapLabel": {
     "description": "Read aloud for the map of the second step."
+  },
+  "mapMissing": "The map cannot be shown. Check your internet connection.",
+  "@mapMissing": {
+    "description": "In place of the map, above the button Try again."
+  },
+  "mapMissingSmall": "The map cannot be shown, but the place is saved.",
+  "@mapMissingSmall": {
+    "description": "In place of the small map of the last step."
+  },
+  "locationWithoutMap": "Your position will be sent as the place of the problem, within {meters} m. Stand next to it, and add a landmark in the last step.",
+  "@locationWithoutMap": {
+    "description": "On the second step, when the map is missing and the phone knows its position.",
+    "meters": {
+      "type": "int"
+    }
+  },
+  "locationKept": "The place you chose before is kept.",
+  "@locationKept": {
+    "description": "On the second step, when the map is missing and the place was confirmed before."
+  },
+  "locationMissing": "Without the map, the place cannot be chosen by hand. Use your position, or show the map again.",
+  "@locationMissing": {
+    "description": "On the second step, when the map is missing and no position is known."
+  },
+  "locationOffNoMap": "The location of your phone is turned off. Turn it on to give the place of the problem.",
+  "@locationOffNoMap": {
+    "description": "As locationOff, when the map is missing."
+  },
+  "locationRefusedNoMap": "The app may not see your position. Allow it to give the place of the problem.",
+  "@locationRefusedNoMap": {
+    "description": "As locationRefused, when the map is missing."
+  },
+  "locationNotFoundNoMap": "Your position was not found. Go outside, then try again.",
+  "@locationNotFoundNoMap": {
+    "description": "As locationNotFound, when the map is missing."
   }
 }

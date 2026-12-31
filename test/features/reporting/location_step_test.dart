@@ -184,6 +184,92 @@ void main() {
     expect(fake.calls, isEmpty);
   });
 
+  group('without a map', () {
+    setUp(() => fake.mapImages = MapImages.fail);
+
+    testWidgets('says so, and sends the position of the phone', (tester) async {
+      await open(tester);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('map cannot be shown'), findsOneWidget);
+      expect(find.textContaining('Your position will be sent'), findsOneWidget);
+      expect(find.byTooltip('My position'), findsNothing);
+
+      await tester.tap(find.text('Confirm this place'));
+      await tester.pump();
+      expect(chosen(tester)!.accuracy, 12);
+    });
+
+    testWidgets('nobody can place the pin blindly', (tester) async {
+      fake.locationFailure = const LocationFailure(LocationProblem.denied);
+      await open(tester);
+      await tester.pumpAndSettle();
+      final before = center(tester);
+      expect(find.textContaining('Allow it to give'), findsOneWidget);
+      await tester.dragFrom(const Offset(20, 200), const Offset(0, 80));
+      await tester.pumpAndSettle();
+
+      expect(center(tester), before);
+      expect(confirm(tester).onPressed, isNull);
+    });
+
+    testWidgets('the map comes back with "Try again"', (tester) async {
+      fake.locationFailure = const LocationFailure(LocationProblem.denied);
+      await open(tester);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('map cannot be shown'), findsOneWidget);
+
+      fake.mapImages = MapImages.load;
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('map cannot be shown'), findsNothing);
+
+      await tester.drag(find.byType(FlutterMap), const Offset(0, 80));
+      await tester.pumpAndSettle();
+      expect(confirm(tester).onPressed, isNotNull);
+    });
+
+    testWidgets('a place moved to where the map is missing is not kept', (
+      tester,
+    ) async {
+      fake.mapImages = MapImages.load;
+      await open(tester);
+      await tester.pumpAndSettle();
+      fake.mapImages = MapImages.fail;
+      for (var i = 0; i < 8; i++) {
+        if (find.text('Try again').evaluate().isNotEmpty) break;
+        await tester.drag(find.byType(FlutterMap), const Offset(0, 200));
+        await tester.pumpAndSettle();
+      }
+      expect(find.textContaining('Without the map'), findsOneWidget);
+      expect(confirm(tester).onPressed, isNull);
+
+      await tester.tap(find.text('My position'));
+      await tester.pumpAndSettle();
+      expect(confirm(tester).onPressed, isNotNull);
+    });
+
+    testWidgets('a place confirmed before is kept', (tester) async {
+      await open(tester, saved: const ReportPosition(LatLng(18.2, -15.8)));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('chose before is kept'), findsOneWidget);
+      expect(confirm(tester).onPressed, isNotNull);
+    });
+
+    testWidgets('a map that never answers is explained after 10 seconds', (
+      tester,
+    ) async {
+      fake.mapImages = MapImages.hang;
+      await open(tester);
+      await tester.pump(const Duration(seconds: 9));
+      expect(find.textContaining('map cannot be shown'), findsNothing);
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.textContaining('map cannot be shown'), findsOneWidget);
+    });
+  });
+
   testWidgets('names the authors of the map', (tester) async {
     await open(tester);
     await tester.pumpAndSettle();

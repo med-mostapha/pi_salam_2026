@@ -531,4 +531,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapLabel => 'Map. Move it to change the place under the pin.';
+
+  @override
+  String get mapMissing =>
+      'The map cannot be shown. Check your internet connection.';
+
+  @override
+  String get mapMissingSmall =>
+      'The map cannot be shown, but the place is saved.';
+
+  @override
+  String locationWithoutMap(Object meters) {
+    return 'Your position will be sent as the place of the problem, within $meters m. Stand next to it, and add a landmark in the last step.';
+  }
+
+  @override
+  String get locationKept => 'The place you chose before is kept.';
+
+  @override
+  String get locationMissing =>
+      'Without the map, the place cannot be chosen by hand. Use your position, or show the map again.';
+
+  @override
+  String get locationOffNoMap =>
+      'The location of your phone is turned off. Turn it on to give the place of the problem.';
+
+  @override
+  String get locationRefusedNoMap =>
+      'The app may not see your position. Allow it to give the place of the problem.';
+
+  @override
+  String get locationNotFoundNoMap =>
+      'Your position was not found. Go outside, then try again.';
 }

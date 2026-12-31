@@ -40,7 +40,9 @@ class _LocationStepState extends ConsumerState<LocationStep> {
 
   final _map = MapController();
   late final AppLifecycleListener _lifecycle;
-  late var _position = ref.read(reportFlowProvider).draft.position;
+  late final _saved = ref.read(reportFlowProvider).draft.position;
+  late var _position = _saved;
+  var _mapStatus = MapStatus.loading;
   LocationProblem? _problem;
   var _isSearching = false;
   var _isInSettings = false;
@@ -95,6 +97,18 @@ class _LocationStepState extends ConsumerState<LocationStep> {
     _position = ReportPosition(center);
   });
 
+  /// Whether [_position] can be trusted: the phone found it, or the user saw the
+  /// map under the pin. A pin moved over an empty map means nothing.
+  bool get _isReliable => switch (_position) {
+    null => false,
+    final position =>
+      position.accuracy > 0 ||
+          identical(position, _saved) ||
+          _mapStatus == MapStatus.shown,
+  };
+
+  bool get _hasNoMap => _mapStatus == MapStatus.missing;
+
   Future<void> _solve(LocationProblem problem) async {
     switch (problem) {
       case LocationProblem.off || LocationProblem.blocked:
@@ -128,24 +142,25 @@ class _LocationStepState extends ConsumerState<LocationStep> {
                     center: position?.point ?? _city,
                     zoom: position == null ? _cityZoom : SalamMap.closeZoom,
                     onMoved: _onMoved,
+                    onStatus: (status) => setState(() => _mapStatus = status),
                   ),
-                  const CenterPin(),
-                  Align(
-                    alignment: AlignmentDirectional.bottomEnd,
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.space12),
-                      child: IconButton.filled(
-                        onPressed: _isSearching ? null : _locate,
-                        tooltip: l10n.actionMyPosition,
-                        style: IconButton.styleFrom(
-                          backgroundColor: AppColors.asphalt,
-                          foregroundColor: AppColors.lime,
-                          disabledBackgroundColor: AppColors.disabledFill,
+                  if (!_hasNoMap)
+                    Align(
+                      alignment: AlignmentDirectional.bottomEnd,
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.space12),
+                        child: IconButton.filled(
+                          onPressed: _isSearching ? null : _locate,
+                          tooltip: l10n.actionMyPosition,
+                          style: IconButton.styleFrom(
+                            backgroundColor: AppColors.asphalt,
+                            foregroundColor: AppColors.lime,
+                            disabledBackgroundColor: AppColors.disabledFill,
+                          ),
+                          icon: const Icon(Icons.my_location),
                         ),
-                        icon: const Icon(Icons.my_location),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -182,10 +197,17 @@ class _LocationStepState extends ConsumerState<LocationStep> {
                           LocationProblem.notFound => l10n.actionRetry,
                         },
                         onPressed: () => _solve(problem),
+                      )
+                    else if (_hasNoMap && !_isReliable)
+                      SalamButton.secondary(
+                        label: l10n.actionMyPosition,
+                        icon: Icons.my_location,
+                        isLoading: _isSearching,
+                        onPressed: _locate,
                       ),
                     SalamButton.primary(
                       label: l10n.actionConfirmPlace,
-                      onPressed: position == null
+                      onPressed: position == null || !_isReliable
                           ? null
                           : () => ref
                                 .read(reportFlowProvider.notifier)
@@ -211,13 +233,21 @@ class _LocationStepState extends ConsumerState<LocationStep> {
     if (_isSearching) return l10n.locationSearching;
     if (_problem case final problem?) {
       return switch (problem) {
-        LocationProblem.off => l10n.locationOff,
-        LocationProblem.denied ||
-        LocationProblem.blocked => l10n.locationRefused,
-        LocationProblem.notFound => l10n.locationNotFound,
+        LocationProblem.off =>
+          _hasNoMap ? l10n.locationOffNoMap : l10n.locationOff,
+        LocationProblem.denied || LocationProblem.blocked =>
+          _hasNoMap ? l10n.locationRefusedNoMap : l10n.locationRefused,
+        LocationProblem.notFound =>
+          _hasNoMap ? l10n.locationNotFoundNoMap : l10n.locationNotFound,
       };
     }
     final accuracy = _position?.accuracy.ceil() ?? 0;
+    if (_hasNoMap) {
+      if (!_isReliable) return l10n.locationMissing;
+      return accuracy == 0
+          ? l10n.locationKept
+          : l10n.locationWithoutMap(accuracy);
+    }
     if (accuracy == 0) return l10n.locationChosen;
     return accuracy > _goodAccuracy
         ? l10n.locationInaccurate(accuracy)

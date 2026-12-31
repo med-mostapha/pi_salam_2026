@@ -1023,6 +1023,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map. Move it to change the place under the pin.'**
   String get mapLabel;
+
+  /// In place of the map, above the button Try again.
+  ///
+  /// In en, this message translates to:
+  /// **'The map cannot be shown. Check your internet connection.'**
+  String get mapMissing;
+
+  /// In place of the small map of the last step.
+  ///
+  /// In en, this message translates to:
+  /// **'The map cannot be shown, but the place is saved.'**
+  String get mapMissingSmall;
+
+  /// On the second step, when the map is missing and the phone knows its position.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position will be sent as the place of the problem, within {meters} m. Stand next to it, and add a landmark in the last step.'**
+  String locationWithoutMap(Object meters);
+
+  /// On the second step, when the map is missing and the place was confirmed before.
+  ///
+  /// In en, this message translates to:
+  /// **'The place you chose before is kept.'**
+  String get locationKept;
+
+  /// On the second step, when the map is missing and no position is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Without the map, the place cannot be chosen by hand. Use your position, or show the map again.'**
+  String get locationMissing;
+
+  /// As locationOff, when the map is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The location of your phone is turned off. Turn it on to give the place of the problem.'**
+  String get locationOffNoMap;
+
+  /// As locationRefused, when the map is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may not see your position. Allow it to give the place of the problem.'**
+  String get locationRefusedNoMap;
+
+  /// As locationNotFound, when the map is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Go outside, then try again.'**
+  String get locationNotFoundNoMap;
 }
 
 class _AppLocalizationsDelegate

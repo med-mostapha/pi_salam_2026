@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:dio/dio.dart' show CancelToken;
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/painting.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -19,11 +21,42 @@ import 'package:salam/features/reporting/data/report_repository.dart';
 
 import 'report_data.dart';
 
-/// A map without images.
-class _NoTiles extends TileProvider {
+/// What the server of the map does.
+enum MapImages { load, fail, hang }
+
+/// Images for the map, without the internet. Each answers at once.
+class _FakeTiles extends TileProvider {
+  _FakeTiles(this.fake);
+
+  final FakeReporting fake;
+
   @override
   ImageProvider getImage(TileCoordinates coordinates, TileLayer options) =>
-      MemoryImage(TileProvider.transparentImage);
+      _FakeTile(fake.mapImages);
+}
+
+class _FakeTile extends ImageProvider<_FakeTile> {
+  _FakeTile(this.images);
+
+  static final ui.Image _blank = () {
+    final recorder = ui.PictureRecorder();
+    ui.Canvas(recorder);
+    return recorder.endRecording().toImageSync(1, 1);
+  }();
+
+  final MapImages images;
+
+  @override
+  Future<_FakeTile> obtainKey(ImageConfiguration configuration) =>
+      SynchronousFuture(this);
+
+  @override
+  ImageStreamCompleter loadImage(_FakeTile key, ImageDecoderCallback decode) =>
+      OneFrameImageStreamCompleter(switch (images) {
+        MapImages.load => SynchronousFuture(ImageInfo(image: _blank.clone())),
+        MapImages.fail => Future.error(const NetworkFailure()),
+        MapImages.hang => Completer<ImageInfo>().future,
+      });
 }
 
 /// The phone and the server of the reporting flow. Everything answers at once,
@@ -38,6 +71,8 @@ class FakeReporting
         LocationService {
   /// What was asked, in order.
   final calls = <String>[];
+
+  var mapImages = MapImages.load;
 
   /// The next failure of each part. None means success.
   Exception? cameraFailure;
@@ -91,7 +126,7 @@ class FakeReporting
     photoCameraProvider.overrideWithValue(this),
     photoFolderProvider.overrideWithValue(this),
     locationServiceProvider.overrideWithValue(this),
-    mapTilesProvider.overrideWithValue(_NoTiles.new),
+    mapTilesProvider.overrideWithValue(() => _FakeTiles(this)),
   ];
 
   Future<void> _answer(String call, [Exception? failure]) async {
