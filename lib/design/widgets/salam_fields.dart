@@ -68,6 +68,7 @@ class SalamSelectField extends StatefulWidget {
 
 class _SalamSelectFieldState extends State<SalamSelectField> {
   var _isFocused = false;
+  var _isPressed = false;
 
   @override
   Widget build(BuildContext context) {
@@ -82,11 +83,17 @@ class _SalamSelectFieldState extends State<SalamSelectField> {
           borderRadius: AppRadius.field,
           onTap: widget.onTap,
           onFocusChange: (isFocused) => setState(() => _isFocused = isFocused),
+          onHighlightChanged: (isPressed) =>
+              setState(() => _isPressed = isPressed),
           child: InputDecorator(
             isFocused: _isFocused,
+            // The white field would hide the usual ripple, so a press changes
+            // the color of the field itself.
+            isHovering: _isPressed,
             isEmpty: value == null,
             decoration: InputDecoration(
               hintText: widget.hint,
+              hoverColor: AppColors.divider,
               error: _errorLine(widget.error),
               suffixIcon: const Icon(
                 Icons.expand_more,

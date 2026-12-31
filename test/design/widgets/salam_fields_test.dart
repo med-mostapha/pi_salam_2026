@@ -91,6 +91,25 @@ void main() {
       expect(taps, 1);
     });
 
+    testWidgets('shows that it is pressed', (tester) async {
+      await pumpComponent(
+        tester,
+        SalamSelectField(label: 'A', value: 'B', onTap: nothing),
+      );
+      bool isMarked() =>
+          tester.widget<InputDecorator>(find.byType(InputDecorator)).isHovering;
+
+      final finger = await tester.startGesture(
+        tester.getCenter(find.text('B')),
+      );
+      await tester.pumpAndSettle();
+      expect(isMarked(), isTrue);
+
+      await finger.up();
+      await tester.pumpAndSettle();
+      expect(isMarked(), isFalse);
+    });
+
     testWidgets('puts its arrow at the end of the line', (tester) async {
       for (final (language, isAtRight) in [('en', true), ('ar', false)]) {
         await pumpComponent(
