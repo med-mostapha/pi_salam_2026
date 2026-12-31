@@ -13,10 +13,17 @@ import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The whole flow of a new report, one step at a time.
 class ReportScreen extends ConsumerStatefulWidget {
-  const ReportScreen({required this.onClose, super.key});
+  const ReportScreen({
+    required this.onClose,
+    required this.onOpenReport,
+    super.key,
+  });
 
   /// Leaves the flow.
   final VoidCallback onClose;
+
+  /// Leaves the flow for the page of the report with this id.
+  final ValueChanged<String> onOpenReport;
 
   @override
   ConsumerState<ReportScreen> createState() => _ReportScreenState();
@@ -58,6 +65,12 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     widget.onClose();
   }
 
+  void _openReport(String id) {
+    if (_isLeaving) return;
+    _isLeaving = true;
+    widget.onOpenReport(id);
+  }
+
   @override
   Widget build(BuildContext context) {
     final (step, end) = ref.watch(
@@ -71,7 +84,11 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
       },
       child: switch (step) {
         _ when end is ReportConfirmed => ThanksPage(end, onDone: _leave),
-        _ when end is ReportSent => ReceiptPage(end.report, onDone: _leave),
+        _ when end is ReportSent => ReceiptPage(
+          end.report,
+          onDone: _leave,
+          onOpen: () => _openReport(end.report.id),
+        ),
         ReportStep.capture => CaptureStep(onLeave: _leave),
         ReportStep.category => CategoryStep(onLeave: _leave),
         ReportStep.location => LocationStep(onLeave: _leave),

@@ -15,6 +15,8 @@ import 'package:salam/features/auth/presentation/phone_screen.dart';
 import 'package:salam/features/auth/presentation/unsupported_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
+import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
+import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -27,6 +29,7 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const newReport = '/new-report';
   static const editName = '/edit-name';
+  static String report(String id) => '/report/$id';
 
   /// Signed out.
   static const welcome = '/welcome';
@@ -73,9 +76,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           _tab(
             AppRoutes.reports,
-            (l10n) => PlaceholderPage(
-              title: l10n.reportsTitle,
-              icon: Icons.list_alt_outlined,
+            (_) => MyReportsScreen(
+              onOpen: (report) => router.push(AppRoutes.report(report.id)),
+              onReport: () => router.push(AppRoutes.newReport),
             ),
           ),
           _tab(
@@ -124,10 +127,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => NameScreen(onSaved: () => context.pop()),
       ),
       GoRoute(
+        path: AppRoutes.report(':id'),
+        builder: (context, state) =>
+            ReportDetailScreen(state.pathParameters['id']!),
+      ),
+      GoRoute(
         path: AppRoutes.newReport,
         builder: (context, state) => ReportScreen(
           onClose: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.home),
+          onOpenReport: (id) => context.pushReplacement(AppRoutes.report(id)),
         ),
       ),
       if (kDebugMode) ...[

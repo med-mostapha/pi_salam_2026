@@ -1,0 +1,67 @@
+{
+  "id": "cf388531-aa7a-49d5-bfd0-f6cf162daa99",
+  "reference": "BLG-4X7K7Q2A",
+  "category": {
+    "id": "e7901913-4eb1-4871-b1e5-9872a13b1b3d",
+    "code": "pothole",
+    "group": "road",
+    "name_fr": "Nid-de-poule",
+    "name_ar": "حفرة في الطريق",
+    "name_en": "Pothole"
+  },
+  "description": "A deep hole",
+  "latitude": 18.23,
+  "longitude": -15.9,
+  "address": "Near the market",
+  "people_in_danger": false,
+  "status": "assigned",
+  "priority": "low",
+  "priority_score": 28,
+  "confirmation_count": 0,
+  "duplicate_of": null,
+  "is_overdue": false,
+  "due_at": "2027-01-07T17:28:02.023616Z",
+  "escalated_at": null,
+  "resolved_at": null,
+  "closed_at": null,
+  "cover": "http://localhost:8000/media/reports/cf388531-aa7a-49d5-bfd0-f6cf162daa99/0f0ad583-facc-43fe-9bfe-f6f160109110.jpg",
+  "created_at": "2026-12-31T17:28:02.023616Z",
+  "reporter": {
+    "id": "d1432418-5de9-44cf-8b5b-9f149c50dfa2",
+    "full_name": "Demo Citizen 1",
+    "phone": "+22222000100",
+    "role": "citizen"
+  },
+  "photos": [
+    {
+      "id": "0c15de5b-73d5-464e-9933-fa6cea804873",
+      "kind": "before",
+      "image": "http://localhost:8000/media/reports/cf388531-aa7a-49d5-bfd0-f6cf162daa99/0f0ad583-facc-43fe-9bfe-f6f160109110.jpg",
+      "created_at": "2026-12-31T17:28:02.024233Z"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "dcbce245-53f8-43ee-b8fd-533abf767c1a",
+      "type": "created",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.024857Z"
+    },
+    {
+      "id": "b40ab84d-ccfb-4418-8f99-0ec7c3cd6268",
+      "type": "verified",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.028057Z"
+    },
+    {
+      "id": "554a804b-ac9e-4ae7-8333-2ed21fc5c86c",
+      "type": "assigned",
+      "note": "Team North",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.032590Z"
+    }
+  ],
+  "assignment": null
+}

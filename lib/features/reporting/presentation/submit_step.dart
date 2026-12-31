@@ -1,5 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_failure.dart';
@@ -10,9 +9,9 @@ import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/design/widgets/category_icon.dart';
 import 'package:salam/design/widgets/countdown.dart';
 import 'package:salam/design/widgets/form_page.dart';
+import 'package:salam/design/widgets/place_map.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_fields.dart';
-import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
 import 'package:salam/features/reporting/presentation/capture_step.dart';
@@ -143,30 +142,15 @@ class _SubmitStepState extends ConsumerState<SubmitStep> {
   }
 }
 
-class _Summary extends StatefulWidget {
+class _Summary extends StatelessWidget {
   const _Summary(this.draft);
 
   final ReportDraft draft;
 
   @override
-  State<_Summary> createState() => _SummaryState();
-}
-
-class _SummaryState extends State<_Summary> {
-  static const _mapShape = 2.0;
-
-  final _map = MapController();
-
-  @override
-  void dispose() {
-    _map.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final ReportDraft(:photos, :category, :position) = widget.draft;
+    final ReportDraft(:photos, :category, :position) = draft;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -200,24 +184,7 @@ class _SummaryState extends State<_Summary> {
               ),
           ],
         ),
-        if (position != null)
-          Semantics(
-            image: true,
-            label: l10n.submitMap,
-            excludeSemantics: true,
-            child: ClipRRect(
-              borderRadius: AppRadius.card,
-              child: AspectRatio(
-                aspectRatio: _mapShape,
-                child: SalamMap(
-                  controller: _map,
-                  center: position.point,
-                  zoom: SalamMap.closeZoom,
-                  canMove: false,
-                ),
-              ),
-            ),
-          ),
+        if (position != null) PlaceMap(position.point, label: l10n.submitMap),
       ],
     );
   }

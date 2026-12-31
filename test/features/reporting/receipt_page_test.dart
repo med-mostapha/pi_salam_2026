@@ -13,11 +13,13 @@ void main() {
     bool isNew = true,
     String language = 'en',
     VoidCallback? onDone,
+    VoidCallback? onOpen,
   }) => pumpComponent(
     tester,
     ReceiptPage(
       SentReport.fromJson(sentJson(duplicateOf: duplicateOf), isNew: isNew),
       onDone: onDone ?? () {},
+      onOpen: onOpen ?? () {},
     ),
     language: language,
   );
@@ -32,6 +34,14 @@ void main() {
     expect(find.textContaining('first try'), findsNothing);
     await tester.tap(find.text('Done'));
     expect(done, 1);
+  });
+
+  testWidgets('opens the report', (tester) async {
+    var opened = 0;
+    await open(tester, onOpen: () => opened++);
+
+    await tester.tap(find.text('Follow this report'));
+    expect(opened, 1);
   });
 
   testWidgets('explains a report that was joined to another', (tester) async {

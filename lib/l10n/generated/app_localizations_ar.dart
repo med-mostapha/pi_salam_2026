@@ -561,4 +561,94 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get locationNotFoundNoMap =>
       'تعذّر تحديد موقعك. اخرج إلى مكان مفتوح ثم أعد المحاولة.';
+
+  @override
+  String get reportGrouped => 'ضُمّ إلى بلاغ آخر';
+
+  @override
+  String get reportsActive => 'الجارية';
+
+  @override
+  String get reportsFinished => 'المنتهية';
+
+  @override
+  String get reportsNoneActive => 'ليست لديك بلاغات جارية.';
+
+  @override
+  String get reportsNoneFinished => 'لا توجد بلاغات منتهية بعد.';
+
+  @override
+  String get actionNewReport => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get reportsMayBeOld => 'ربما تغيّرت هذه البلاغات منذ ذلك الحين.';
+
+  @override
+  String get reportTitle => 'البلاغ';
+
+  @override
+  String get reportNotFound => 'تعذّر العثور على هذا البلاغ.';
+
+  @override
+  String get reportMayBeOld => 'ربما تغيّر هذا البلاغ منذ ذلك الحين.';
+
+  @override
+  String get reportLandmark => 'معلم قريب';
+
+  @override
+  String get reportSentOn => 'تاريخ الإرسال';
+
+  @override
+  String get reportPhotosBefore => 'صور المشكلة';
+
+  @override
+  String get reportPhotosAfter => 'صور الأشغال';
+
+  @override
+  String get photoMissing => 'تعذّر عرض هذه الصورة.';
+
+  @override
+  String get reportTimeline => 'ما الذي حدث';
+
+  @override
+  String get eventCreated => 'أرسلتَ البلاغ.';
+
+  @override
+  String get eventVerified => 'تحقق منه أحد المشغّلين.';
+
+  @override
+  String get eventRejected => 'لم يُقبل البلاغ.';
+
+  @override
+  String get eventAssigned => 'تم تكليف فريق.';
+
+  @override
+  String get eventStarted => 'بدأ العمل.';
+
+  @override
+  String get eventResolved => 'أنهى الفريق العمل، وتجري مراجعته.';
+
+  @override
+  String get eventClosed => 'حُلّت المشكلة.';
+
+  @override
+  String get eventGrouped => 'ضُمّ إلى بلاغ آخر عن المشكلة نفسها.';
+
+  @override
+  String get eventUnknown => 'حُدّث البلاغ.';
+
+  @override
+  String eventReason(Object reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String get reportSentBack => 'لم يكتمل العمل، والفريق يعمل عليه من جديد.';
+
+  @override
+  String get reportGroupedText =>
+      'أبلغ شخص آخر عن المشكلة نفسها، لذلك يُعالَج البلاغان معًا. الحالة وصور الأشغال هي نفسها للبلاغين.';
+
+  @override
+  String get actionFollowReport => 'متابعة هذا البلاغ';
 }

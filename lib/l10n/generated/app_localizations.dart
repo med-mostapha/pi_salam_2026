@@ -1071,6 +1071,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your position was not found. Go outside, then try again.'**
   String get locationNotFoundNoMap;
+
+  /// On a report that the server joined to a report of the same problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined to another report'**
+  String get reportGrouped;
+
+  /// Tab with the reports that are still open.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get reportsActive;
+
+  /// Tab with the reports that are resolved or not accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get reportsFinished;
+
+  /// On the list of active reports, when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active report.'**
+  String get reportsNoneActive;
+
+  /// On the list of finished reports, when it is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No report is finished yet.'**
+  String get reportsNoneFinished;
+
+  /// Button that starts a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get actionNewReport;
+
+  /// After the reason why the list could not be read again.
+  ///
+  /// In en, this message translates to:
+  /// **'These reports may have changed since.'**
+  String get reportsMayBeOld;
+
+  /// Title of the page of one report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportTitle;
+
+  /// When the server does not know the report, or it belongs to someone else.
+  ///
+  /// In en, this message translates to:
+  /// **'This report was not found.'**
+  String get reportNotFound;
+
+  /// After the reason why the report could not be read again.
+  ///
+  /// In en, this message translates to:
+  /// **'This report may have changed since.'**
+  String get reportMayBeOld;
+
+  /// Name of the landmark on the page of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark'**
+  String get reportLandmark;
+
+  /// Name of the date on the page of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent on'**
+  String get reportSentOn;
+
+  /// Above the photos that the citizen sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the problem'**
+  String get reportPhotosBefore;
+
+  /// Above the photos that the team took after the work.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the work'**
+  String get reportPhotosAfter;
+
+  /// In place of a photo on the whole screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo cannot be shown.'**
+  String get photoMissing;
+
+  /// Above the steps of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get reportTimeline;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'You sent the report.'**
+  String get eventCreated;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'An operator verified it.'**
+  String get eventVerified;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not accepted.'**
+  String get eventRejected;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'A team was assigned.'**
+  String get eventAssigned;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'The work started.'**
+  String get eventStarted;
+
+  /// A step of a report: the work is done, and an operator checks it.
+  ///
+  /// In en, this message translates to:
+  /// **'The team finished. Its work is being checked.'**
+  String get eventResolved;
+
+  /// The last step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'The problem is solved.'**
+  String get eventClosed;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'It was joined to another report of the same problem.'**
+  String get eventGrouped;
+
+  /// A step that this version of the app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'The report was updated.'**
+  String get eventUnknown;
+
+  /// Why a report was not accepted. The staff writes the reason, in any language.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String eventReason(Object reason);
+
+  /// When the operator sent the team back after the work.
+  ///
+  /// In en, this message translates to:
+  /// **'The work was not finished. The team is working on it again.'**
+  String get reportSentBack;
+
+  /// On the page of a report that the server joined to another one.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.'**
+  String get reportGroupedText;
+
+  /// Button on the receipt that opens the page of the report.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow this report'**
+  String get actionFollowReport;
 }
 
 class _AppLocalizationsDelegate

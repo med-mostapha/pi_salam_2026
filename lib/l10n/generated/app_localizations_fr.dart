@@ -568,4 +568,97 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get locationNotFoundNoMap =>
       'Votre position n\'a pas été trouvée. Allez dehors, puis réessayez.';
+
+  @override
+  String get reportGrouped => 'Regroupé avec un autre signalement';
+
+  @override
+  String get reportsActive => 'En cours';
+
+  @override
+  String get reportsFinished => 'Terminés';
+
+  @override
+  String get reportsNoneActive => 'Vous n\'avez aucun signalement en cours.';
+
+  @override
+  String get reportsNoneFinished =>
+      'Aucun signalement n\'est terminé pour le moment.';
+
+  @override
+  String get actionNewReport => 'Signaler un problème';
+
+  @override
+  String get reportsMayBeOld => 'Ces signalements ont peut-être changé depuis.';
+
+  @override
+  String get reportTitle => 'Signalement';
+
+  @override
+  String get reportNotFound => 'Ce signalement est introuvable.';
+
+  @override
+  String get reportMayBeOld => 'Ce signalement a peut-être changé depuis.';
+
+  @override
+  String get reportLandmark => 'Point de repère';
+
+  @override
+  String get reportSentOn => 'Envoyé le';
+
+  @override
+  String get reportPhotosBefore => 'Photos du problème';
+
+  @override
+  String get reportPhotosAfter => 'Photos des travaux';
+
+  @override
+  String get photoMissing => 'Cette photo ne peut pas s\'afficher.';
+
+  @override
+  String get reportTimeline => 'Suivi';
+
+  @override
+  String get eventCreated => 'Vous avez envoyé le signalement.';
+
+  @override
+  String get eventVerified => 'Un opérateur l\'a vérifié.';
+
+  @override
+  String get eventRejected => 'Il n\'a pas été retenu.';
+
+  @override
+  String get eventAssigned => 'Une équipe a été désignée.';
+
+  @override
+  String get eventStarted => 'Les travaux ont commencé.';
+
+  @override
+  String get eventResolved => 'L\'équipe a terminé. Son travail est contrôlé.';
+
+  @override
+  String get eventClosed => 'Le problème est résolu.';
+
+  @override
+  String get eventGrouped =>
+      'Il a été regroupé avec un autre signalement du même problème.';
+
+  @override
+  String get eventUnknown => 'Le signalement a été mis à jour.';
+
+  @override
+  String eventReason(Object reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String get reportSentBack =>
+      'Les travaux n\'étaient pas terminés. L\'équipe y travaille de nouveau.';
+
+  @override
+  String get reportGroupedText =>
+      'Quelqu\'un d\'autre a signalé le même problème : les deux signalements sont traités ensemble. Le statut et les photos des travaux sont les mêmes pour les deux.';
+
+  @override
+  String get actionFollowReport => 'Suivre ce signalement';
 }

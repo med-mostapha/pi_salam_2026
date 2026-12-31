@@ -737,5 +737,124 @@
   "locationNotFoundNoMap": "Your position was not found. Go outside, then try again.",
   "@locationNotFoundNoMap": {
     "description": "As locationNotFound, when the map is missing."
+  },
+  "reportGrouped": "Joined to another report",
+  "@reportGrouped": {
+    "description": "On a report that the server joined to a report of the same problem."
+  },
+  "reportsActive": "Active",
+  "@reportsActive": {
+    "description": "Tab with the reports that are still open."
+  },
+  "reportsFinished": "Finished",
+  "@reportsFinished": {
+    "description": "Tab with the reports that are resolved or not accepted."
+  },
+  "reportsNoneActive": "You have no active report.",
+  "@reportsNoneActive": {
+    "description": "On the list of active reports, when it is empty."
+  },
+  "reportsNoneFinished": "No report is finished yet.",
+  "@reportsNoneFinished": {
+    "description": "On the list of finished reports, when it is empty."
+  },
+  "actionNewReport": "Report a problem",
+  "@actionNewReport": {
+    "description": "Button that starts a new report."
+  },
+  "reportsMayBeOld": "These reports may have changed since.",
+  "@reportsMayBeOld": {
+    "description": "After the reason why the list could not be read again."
+  },
+  "reportTitle": "Report",
+  "@reportTitle": {
+    "description": "Title of the page of one report."
+  },
+  "reportNotFound": "This report was not found.",
+  "@reportNotFound": {
+    "description": "When the server does not know the report, or it belongs to someone else."
+  },
+  "reportMayBeOld": "This report may have changed since.",
+  "@reportMayBeOld": {
+    "description": "After the reason why the report could not be read again."
+  },
+  "reportLandmark": "Landmark",
+  "@reportLandmark": {
+    "description": "Name of the landmark on the page of a report."
+  },
+  "reportSentOn": "Sent on",
+  "@reportSentOn": {
+    "description": "Name of the date on the page of a report."
+  },
+  "reportPhotosBefore": "Photos of the problem",
+  "@reportPhotosBefore": {
+    "description": "Above the photos that the citizen sent."
+  },
+  "reportPhotosAfter": "Photos of the work",
+  "@reportPhotosAfter": {
+    "description": "Above the photos that the team took after the work."
+  },
+  "photoMissing": "This photo cannot be shown.",
+  "@photoMissing": {
+    "description": "In place of a photo on the whole screen."
+  },
+  "reportTimeline": "What happened",
+  "@reportTimeline": {
+    "description": "Above the steps of a report."
+  },
+  "eventCreated": "You sent the report.",
+  "@eventCreated": {
+    "description": "A step of a report."
+  },
+  "eventVerified": "An operator verified it.",
+  "@eventVerified": {
+    "description": "A step of a report."
+  },
+  "eventRejected": "It was not accepted.",
+  "@eventRejected": {
+    "description": "A step of a report."
+  },
+  "eventAssigned": "A team was assigned.",
+  "@eventAssigned": {
+    "description": "A step of a report."
+  },
+  "eventStarted": "The work started.",
+  "@eventStarted": {
+    "description": "A step of a report."
+  },
+  "eventResolved": "The team finished. Its work is being checked.",
+  "@eventResolved": {
+    "description": "A step of a report: the work is done, and an operator checks it."
+  },
+  "eventClosed": "The problem is solved.",
+  "@eventClosed": {
+    "description": "The last step of a report."
+  },
+  "eventGrouped": "It was joined to another report of the same problem.",
+  "@eventGrouped": {
+    "description": "A step of a report."
+  },
+  "eventUnknown": "The report was updated.",
+  "@eventUnknown": {
+    "description": "A step that this version of the app does not know."
+  },
+  "eventReason": "Reason: {reason}",
+  "@eventReason": {
+    "description": "Why a report was not accepted. The staff writes the reason, in any language.",
+    "reason": {
+      "type": "String"
+    }
+  },
+  "reportSentBack": "The work was not finished. The team is working on it again.",
+  "@reportSentBack": {
+    "description": "When the operator sent the team back after the work."
+  },
+  "reportGroupedText": "Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.",
+  "@reportGroupedText": {
+    "description": "On the page of a report that the server joined to another one."
+  },
+  "actionFollowReport": "Follow this report",
+  "@actionFollowReport": {
+    "description": "Button on the receipt that opens the page of the report."
   }
 }

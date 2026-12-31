@@ -124,6 +124,14 @@ void main() {
       expect(flow().draft.photos, isEmpty);
       expect(fake.files, isEmpty);
     });
+
+    test('a photo leaves nothing behind when the app closes', () async {
+      final photo = controller().takePhoto();
+      container.dispose();
+      await photo;
+
+      expect(fake.files, isEmpty);
+    });
   });
 
   group('a photo taken while the app was closed', () {
@@ -154,6 +162,14 @@ void main() {
 
       expect(await controller().recoverPhoto(), isFalse);
       expect(flow().draft.photos, isEmpty);
+    });
+
+    test('is left alone when the app closes meanwhile', () async {
+      fake.lostPhoto = '/cache/lost.jpg';
+      final recovery = controller().recoverPhoto();
+      container.dispose();
+
+      expect(await recovery, isFalse);
     });
   });
 

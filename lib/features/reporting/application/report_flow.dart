@@ -170,19 +170,21 @@ class ReportFlowController extends Notifier<ReportFlow> {
     final isFull = state.draft.photos.length >= ReportDraft.maxPhotos;
     if (state.isPreparing || (isFull && replaced == null)) return;
     final draft = state.draft.clientRef;
+    // The app can close during a wait, and `ref` is then of no use.
+    final folder = _folder;
     state = state.next(isPreparing: true);
 
     String? photo;
     Exception? failure;
     try {
       final source = await ref.read(photoCameraProvider).take();
-      if (source != null) photo = await _folder.prepare(source);
+      if (source != null) photo = await folder.prepare(source);
     } on CameraFailure catch (error) {
       failure = error;
     } on PhotoFailure catch (error) {
       failure = error;
     }
-    if (!_isStill(draft)) return _folder.delete([?photo]);
+    if (!_isStill(draft)) return folder.delete([?photo]);
     if (photo == null) {
       state = state.next(failure: failure);
       return;
@@ -195,22 +197,24 @@ class ReportFlowController extends Notifier<ReportFlow> {
       photos[place] = photo;
     }
     state = state.next(draft: state.draft.copyWith(photos: photos));
-    if (place >= 0) await _folder.delete([replaced!]);
+    if (place >= 0) await folder.delete([replaced!]);
   }
 
   /// Starts a report with the photo that the last run of the app did not
   /// receive. False when there is none. Call it once, at the start.
   Future<bool> recoverPhoto() async {
+    final folder = _folder;
+    final camera = ref.read(photoCameraProvider);
     // Drafts are not saved, so the photos of the last run are of no use.
-    await _folder.clear();
-    final source = await ref.read(photoCameraProvider).recover();
+    await folder.clear();
+    final source = await camera.recover();
     if (source == null || !ref.mounted) return false;
     final isCitizen = switch (ref.read(sessionProvider)) {
       SignedIn(:final user) => user.role == UserRole.citizen,
       SignedOut() => false,
     };
     if (!isCitizen || !state.draft.isEmpty || state.isPreparing) {
-      await _folder.delete([source]);
+      await folder.delete([source]);
       return false;
     }
 
@@ -218,12 +222,12 @@ class ReportFlowController extends Notifier<ReportFlow> {
     state = state.next(isPreparing: true);
     String? photo;
     try {
-      photo = await _folder.prepare(source);
+      photo = await folder.prepare(source);
     } on PhotoFailure {
       // The user has to take it again.
     }
     if (!_isStill(draft)) {
-      await _folder.delete([?photo]);
+      await folder.delete([?photo]);
       return false;
     }
     state = state.next(draft: state.draft.copyWith(photos: [?photo]));

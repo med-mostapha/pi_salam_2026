@@ -563,4 +563,96 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get locationNotFoundNoMap =>
       'Your position was not found. Go outside, then try again.';
+
+  @override
+  String get reportGrouped => 'Joined to another report';
+
+  @override
+  String get reportsActive => 'Active';
+
+  @override
+  String get reportsFinished => 'Finished';
+
+  @override
+  String get reportsNoneActive => 'You have no active report.';
+
+  @override
+  String get reportsNoneFinished => 'No report is finished yet.';
+
+  @override
+  String get actionNewReport => 'Report a problem';
+
+  @override
+  String get reportsMayBeOld => 'These reports may have changed since.';
+
+  @override
+  String get reportTitle => 'Report';
+
+  @override
+  String get reportNotFound => 'This report was not found.';
+
+  @override
+  String get reportMayBeOld => 'This report may have changed since.';
+
+  @override
+  String get reportLandmark => 'Landmark';
+
+  @override
+  String get reportSentOn => 'Sent on';
+
+  @override
+  String get reportPhotosBefore => 'Photos of the problem';
+
+  @override
+  String get reportPhotosAfter => 'Photos of the work';
+
+  @override
+  String get photoMissing => 'This photo cannot be shown.';
+
+  @override
+  String get reportTimeline => 'What happened';
+
+  @override
+  String get eventCreated => 'You sent the report.';
+
+  @override
+  String get eventVerified => 'An operator verified it.';
+
+  @override
+  String get eventRejected => 'It was not accepted.';
+
+  @override
+  String get eventAssigned => 'A team was assigned.';
+
+  @override
+  String get eventStarted => 'The work started.';
+
+  @override
+  String get eventResolved => 'The team finished. Its work is being checked.';
+
+  @override
+  String get eventClosed => 'The problem is solved.';
+
+  @override
+  String get eventGrouped =>
+      'It was joined to another report of the same problem.';
+
+  @override
+  String get eventUnknown => 'The report was updated.';
+
+  @override
+  String eventReason(Object reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get reportSentBack =>
+      'The work was not finished. The team is working on it again.';
+
+  @override
+  String get reportGroupedText =>
+      'Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.';
+
+  @override
+  String get actionFollowReport => 'Follow this report';
 }
