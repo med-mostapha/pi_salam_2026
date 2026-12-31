@@ -13,6 +13,7 @@ import 'support/phone_view.dart';
 void main() {
   const pages = {
     AppRoutes.welcome: 640.0,
+    AppRoutes.phone: 640.0,
     AppRoutes.home: 640.0,
     AppRoutes.map: 640.0,
     AppRoutes.reports: 640.0,

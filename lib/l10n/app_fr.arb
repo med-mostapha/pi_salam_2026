@@ -48,5 +48,12 @@
   "galleryFields": "Champs",
   "galleryStatuses": "Statuts",
   "galleryStates": "États des pages",
-  "welcomeText": "Signalez un danger sur la route avec une photo, puis suivez ce qui est fait."
+  "welcomeText": "Signalez un danger sur la route avec une photo, puis suivez ce qui est fait.",
+  "phoneTitle": "Votre numéro de téléphone",
+  "phoneText": "Nous vous enverrons un code par SMS.",
+  "fieldPhone": "Numéro de téléphone",
+  "actionSendCode": "Envoyer le code",
+  "errorPhone": "Saisissez les 8 chiffres d'un numéro mauritanien.",
+  "errorTooManyRequests": "Trop de tentatives. Réessayez plus tard.",
+  "waitBeforeCode": "Attendez {time} avant de demander un code."
 }

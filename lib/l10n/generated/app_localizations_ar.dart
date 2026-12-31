@@ -161,4 +161,28 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get welcomeText =>
       'أبلغ عن خطر على الطريق بصورة، ثم تابع ما يتم بشأنه.';
+
+  @override
+  String get phoneTitle => 'رقم هاتفك';
+
+  @override
+  String get phoneText => 'سنرسل إليك رمزًا برسالة نصية.';
+
+  @override
+  String get fieldPhone => 'رقم الهاتف';
+
+  @override
+  String get actionSendCode => 'إرسال الرمز';
+
+  @override
+  String get errorPhone => 'أدخل الأرقام الثمانية لرقم موريتاني.';
+
+  @override
+  String get errorTooManyRequests =>
+      'محاولات كثيرة. يُرجى إعادة المحاولة لاحقًا.';
+
+  @override
+  String waitBeforeCode(String time) {
+    return 'انتظر $time قبل طلب رمز.';
+  }
 }

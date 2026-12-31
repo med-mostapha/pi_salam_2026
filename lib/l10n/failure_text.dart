@@ -7,6 +7,7 @@ extension FailureText on AppLocalizations {
     NetworkFailure() => errorNetwork,
     TimeoutFailure() => errorTimeout,
     ServerFailure() => errorServer,
+    TooManyRequestsFailure() => errorTooManyRequests,
     _ => errorUnexpected,
   };
 }

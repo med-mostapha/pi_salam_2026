@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/placeholder_page.dart';
 import 'package:salam/app/tabs_screen.dart';
 import 'package:salam/design/gallery/gallery_screen.dart';
+import 'package:salam/features/auth/presentation/phone_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -19,6 +20,8 @@ abstract final class AppRoutes {
 
   /// Signed out.
   static const welcome = '/welcome';
+  static const phone = '/welcome/phone';
+  static const code = '/welcome/phone/code';
 
   /// Debug builds only.
   static const serverCheck = '/server-check';
@@ -60,7 +63,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.welcome,
-        builder: (context, state) => WelcomeScreen(onContinue: () {}),
+        builder: (context, state) =>
+            WelcomeScreen(onContinue: () => context.go(AppRoutes.phone)),
+        routes: [
+          GoRoute(
+            path: 'phone',
+            builder: (context, state) =>
+                PhoneScreen(onCodeSent: () => context.go(AppRoutes.code)),
+            routes: [
+              GoRoute(
+                path: 'code',
+                builder: (context, state) => PlaceholderPage(
+                  title: AppLocalizations.of(context).comingSoon,
+                  icon: Icons.sms_outlined,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.newReport,

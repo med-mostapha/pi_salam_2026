@@ -1,0 +1,44 @@
+import 'dart:async';
+
+import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/features/auth/data/auth_repository.dart';
+import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/l10n/language.dart';
+
+import 'auth_data.dart';
+
+/// A server that answers at once, or fails as told.
+class FakeAuthRepository implements AuthRepository {
+  /// What was asked, in order.
+  final calls = <String>[];
+
+  /// The answer to the next calls. None means success.
+  ApiFailure? failure;
+
+  /// Holds the answers back until it completes.
+  Completer<void>? pause;
+
+  var session = Session.fromJson(sessionJson());
+
+  Future<void> _answer(String call) async {
+    calls.add(call);
+    await pause?.future;
+    if (failure != null) throw failure!;
+  }
+
+  @override
+  Future<void> requestCode({
+    required String phone,
+    required AppLanguage language,
+  }) => _answer('request $phone ${language.name}');
+
+  @override
+  Future<Session> verifyCode({
+    required String phone,
+    required String code,
+    required AppLanguage language,
+  }) async {
+    await _answer('verify $phone $code ${language.name}');
+    return session;
+  }
+}

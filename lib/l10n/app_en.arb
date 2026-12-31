@@ -200,5 +200,38 @@
   "welcomeText": "Report a danger on the road with a photo, then follow what is done about it.",
   "@welcomeText": {
     "description": "First page: what the app is for"
+  },
+  "phoneTitle": "Your phone number",
+  "@phoneTitle": {
+    "description": "Title of the page that asks for the phone number"
+  },
+  "phoneText": "We will send you a code by SMS.",
+  "@phoneText": {
+    "description": "What happens with the phone number"
+  },
+  "fieldPhone": "Phone number",
+  "@fieldPhone": {
+    "description": "Label of the phone number field"
+  },
+  "actionSendCode": "Send the code",
+  "@actionSendCode": {
+    "description": "Button that asks for an SMS code"
+  },
+  "errorPhone": "Enter the 8 digits of a Mauritanian number.",
+  "@errorPhone": {
+    "description": "The phone number is not valid"
+  },
+  "errorTooManyRequests": "Too many attempts. Try again later.",
+  "@errorTooManyRequests": {
+    "description": "The server asks to slow down, without saying for how long"
+  },
+  "waitBeforeCode": "Wait {time} before you ask for a code.",
+  "@waitBeforeCode": {
+    "description": "The server refuses to send a code yet. The time counts down, such as 0:42",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

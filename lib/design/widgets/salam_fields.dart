@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_radius.dart';
@@ -14,6 +15,14 @@ class SalamTextField extends StatelessWidget {
     this.onChanged,
     this.keyboardType,
     this.maxLines = 1,
+    this.isNumber = false,
+    this.prefix,
+    this.formatters,
+    this.autofillHint,
+    this.onSubmitted,
+    this.readOnly = false,
+    this.autofocus = false,
+    this.focusNode,
     super.key,
   });
 
@@ -27,18 +36,72 @@ class SalamTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final int maxLines;
 
+  /// Keeps the content from left to right, as numbers are in Arabic too.
+  final bool isNumber;
+
+  /// Stays in front of the text, such as a country code.
+  final String? prefix;
+  final List<TextInputFormatter>? formatters;
+
+  /// One of [AutofillHints].
+  final String? autofillHint;
+
+  /// The button of the keyboard. The keyboard stays open.
+  final VoidCallback? onSubmitted;
+  final bool readOnly;
+  final bool autofocus;
+  final FocusNode? focusNode;
+
   @override
-  Widget build(BuildContext context) => _Labelled(
-    label: label,
-    child: Semantics(
+  Widget build(BuildContext context) {
+    final direction = Directionality.of(context);
+    final errorLine = _errorLine(error);
+
+    return _Labelled(
       label: label,
-      child: TextField(
-        controller: controller,
-        onChanged: onChanged,
-        keyboardType: keyboardType,
-        maxLines: maxLines,
-        decoration: InputDecoration(hintText: hint, error: _errorLine(error)),
+      child: Semantics(
+        label: label,
+        child: Directionality(
+          textDirection: isNumber ? TextDirection.ltr : direction,
+          child: TextField(
+            controller: controller,
+            focusNode: focusNode,
+            autofocus: autofocus,
+            readOnly: readOnly,
+            onChanged: onChanged,
+            onEditingComplete: onSubmitted,
+            keyboardType: keyboardType,
+            inputFormatters: formatters,
+            autofillHints: autofillHint == null ? null : [autofillHint!],
+            maxLines: maxLines,
+            decoration: InputDecoration(
+              hintText: hint,
+              prefixIcon: prefix == null ? null : _Prefix(prefix!),
+              error: errorLine == null
+                  ? null
+                  : Directionality(textDirection: direction, child: errorLine),
+            ),
+          ),
+        ),
       ),
+    );
+  }
+}
+
+class _Prefix extends StatelessWidget {
+  const _Prefix(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(
+      start: AppSpacing.space16,
+      end: AppSpacing.space8,
+    ),
+    child: Center(
+      widthFactor: 1,
+      child: Text(text, style: Theme.of(context).textTheme.body),
     ),
   );
 }

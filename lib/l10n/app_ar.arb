@@ -48,5 +48,12 @@
   "galleryFields": "الحقول",
   "galleryStatuses": "الحالات",
   "galleryStates": "حالات الصفحات",
-  "welcomeText": "أبلغ عن خطر على الطريق بصورة، ثم تابع ما يتم بشأنه."
+  "welcomeText": "أبلغ عن خطر على الطريق بصورة، ثم تابع ما يتم بشأنه.",
+  "phoneTitle": "رقم هاتفك",
+  "phoneText": "سنرسل إليك رمزًا برسالة نصية.",
+  "fieldPhone": "رقم الهاتف",
+  "actionSendCode": "إرسال الرمز",
+  "errorPhone": "أدخل الأرقام الثمانية لرقم موريتاني.",
+  "errorTooManyRequests": "محاولات كثيرة. يُرجى إعادة المحاولة لاحقًا.",
+  "waitBeforeCode": "انتظر {time} قبل طلب رمز."
 }

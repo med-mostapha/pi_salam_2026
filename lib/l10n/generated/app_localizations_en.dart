@@ -160,4 +160,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get welcomeText =>
       'Report a danger on the road with a photo, then follow what is done about it.';
+
+  @override
+  String get phoneTitle => 'Your phone number';
+
+  @override
+  String get phoneText => 'We will send you a code by SMS.';
+
+  @override
+  String get fieldPhone => 'Phone number';
+
+  @override
+  String get actionSendCode => 'Send the code';
+
+  @override
+  String get errorPhone => 'Enter the 8 digits of a Mauritanian number.';
+
+  @override
+  String get errorTooManyRequests => 'Too many attempts. Try again later.';
+
+  @override
+  String waitBeforeCode(String time) {
+    return 'Wait $time before you ask for a code.';
+  }
 }

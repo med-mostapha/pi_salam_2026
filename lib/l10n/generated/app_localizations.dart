@@ -393,6 +393,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report a danger on the road with a photo, then follow what is done about it.'**
   String get welcomeText;
+
+  /// Title of the page that asks for the phone number
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number'**
+  String get phoneTitle;
+
+  /// What happens with the phone number
+  ///
+  /// In en, this message translates to:
+  /// **'We will send you a code by SMS.'**
+  String get phoneText;
+
+  /// Label of the phone number field
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get fieldPhone;
+
+  /// Button that asks for an SMS code
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code'**
+  String get actionSendCode;
+
+  /// The phone number is not valid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 8 digits of a Mauritanian number.'**
+  String get errorPhone;
+
+  /// The server asks to slow down, without saying for how long
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get errorTooManyRequests;
+
+  /// The server refuses to send a code yet. The time counts down, such as 0:42
+  ///
+  /// In en, this message translates to:
+  /// **'Wait {time} before you ask for a code.'**
+  String waitBeforeCode(String time);
 }
 
 class _AppLocalizationsDelegate
