@@ -648,4 +648,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportSentBack =>
       'The work was not finished. The team is working on it again.';
+
+  @override
+  String get reportGroupedText =>
+      'Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.';
 }

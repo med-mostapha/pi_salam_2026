@@ -644,4 +644,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportSentBack => 'لم يكتمل العمل، والفريق يعمل عليه من جديد.';
+
+  @override
+  String get reportGroupedText =>
+      'أبلغ شخص آخر عن المشكلة نفسها، لذلك يُعالَج البلاغان معًا. الحالة وصور الأشغال هي نفسها للبلاغين.';
 }

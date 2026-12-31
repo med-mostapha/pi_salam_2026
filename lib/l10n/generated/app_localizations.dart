@@ -1233,6 +1233,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The work was not finished. The team is working on it again.'**
   String get reportSentBack;
+
+  /// On the page of a report that the server joined to another one.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.'**
+  String get reportGroupedText;
 }
 
 class _AppLocalizationsDelegate

@@ -848,5 +848,9 @@
   "reportSentBack": "The work was not finished. The team is working on it again.",
   "@reportSentBack": {
     "description": "When the operator sent the team back after the work."
+  },
+  "reportGroupedText": "Someone else reported the same problem, so both reports are handled together. The status and the photos of the work are the same for both.",
+  "@reportGroupedText": {
+    "description": "On the page of a report that the server joined to another one."
   }
 }

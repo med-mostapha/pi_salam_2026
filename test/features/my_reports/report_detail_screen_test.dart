@@ -126,6 +126,26 @@ void main() {
     expect(find.textContaining('working on it again'), findsNothing);
   });
 
+  testWidgets('explains a grouped report, without a wrong number', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      fixture: 'grouped',
+      changes: {'confirmation_count': 777},
+    );
+
+    expect(fake.detail!.report.confirmationCount, 777);
+    expect(find.textContaining('handled together'), findsOneWidget);
+    expect(find.textContaining('777'), findsNothing);
+    // The note of this step is the reference of someone else's report.
+    final step = fake.detail!.timeline.firstWhere(
+      (event) => event.type == ReportEventType.grouped,
+    );
+    expect(step.note, isNotEmpty);
+    expect(find.textContaining(step.note), findsNothing);
+  });
+
   testWidgets('leaves out what the user did not give', (tester) async {
     await open(
       tester,

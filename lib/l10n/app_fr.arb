@@ -188,5 +188,6 @@
   "eventGrouped": "Il a été regroupé avec un autre signalement du même problème.",
   "eventUnknown": "Le signalement a été mis à jour.",
   "eventReason": "Motif : {reason}",
-  "reportSentBack": "Les travaux n'étaient pas terminés. L'équipe y travaille de nouveau."
+  "reportSentBack": "Les travaux n'étaient pas terminés. L'équipe y travaille de nouveau.",
+  "reportGroupedText": "Quelqu'un d'autre a signalé le même problème : les deux signalements sont traités ensemble. Le statut et les photos des travaux sont les mêmes pour les deux."
 }

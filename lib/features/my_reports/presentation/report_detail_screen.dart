@@ -113,6 +113,9 @@ class _Detail extends StatelessWidget {
               StatusBadge(report.status),
             ],
           ),
+          // The server counts only the confirmations of this report, not those of
+          // the main one. The number would be wrong, so it is not shown.
+          if (report.isGrouped) Notice.info(l10n.reportGroupedText),
           if (detail.isSentBack) Notice.info(l10n.reportSentBack),
           if (detail.after.isNotEmpty)
             _Photos(title: l10n.reportPhotosAfter, photos: detail.after),
