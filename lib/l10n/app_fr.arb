@@ -78,7 +78,7 @@
   "actionOtherNumber": "Utiliser un autre numéro",
   "profileNoName": "Ajouter votre nom",
   "actionSignOut": "Se déconnecter",
-  "signOutTitle": "Se déconnecter ?",
+  "signOutTitle": "Quitter ce compte ?",
   "signOutText": "Pour vous reconnecter, il vous faudra un nouveau code par SMS.",
   "actionCancel": "Annuler"
 }

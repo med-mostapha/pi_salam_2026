@@ -31,7 +31,7 @@ void main() {
   test('shows a number in groups, from left to right', () {
     expect(
       displayPhone('+22222111222'),
-      '\u2066+222\u00A022\u00A011\u00A012\u00A022\u2069',
+      '\u2066+222 22\u00A011\u00A012\u00A022\u2069',
     );
     expect(displayPhone('+33612345678'), '\u2066+33612345678\u2069');
   });

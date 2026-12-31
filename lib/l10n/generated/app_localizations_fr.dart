@@ -263,7 +263,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionSignOut => 'Se déconnecter';
 
   @override
-  String get signOutTitle => 'Se déconnecter ?';
+  String get signOutTitle => 'Quitter ce compte ?';
 
   @override
   String get signOutText =>

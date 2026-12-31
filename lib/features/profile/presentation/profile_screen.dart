@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/utils/phone.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
-import 'package:salam/design/widgets/confirm_dialog.dart';
+import 'package:salam/design/widgets/confirm_sheet.dart';
 import 'package:salam/design/widgets/language_choice.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/features/auth/application/session_controller.dart';

@@ -31,14 +31,12 @@ String? toServerPhone(String text) {
 
 /// The number in groups, such as `+222 22 11 12 22`.
 ///
-/// Invisible marks keep it from left to right inside an Arabic sentence.
+/// Invisible marks keep it from left to right inside an Arabic sentence. A new
+/// line can only start after the country code.
 String displayPhone(String phone) {
   final number = nationalNumber(phone);
   final text = number.length == phoneLength
-      ? [
-          countryCode,
-          for (var i = 0; i < phoneLength; i += 2) number.substring(i, i + 2),
-        ].join('\u00A0')
+      ? '$countryCode ${[for (var i = 0; i < phoneLength; i += 2) number.substring(i, i + 2)].join('\u00A0')}'
       : phone;
   return '\u2066$text\u2069';
 }

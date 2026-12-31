@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +18,7 @@ import '../../support/auth_data.dart';
 import '../../support/fake_auth_repository.dart';
 import '../../support/local_server.dart';
 import '../../support/open_page.dart';
+import '../../support/phone_view.dart';
 
 void main() {
   late FakeAuthRepository server;
@@ -50,7 +53,7 @@ void main() {
 
       expect(find.text(title), findsOneWidget);
       expect(
-        find.text('\u2066+222\u00A022\u00A011\u00A012\u00A022\u2069'),
+        find.text('\u2066+222 22\u00A011\u00A012\u00A022\u2069'),
         findsOneWidget,
       );
       expect(find.text(signOut), findsOneWidget);
@@ -111,5 +114,35 @@ void main() {
     expect(server.calls, ['sign out']);
     expect(find.text('Continue'), findsOneWidget);
     expect(find.byType(BottomBar), findsNothing);
+  });
+
+  testWidgets('no word is cut in the question, on a small phone', (
+    tester,
+  ) async {
+    // The letters of the test font are much wider than the real ones.
+    final font = FontLoader('Arimo')
+      ..addFont(rootBundle.load('assets/fonts/Arimo-Regular.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Arimo-Bold.ttf'));
+    await tester.runAsync(font.load);
+    usePhoneView(tester, const Size(320, 640), textScale: 2);
+    await open(tester, language: 'fr');
+    await scrollToEnd(tester);
+    await tester.tap(find.text('Se déconnecter'));
+    await tester.pumpAndSettle();
+
+    final sheet = find.byType(BottomSheet);
+    for (final element
+        in find.descendant(of: sheet, matching: find.byType(Text)).evaluate()) {
+      final text = find.descendant(
+        of: find.byElementPredicate((other) => other == element),
+        matching: find.byType(RichText),
+      );
+      final paragraph = tester.renderObject<RenderParagraph>(text);
+      expect(
+        paragraph.getMinIntrinsicWidth(double.infinity),
+        lessThanOrEqualTo(paragraph.constraints.maxWidth),
+        reason: '${element.widget}',
+      );
+    }
   });
 }

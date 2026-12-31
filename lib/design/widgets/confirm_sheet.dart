@@ -5,6 +5,9 @@ import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// Asks before an action that cannot be undone. Gives true to go on.
+///
+/// A sheet and not a dialog: with large text, a dialog is too narrow for the
+/// long words of French.
 Future<bool> confirm(
   BuildContext context, {
   required String title,
@@ -12,14 +15,22 @@ Future<bool> confirm(
   required String action,
   required IconData icon,
 }) async {
-  final isConfirmed = await showDialog<bool>(
+  final isConfirmed = await showModalBottomSheet<bool>(
     context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
     builder: (context) {
       final styles = Theme.of(context).textTheme;
 
-      return Dialog(
+      return SafeArea(
+        top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.space24),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.space16,
+            0,
+            AppSpacing.space16,
+            AppSpacing.space24,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.space12,
