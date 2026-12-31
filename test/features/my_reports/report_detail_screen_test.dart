@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/design/widgets/place_map.dart';
 import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
@@ -63,6 +64,15 @@ void main() {
     expect(find.text('Near the market'), findsOneWidget);
     expect(find.text(fake.detail!.report.reference), findsOneWidget);
     expect(find.text('People are in danger'), findsNothing);
+  });
+
+  testWidgets('shows the place on a map', (tester) async {
+    await open(tester, fixture: 'verified');
+
+    expect(
+      tester.widget<PlaceMap>(find.byType(PlaceMap)).place,
+      fake.detail!.report.point,
+    );
   });
 
   testWidgets('leaves out what the user did not give', (tester) async {

@@ -8,6 +8,7 @@ import 'package:salam/design/tokens/app_typography.dart';
 import 'package:salam/design/widgets/category_icon.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/photo_viewer.dart';
+import 'package:salam/design/widgets/place_map.dart';
 import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/design/widgets/status_badge.dart';
@@ -116,6 +117,7 @@ class _Detail extends StatelessWidget {
           if (detail.before.isNotEmpty)
             _Photos(title: l10n.reportPhotosBefore, photos: detail.before),
           Text(report.description),
+          PlaceMap(report.point, label: l10n.submitMap),
           if (report.landmark.isNotEmpty)
             _Fact(name: l10n.reportLandmark, value: report.landmark),
           if (report.peopleInDanger)
