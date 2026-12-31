@@ -856,5 +856,106 @@
   "actionFollowReport": "Follow this report",
   "@actionFollowReport": {
     "description": "Button on the receipt that opens the page of the report."
+  },
+  "homeNearby": "Reported near you",
+  "@homeNearby": {
+    "description": "Above the reports nearby on the first page."
+  },
+  "homeLocationOff": "The location of your phone is turned off. Turn it on to see the reports near you.",
+  "@homeLocationOff": {
+    "description": "On the first page, in place of the reports nearby."
+  },
+  "homeLocationRefused": "Allow the app to see your position to show the reports near you.",
+  "@homeLocationRefused": {
+    "description": "On the first page, when the permission is missing."
+  },
+  "homeLocationNotFound": "Your position was not found. Try again outside.",
+  "@homeLocationNotFound": {
+    "description": "On the first page, when the phone gives no position."
+  },
+  "nearbyNone": "No open report within 5 km.",
+  "@nearbyNone": {
+    "description": "When there is no report around the user."
+  },
+  "nearbyFull": "Only the {count} nearest reports are shown.",
+  "@nearbyFull": {
+    "description": "When the server has more reports than it gives at once.",
+    "count": {
+      "type": "int"
+    }
+  },
+  "homeLatest": "Your latest report",
+  "@homeLatest": {
+    "description": "Above the newest report of the user on the first page."
+  },
+  "mapReportsLabel": "Map of the open reports",
+  "@mapReportsLabel": {
+    "description": "Read aloud for the map of the Map tab."
+  },
+  "mapSearching": "Looking for reports…",
+  "@mapSearching": {
+    "description": "Below the map, during a search."
+  },
+  "mapCount": "{count, plural, =0{No open report here.} one{1 open report here} other{{count} open reports here}}",
+  "@mapCount": {
+    "description": "Below the map: how many reports it shows.",
+    "count": {
+      "type": "int"
+    }
+  },
+  "actionSearchArea": "Search this area",
+  "@actionSearchArea": {
+    "description": "Button on the map, after the user moved it."
+  },
+  "mapFull": "Only the {count} nearest to the middle are shown. Zoom in to see the others.",
+  "@mapFull": {
+    "description": "Below the map, when the server has more reports than it gives at once.",
+    "count": {
+      "type": "int"
+    }
+  },
+  "mapTooWide": "Only the reports within 5 km of the middle are shown.",
+  "@mapTooWide": {
+    "description": "Below the map, when it shows more than the server can search."
+  },
+  "filterStatus": "Status",
+  "@filterStatus": {
+    "description": "Name of a filter on the map."
+  },
+  "filterAll": "All",
+  "@filterAll": {
+    "description": "First choice of a filter: no filter."
+  },
+  "actionConfirm": "I see it too",
+  "@actionConfirm": {
+    "description": "Button that confirms a report of someone else."
+  },
+  "confirmText": "Do you see the same problem? Confirming shows how important it is. You will not receive news of this report.",
+  "@confirmText": {
+    "description": "Above the button that confirms a report of someone else."
+  },
+  "errorConfirm": "This report has changed, so it can no longer be confirmed.",
+  "@errorConfirm": {
+    "description": "When the report was closed or joined to another one meanwhile."
+  },
+  "mapLocationOff": "The location of your phone is turned off, so the map shows Nouakchott. Turn it on, or move the map.",
+  "@mapLocationOff": {
+    "description": "Below the map of the Map tab."
+  },
+  "mapLocationRefused": "The app may not see your position, so the map shows Nouakchott. Allow it, or move the map.",
+  "@mapLocationRefused": {
+    "description": "Below the map of the Map tab, when the permission is missing."
+  },
+  "mapLocationNotFound": "Your position was not found. Try again outside, or move the map.",
+  "@mapLocationNotFound": {
+    "description": "Below the map of the Map tab, when the phone gives no position."
+  },
+  "actionShowList": "Show as a list",
+  "@actionShowList": {
+    "description": "Button of the Map tab."
+  },
+  "actionShowMap": "Show the map",
+  "@actionShowMap": {
+    "description": "Button of the Map tab, above the list."
   }
 }

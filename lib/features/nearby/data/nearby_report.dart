@@ -70,4 +70,19 @@ class NearbyReport {
   /// Also true when a report of this user was joined to this one.
   final bool isConfirmedByMe;
   final DateTime createdAt;
+
+  NearbyReport withConfirmations(int count, {required bool isConfirmedByMe}) =>
+      NearbyReport(
+        id: id,
+        category: category,
+        description: description,
+        point: point,
+        distance: distance,
+        status: status,
+        confirmationCount: count,
+        cover: cover,
+        isMine: isMine,
+        isConfirmedByMe: isConfirmedByMe,
+        createdAt: createdAt,
+      );
 }

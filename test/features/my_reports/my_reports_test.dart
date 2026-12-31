@@ -7,7 +7,6 @@ import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/my_reports/application/my_reports.dart';
 import 'package:salam/features/my_reports/application/report_detail.dart';
-import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 
 import '../../support/auth_data.dart';
 import '../../support/fake_my_reports.dart';
@@ -27,8 +26,8 @@ void main() {
     container = ProviderContainer(
       retry: (_, _) => null,
       overrides: [
-        ...FakeReporting().overrides,
-        myReportsRepositoryProvider.overrideWithValue(fake),
+        ...(FakeReporting()..myReports = fake).overrides,
+
         sessionProvider.overrideWithBuild(
           (ref, _) => SignedIn(savedSession().user),
         ),

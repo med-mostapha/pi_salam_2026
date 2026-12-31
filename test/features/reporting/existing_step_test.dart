@@ -64,7 +64,7 @@ void main() {
     await open(tester);
 
     expect(find.text('Is it already reported?'), findsOneWidget);
-    expect(find.text('A deep hole'), findsNWidgets(2));
+    expect(find.textContaining('A deep hole'), findsNWidgets(2));
     expect(find.text('Confirmed by 2 people'), findsOneWidget);
     expect(find.textContaining('12 m away'), findsNWidgets(2));
     expect(find.textContaining('once it has been verified'), findsOneWidget);

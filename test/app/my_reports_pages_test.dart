@@ -4,7 +4,6 @@ import 'package:salam/app/bottom_bar.dart';
 import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
-import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
 import 'package:salam/features/reporting/data/report_repository.dart';
@@ -35,8 +34,8 @@ void main() {
         savedLanguage: AppLanguage.en,
         savedSession: savedSession(),
         overrides: [
-          ...FakeReporting().overrides,
-          myReportsRepositoryProvider.overrideWithValue(fake),
+          ...(FakeReporting()..myReports = fake).overrides,
+
           if (flow != null)
             reportFlowProvider.overrideWithBuild((ref, _) => flow),
         ],

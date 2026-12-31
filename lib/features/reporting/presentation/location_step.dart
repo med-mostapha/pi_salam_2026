@@ -4,7 +4,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
@@ -27,10 +26,6 @@ class LocationStep extends ConsumerStatefulWidget {
 }
 
 class _LocationStepState extends ConsumerState<LocationStep> {
-  /// Nouakchott, where the map opens without a position.
-  static const _city = LatLng(18.0866, -15.975);
-  static const _cityZoom = 13.0;
-
   /// In metres. Above it, the phone may show another street.
   static const _goodAccuracy = 50;
 
@@ -139,8 +134,10 @@ class _LocationStepState extends ConsumerState<LocationStep> {
                 children: [
                   SalamMap(
                     controller: _map,
-                    center: position?.point ?? _city,
-                    zoom: position == null ? _cityZoom : SalamMap.closeZoom,
+                    center: position?.point ?? SalamMap.city,
+                    zoom: position == null
+                        ? SalamMap.cityZoom
+                        : SalamMap.closeZoom,
                     onMoved: _onMoved,
                     onStatus: (status) => setState(() => _mapStatus = status),
                   ),
@@ -149,15 +146,8 @@ class _LocationStepState extends ConsumerState<LocationStep> {
                       alignment: AlignmentDirectional.bottomEnd,
                       child: Padding(
                         padding: const EdgeInsets.all(AppSpacing.space12),
-                        child: IconButton.filled(
+                        child: MyPositionButton(
                           onPressed: _isSearching ? null : _locate,
-                          tooltip: l10n.actionMyPosition,
-                          style: IconButton.styleFrom(
-                            backgroundColor: AppColors.asphalt,
-                            foregroundColor: AppColors.lime,
-                            disabledBackgroundColor: AppColors.disabledFill,
-                          ),
-                          icon: const Icon(Icons.my_location),
                         ),
                       ),
                     ),

@@ -651,4 +651,96 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionFollowReport => 'متابعة هذا البلاغ';
+
+  @override
+  String get homeNearby => 'بلاغات قريبة منك';
+
+  @override
+  String get homeLocationOff =>
+      'خدمة الموقع في هاتفك متوقفة. فعّلها لرؤية البلاغات القريبة منك.';
+
+  @override
+  String get homeLocationRefused =>
+      'اسمح للتطبيق بمعرفة موقعك لرؤية البلاغات القريبة منك.';
+
+  @override
+  String get homeLocationNotFound =>
+      'تعذّر تحديد موقعك. حاول مجددًا في الخارج.';
+
+  @override
+  String get nearbyNone => 'لا توجد بلاغات مفتوحة ضمن 5 كم.';
+
+  @override
+  String nearbyFull(Object count) {
+    return 'تظهر أقرب $count بلاغًا فقط.';
+  }
+
+  @override
+  String get homeLatest => 'آخر بلاغ لك';
+
+  @override
+  String get mapReportsLabel => 'خريطة البلاغات المفتوحة';
+
+  @override
+  String get mapSearching => 'جارٍ البحث عن البلاغات…';
+
+  @override
+  String mapCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بلاغ مفتوح هنا',
+      many: '$count بلاغًا مفتوحًا هنا',
+      few: '$count بلاغات مفتوحة هنا',
+      two: 'بلاغان مفتوحان هنا',
+      one: 'بلاغ مفتوح واحد هنا',
+      zero: 'لا توجد بلاغات مفتوحة هنا.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionSearchArea => 'البحث هنا';
+
+  @override
+  String mapFull(Object count) {
+    return 'تظهر فقط أقرب $count إلى وسط الخريطة. قرّب الخريطة لرؤية البقية.';
+  }
+
+  @override
+  String get mapTooWide => 'تظهر فقط البلاغات ضمن 5 كم من وسط الخريطة.';
+
+  @override
+  String get filterStatus => 'الحالة';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get actionConfirm => 'أراه أنا أيضًا';
+
+  @override
+  String get confirmText =>
+      'هل ترى المشكلة نفسها؟ تأكيدك يبيّن مدى أهميتها. لن تصلك أخبار عن هذا البلاغ.';
+
+  @override
+  String get errorConfirm => 'تغيّر هذا البلاغ، ولم يعد من الممكن تأكيده.';
+
+  @override
+  String get mapLocationOff =>
+      'خدمة الموقع في هاتفك متوقفة، لذلك تعرض الخريطة نواكشوط. فعّلها، أو حرّك الخريطة.';
+
+  @override
+  String get mapLocationRefused =>
+      'لا يمكن للتطبيق معرفة موقعك، لذلك تعرض الخريطة نواكشوط. اسمح له بذلك، أو حرّك الخريطة.';
+
+  @override
+  String get mapLocationNotFound =>
+      'تعذّر تحديد موقعك. حاول مجددًا في الخارج، أو حرّك الخريطة.';
+
+  @override
+  String get actionShowList => 'عرض كقائمة';
+
+  @override
+  String get actionShowMap => 'عرض الخريطة';
 }

@@ -1245,6 +1245,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow this report'**
   String get actionFollowReport;
+
+  /// Above the reports nearby on the first page.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported near you'**
+  String get homeNearby;
+
+  /// On the first page, in place of the reports nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'The location of your phone is turned off. Turn it on to see the reports near you.'**
+  String get homeLocationOff;
+
+  /// On the first page, when the permission is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the app to see your position to show the reports near you.'**
+  String get homeLocationRefused;
+
+  /// On the first page, when the phone gives no position.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Try again outside.'**
+  String get homeLocationNotFound;
+
+  /// When there is no report around the user.
+  ///
+  /// In en, this message translates to:
+  /// **'No open report within 5 km.'**
+  String get nearbyNone;
+
+  /// When the server has more reports than it gives at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the {count} nearest reports are shown.'**
+  String nearbyFull(Object count);
+
+  /// Above the newest report of the user on the first page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest report'**
+  String get homeLatest;
+
+  /// Read aloud for the map of the Map tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of the open reports'**
+  String get mapReportsLabel;
+
+  /// Below the map, during a search.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for reports…'**
+  String get mapSearching;
+
+  /// Below the map: how many reports it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No open report here.} one{1 open report here} other{{count} open reports here}}'**
+  String mapCount(num count);
+
+  /// Button on the map, after the user moved it.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this area'**
+  String get actionSearchArea;
+
+  /// Below the map, when the server has more reports than it gives at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the {count} nearest to the middle are shown. Zoom in to see the others.'**
+  String mapFull(Object count);
+
+  /// Below the map, when it shows more than the server can search.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the reports within 5 km of the middle are shown.'**
+  String get mapTooWide;
+
+  /// Name of a filter on the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get filterStatus;
+
+  /// First choice of a filter: no filter.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// Button that confirms a report of someone else.
+  ///
+  /// In en, this message translates to:
+  /// **'I see it too'**
+  String get actionConfirm;
+
+  /// Above the button that confirms a report of someone else.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you see the same problem? Confirming shows how important it is. You will not receive news of this report.'**
+  String get confirmText;
+
+  /// When the report was closed or joined to another one meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This report has changed, so it can no longer be confirmed.'**
+  String get errorConfirm;
+
+  /// Below the map of the Map tab.
+  ///
+  /// In en, this message translates to:
+  /// **'The location of your phone is turned off, so the map shows Nouakchott. Turn it on, or move the map.'**
+  String get mapLocationOff;
+
+  /// Below the map of the Map tab, when the permission is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may not see your position, so the map shows Nouakchott. Allow it, or move the map.'**
+  String get mapLocationRefused;
+
+  /// Below the map of the Map tab, when the phone gives no position.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Try again outside, or move the map.'**
+  String get mapLocationNotFound;
+
+  /// Button of the Map tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as a list'**
+  String get actionShowList;
+
+  /// Button of the Map tab, above the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the map'**
+  String get actionShowMap;
 }
 
 class _AppLocalizationsDelegate

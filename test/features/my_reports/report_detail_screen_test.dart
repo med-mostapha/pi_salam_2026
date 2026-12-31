@@ -11,7 +11,6 @@ import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/design/widgets/status_badge.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
-import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
 
 import '../../support/fake_my_reports.dart';
@@ -44,9 +43,8 @@ void main() {
       ProviderScope(
         retry: (_, _) => null,
         overrides: [
-          ...FakeReporting().overrides,
+          ...(FakeReporting()..myReports = fake).overrides,
           appConfigProvider.overrideWithValue(localConfig(8000)),
-          myReportsRepositoryProvider.overrideWithValue(fake),
         ],
         child: const ReportDetailScreen('report-1'),
       ),

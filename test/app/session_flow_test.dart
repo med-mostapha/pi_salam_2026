@@ -13,6 +13,7 @@ import 'package:salam/l10n/language.dart';
 
 import '../support/auth_data.dart';
 import '../support/fake_auth_repository.dart';
+import '../support/fake_reporting.dart';
 import '../support/local_server.dart';
 import '../support/open_page.dart';
 
@@ -32,7 +33,10 @@ void main() {
         config: localConfig(8000),
         savedLanguage: AppLanguage.en,
         savedSession: await readSavedSession(),
-        overrides: [authRepositoryProvider.overrideWithValue(server)],
+        overrides: [
+          ...FakeReporting().overrides,
+          authRepositoryProvider.overrideWithValue(server),
+        ],
       ),
     );
     await tester.pumpAndSettle();

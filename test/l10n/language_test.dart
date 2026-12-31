@@ -9,6 +9,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 import 'package:shared_preferences_platform_interface/types.dart';
 
 import '../support/auth_data.dart';
+import '../support/fake_reporting.dart';
 import '../support/local_server.dart';
 
 final class _BrokenStorage extends InMemorySharedPreferencesAsync {
@@ -53,6 +54,7 @@ void main() {
           config: localConfig(8000),
           savedLanguage: await LanguageStore().read(),
           savedSession: savedSession(),
+          overrides: FakeReporting().overrides,
         ),
       );
       await tester.pumpAndSettle();

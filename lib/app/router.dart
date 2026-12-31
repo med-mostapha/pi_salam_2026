@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/developer_links.dart';
-import 'package:salam/app/placeholder_page.dart';
 import 'package:salam/app/tabs_screen.dart';
 import 'package:salam/design/gallery/gallery_screen.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
@@ -17,6 +16,8 @@ import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
 import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
 import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
+import 'package:salam/features/nearby/presentation/home_screen.dart';
+import 'package:salam/features/nearby/presentation/map_screen.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -67,12 +68,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           _tab(
             AppRoutes.home,
-            (l10n) => PlaceholderPage.home(title: l10n.appTitle),
+            (_) => HomeScreen(
+              onReport: () => router.push(AppRoutes.newReport),
+              onOpenMine: (id) => router.push(AppRoutes.report(id)),
+            ),
           ),
           _tab(
             AppRoutes.map,
-            (l10n) =>
-                PlaceholderPage(title: l10n.tabMap, icon: Icons.map_outlined),
+            (_) => MapScreen(
+              onOpenMine: (id) => router.push(AppRoutes.report(id)),
+            ),
           ),
           _tab(
             AppRoutes.reports,

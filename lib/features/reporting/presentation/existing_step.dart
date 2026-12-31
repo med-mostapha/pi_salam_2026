@@ -1,22 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:salam/core/utils/dates.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
-import 'package:salam/design/tokens/app_typography.dart';
-import 'package:salam/design/widgets/category_icon.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
-import 'package:salam/design/widgets/server_photo.dart';
 import 'package:salam/design/widgets/state_views.dart';
-import 'package:salam/design/widgets/status_badge.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
+import 'package:salam/features/nearby/presentation/nearby_details.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/presentation/flow_failure_text.dart';
 import 'package:salam/features/reporting/presentation/step_page.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
-import 'package:salam/l10n/language.dart';
 
 /// Step 3: the same problem may already be reported.
 class ExistingStep extends ConsumerWidget {
@@ -68,8 +63,6 @@ class _ReportCard extends StatelessWidget {
     required this.onConfirm,
   });
 
-  static const _coverShape = 16 / 9;
-
   final NearbyReport report;
   final bool isBusy;
   final VoidCallback onConfirm;
@@ -77,8 +70,6 @@ class _ReportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final styles = Theme.of(context).textTheme;
-    final language = AppLanguage.of(context);
 
     return DecoratedBox(
       decoration: const BoxDecoration(
@@ -91,42 +82,7 @@ class _ReportCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: AppSpacing.space12,
           children: [
-            if (report.cover case final cover?)
-              AspectRatio(
-                aspectRatio: _coverShape,
-                child: ServerPhoto(cover, label: l10n.reportPhoto),
-              ),
-            Row(
-              spacing: AppSpacing.space12,
-              children: [
-                Icon(categoryIcon(report.category.code)),
-                Expanded(
-                  child: Text(
-                    report.category.name(language),
-                    style: styles.label,
-                  ),
-                ),
-              ],
-            ),
-            StatusBadge(report.status),
-            Text(
-              l10n.reportDistance(
-                report.distance,
-                formatDateTime(report.createdAt.toLocal(), language.name),
-              ),
-            ),
-            Text(
-              // The server hides the text until an operator has read it.
-              report.description.isEmpty
-                  ? l10n.reportNotVerified
-                  : report.description,
-            ),
-            if (report.isMine)
-              Text(l10n.reportIsMine, style: styles.label)
-            else if (report.isConfirmedByMe)
-              Text(l10n.reportIsConfirmed, style: styles.label)
-            else if (report.confirmationCount > 0)
-              Text(l10n.reportConfirmations(report.confirmationCount)),
+            NearbyDetails(report),
             SalamButton.primary(
               label: l10n.actionSameProblem,
               isLoading: isBusy,

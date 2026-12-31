@@ -661,4 +661,95 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionFollowReport => 'Suivre ce signalement';
+
+  @override
+  String get homeNearby => 'Signalés près de vous';
+
+  @override
+  String get homeLocationOff =>
+      'La localisation de votre téléphone est désactivée. Activez-la pour voir les signalements près de vous.';
+
+  @override
+  String get homeLocationRefused =>
+      'Autorisez l\'accès à votre position pour voir les signalements près de vous.';
+
+  @override
+  String get homeLocationNotFound =>
+      'Votre position est introuvable. Réessayez à l\'extérieur.';
+
+  @override
+  String get nearbyNone => 'Aucun signalement ouvert à moins de 5 km.';
+
+  @override
+  String nearbyFull(Object count) {
+    return 'Seuls les $count signalements les plus proches sont affichés.';
+  }
+
+  @override
+  String get homeLatest => 'Votre dernier signalement';
+
+  @override
+  String get mapReportsLabel => 'Carte des signalements ouverts';
+
+  @override
+  String get mapSearching => 'Recherche des signalements…';
+
+  @override
+  String mapCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count signalements ouverts ici',
+      one: '1 signalement ouvert ici',
+      zero: 'Aucun signalement ouvert ici.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionSearchArea => 'Chercher ici';
+
+  @override
+  String mapFull(Object count) {
+    return 'Seuls les $count plus proches du centre sont affichés. Zoomez pour voir les autres.';
+  }
+
+  @override
+  String get mapTooWide =>
+      'Seuls les signalements à moins de 5 km du centre sont affichés.';
+
+  @override
+  String get filterStatus => 'Statut';
+
+  @override
+  String get filterAll => 'Tous';
+
+  @override
+  String get actionConfirm => 'Je le vois aussi';
+
+  @override
+  String get confirmText =>
+      'Voyez-vous le même problème ? Votre confirmation montre son importance. Vous ne recevrez pas de nouvelles de ce signalement.';
+
+  @override
+  String get errorConfirm =>
+      'Ce signalement a changé : il ne peut plus être confirmé.';
+
+  @override
+  String get mapLocationOff =>
+      'La localisation de votre téléphone est désactivée : la carte montre Nouakchott. Activez-la, ou déplacez la carte.';
+
+  @override
+  String get mapLocationRefused =>
+      'L\'application n\'a pas accès à votre position : la carte montre Nouakchott. Autorisez-la, ou déplacez la carte.';
+
+  @override
+  String get mapLocationNotFound =>
+      'Votre position est introuvable. Réessayez à l\'extérieur, ou déplacez la carte.';
+
+  @override
+  String get actionShowList => 'Afficher en liste';
+
+  @override
+  String get actionShowMap => 'Afficher la carte';
 }

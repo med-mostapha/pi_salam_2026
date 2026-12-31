@@ -655,4 +655,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionFollowReport => 'Follow this report';
+
+  @override
+  String get homeNearby => 'Reported near you';
+
+  @override
+  String get homeLocationOff =>
+      'The location of your phone is turned off. Turn it on to see the reports near you.';
+
+  @override
+  String get homeLocationRefused =>
+      'Allow the app to see your position to show the reports near you.';
+
+  @override
+  String get homeLocationNotFound =>
+      'Your position was not found. Try again outside.';
+
+  @override
+  String get nearbyNone => 'No open report within 5 km.';
+
+  @override
+  String nearbyFull(Object count) {
+    return 'Only the $count nearest reports are shown.';
+  }
+
+  @override
+  String get homeLatest => 'Your latest report';
+
+  @override
+  String get mapReportsLabel => 'Map of the open reports';
+
+  @override
+  String get mapSearching => 'Looking for reports…';
+
+  @override
+  String mapCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open reports here',
+      one: '1 open report here',
+      zero: 'No open report here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionSearchArea => 'Search this area';
+
+  @override
+  String mapFull(Object count) {
+    return 'Only the $count nearest to the middle are shown. Zoom in to see the others.';
+  }
+
+  @override
+  String get mapTooWide =>
+      'Only the reports within 5 km of the middle are shown.';
+
+  @override
+  String get filterStatus => 'Status';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get actionConfirm => 'I see it too';
+
+  @override
+  String get confirmText =>
+      'Do you see the same problem? Confirming shows how important it is. You will not receive news of this report.';
+
+  @override
+  String get errorConfirm =>
+      'This report has changed, so it can no longer be confirmed.';
+
+  @override
+  String get mapLocationOff =>
+      'The location of your phone is turned off, so the map shows Nouakchott. Turn it on, or move the map.';
+
+  @override
+  String get mapLocationRefused =>
+      'The app may not see your position, so the map shows Nouakchott. Allow it, or move the map.';
+
+  @override
+  String get mapLocationNotFound =>
+      'Your position was not found. Try again outside, or move the map.';
+
+  @override
+  String get actionShowList => 'Show as a list';
+
+  @override
+  String get actionShowMap => 'Show the map';
 }

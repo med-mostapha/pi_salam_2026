@@ -52,10 +52,14 @@ class FakeMyReports implements MyReportsRepository {
 }
 
 /// A report with this [id], without a photo to download.
-MyReport myReport(String id, {String status = 'submitted'}) =>
-    MyReport.fromJson(
-      reportFixture('submitted')
-        ..['id'] = id
-        ..['status'] = status
-        ..['cover'] = null,
-    );
+MyReport myReport(
+  String id, {
+  String status = 'submitted',
+  String createdAt = '2026-12-31T17:28:00Z',
+}) => MyReport.fromJson(
+  reportFixture('submitted')
+    ..['id'] = id
+    ..['status'] = status
+    ..['created_at'] = createdAt
+    ..['cover'] = null,
+);

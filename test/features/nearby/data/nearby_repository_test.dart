@@ -71,8 +71,8 @@ void main() {
       'priority': 'low',
     });
 
-    await repository.confirm('report-1');
-    await repository.withdraw('report-1');
+    expect(await repository.confirm('report-1'), 3);
+    expect(await repository.withdraw('report-1'), 3);
 
     expect(received, [
       'POST /api/v1/reports/report-1/confirm/',
