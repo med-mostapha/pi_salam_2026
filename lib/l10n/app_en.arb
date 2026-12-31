@@ -12,10 +12,6 @@
   "@serverCheckTitle": {
     "description": "Title of the development screen that checks the server"
   },
-  "serverCheckLoading": "Checking the server…",
-  "@serverCheckLoading": {
-    "description": "Shown while the app waits for the server"
-  },
   "serverCheckConnected": "Connected",
   "@serverCheckConnected": {
     "description": "Shown when the server is ready"
@@ -35,5 +31,170 @@
   "errorUnexpected": "Something went wrong. Try again.",
   "@errorUnexpected": {
     "description": "Any other error"
+  },
+  "stateLoading": "Loading…",
+  "@stateLoading": {
+    "description": "Read aloud and shown while content is on its way"
+  },
+  "statusSubmitted": "Received",
+  "@statusSubmitted": {
+    "description": "Status of a report: the server has it"
+  },
+  "statusVerified": "Verified",
+  "@statusVerified": {
+    "description": "Status of a report: an operator has checked it"
+  },
+  "statusAssigned": "Team assigned",
+  "@statusAssigned": {
+    "description": "Status of a report: a team will go there"
+  },
+  "statusInProgress": "Work in progress",
+  "@statusInProgress": {
+    "description": "Status of a report: the team is working"
+  },
+  "statusResolved": "Work done, being checked",
+  "@statusResolved": {
+    "description": "Status of a report: the team has finished, an operator still has to check"
+  },
+  "statusClosed": "Resolved",
+  "@statusClosed": {
+    "description": "Status of a report: the work is checked and finished"
+  },
+  "statusRejected": "Not accepted",
+  "@statusRejected": {
+    "description": "Status of a report: an operator has refused it"
+  },
+  "statusUnknown": "Unknown status",
+  "@statusUnknown": {
+    "description": "Status of a report that this version of the app does not know"
+  },
+  "stateOffline": "You are offline. This was saved on {date}.",
+  "@stateOffline": {
+    "description": "Above content that was saved on the phone",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Tab in the bottom bar. Keep it short"
+  },
+  "tabMap": "Map",
+  "@tabMap": {
+    "description": "Tab in the bottom bar and title of its page. Keep it short"
+  },
+  "tabReports": "Reports",
+  "@tabReports": {
+    "description": "Tab in the bottom bar: the reports of the user. Keep it short"
+  },
+  "tabProfile": "Profile",
+  "@tabProfile": {
+    "description": "Tab in the bottom bar and title of its page. Keep it short"
+  },
+  "actionReport": "Report",
+  "@actionReport": {
+    "description": "Button in the middle of the bottom bar: report an incident. Keep it short"
+  },
+  "reportsTitle": "My reports",
+  "@reportsTitle": {
+    "description": "Title of the page with the reports of the user"
+  },
+  "newReportTitle": "New report",
+  "@newReportTitle": {
+    "description": "Title of the page where an incident is reported"
+  },
+  "comingSoon": "Coming soon.",
+  "@comingSoon": {
+    "description": "On a page that is not built yet"
+  },
+  "tagline": "Safer roads. Together.",
+  "@tagline": {
+    "description": "The sentence under the name of the app"
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Label of the field that changes the language"
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Name of a language, always written in that language"
+  },
+  "languageFrench": "Français",
+  "@languageFrench": {
+    "description": "Name of a language, always written in that language"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of a language, always written in that language"
+  },
+  "actionSendReport": "Send report",
+  "@actionSendReport": {
+    "description": "Button that sends the report"
+  },
+  "actionSaveDraft": "Save draft",
+  "@actionSaveDraft": {
+    "description": "Button that keeps an unfinished report on the phone"
+  },
+  "actionContinue": "Continue",
+  "@actionContinue": {
+    "description": "Button that goes to the next step"
+  },
+  "actionDeleteDraft": "Delete draft",
+  "@actionDeleteDraft": {
+    "description": "Button that deletes an unfinished report"
+  },
+  "fieldCategory": "Category",
+  "@fieldCategory": {
+    "description": "Label: type of incident"
+  },
+  "fieldCategoryHint": "Choose a category",
+  "@fieldCategoryHint": {
+    "description": "Shown while no category is chosen"
+  },
+  "fieldDescription": "Description",
+  "@fieldDescription": {
+    "description": "Label: what the user writes about the incident"
+  },
+  "fieldDescriptionHint": "Describe the problem",
+  "@fieldDescriptionHint": {
+    "description": "Shown while the description is empty"
+  },
+  "errorRequired": "This field is required.",
+  "@errorRequired": {
+    "description": "Under a field that must not stay empty"
+  },
+  "galleryTitle": "Components",
+  "@galleryTitle": {
+    "description": "Development only: title of the page with all components"
+  },
+  "galleryTextSize": "Text size",
+  "@galleryTextSize": {
+    "description": "Development only: label of the field that changes the text size"
+  },
+  "galleryLogo": "Logo",
+  "@galleryLogo": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryText": "Text",
+  "@galleryText": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryButtons": "Buttons",
+  "@galleryButtons": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryFields": "Fields",
+  "@galleryFields": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryStatuses": "Statuses",
+  "@galleryStatuses": {
+    "description": "Development only: section of the component page"
+  },
+  "galleryStates": "Page states",
+  "@galleryStates": {
+    "description": "Development only: section of the component page"
   }
 }

@@ -36,7 +36,7 @@ flutter pub get
 flutter run --dart-define-from-file=.env.dev
 ```
 
-The first screen shows whether the server answers. If a setting is missing or wrong, the app stops and the reason appears in the terminal.
+In a debug build, the Profile tab has two pages for development: Components shows every component in every state, and Server connection shows whether the server answers. If a setting is missing or wrong, the app stops and the reason appears in the terminal.
 
 ## Before each commit
 
@@ -52,14 +52,19 @@ The tests do not need the server.
 
 Every text exists in `lib/l10n/app_ar.arb`, `app_fr.arb` and `app_en.arb`. After a change, run `flutter gen-l10n` and commit the files of `lib/l10n/generated/` too.
 
+## Logo
+
+`dart run tool/generate_logo.dart` draws the mark again in `assets/brand/`, from the numbers of the design file. It needs [PhotoCraft](https://getartcraft.com/apps/photocraft). The app gives the mark its color.
+
 ## Folders
 
 | Folder | Content |
 |---|---|
 | `lib/app/` | The root of the app |
 | `lib/core/` | Settings, network and errors, shared by all features |
+| `lib/design/` | Tokens, theme and shared components |
 | `lib/features/` | One folder per feature, with `data/`, `application/` and `presentation/` |
 | `lib/l10n/` | Texts in the three languages |
+| `assets/` | Fonts with their licenses, and the logo |
 | `test/` | Same structure as `lib/` |
-
-`CLAUDE.md` holds the working rules.
+| `tool/` | Scripts that are not part of the app |

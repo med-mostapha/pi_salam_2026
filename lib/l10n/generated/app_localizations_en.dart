@@ -19,9 +19,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverCheckTitle => 'Server connection';
 
   @override
-  String get serverCheckLoading => 'Checking the server…';
-
-  @override
   String get serverCheckConnected => 'Connected';
 
   @override
@@ -37,4 +34,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnexpected => 'Something went wrong. Try again.';
+
+  @override
+  String get stateLoading => 'Loading…';
+
+  @override
+  String get statusSubmitted => 'Received';
+
+  @override
+  String get statusVerified => 'Verified';
+
+  @override
+  String get statusAssigned => 'Team assigned';
+
+  @override
+  String get statusInProgress => 'Work in progress';
+
+  @override
+  String get statusResolved => 'Work done, being checked';
+
+  @override
+  String get statusClosed => 'Resolved';
+
+  @override
+  String get statusRejected => 'Not accepted';
+
+  @override
+  String get statusUnknown => 'Unknown status';
+
+  @override
+  String stateOffline(String date) {
+    return 'You are offline. This was saved on $date.';
+  }
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabMap => 'Map';
+
+  @override
+  String get tabReports => 'Reports';
+
+  @override
+  String get tabProfile => 'Profile';
+
+  @override
+  String get actionReport => 'Report';
+
+  @override
+  String get reportsTitle => 'My reports';
+
+  @override
+  String get newReportTitle => 'New report';
+
+  @override
+  String get comingSoon => 'Coming soon.';
+
+  @override
+  String get tagline => 'Safer roads. Together.';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get actionSendReport => 'Send report';
+
+  @override
+  String get actionSaveDraft => 'Save draft';
+
+  @override
+  String get actionContinue => 'Continue';
+
+  @override
+  String get actionDeleteDraft => 'Delete draft';
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldCategoryHint => 'Choose a category';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldDescriptionHint => 'Describe the problem';
+
+  @override
+  String get errorRequired => 'This field is required.';
+
+  @override
+  String get galleryTitle => 'Components';
+
+  @override
+  String get galleryTextSize => 'Text size';
+
+  @override
+  String get galleryLogo => 'Logo';
+
+  @override
+  String get galleryText => 'Text';
+
+  @override
+  String get galleryButtons => 'Buttons';
+
+  @override
+  String get galleryFields => 'Fields';
+
+  @override
+  String get galleryStatuses => 'Statuses';
+
+  @override
+  String get galleryStates => 'Page states';
 }

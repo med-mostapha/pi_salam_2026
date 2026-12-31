@@ -1,5 +1,6 @@
-# Local documents: design files and docs/PLANIFICATION.md
+# Local documents: design files, docs/PLANIFICATION.md and the working rules
 /docs/
+/CLAUDE.md
 
 # Secrets
 .env*

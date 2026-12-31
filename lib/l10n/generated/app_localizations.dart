@@ -118,12 +118,6 @@ abstract class AppLocalizations {
   /// **'Server connection'**
   String get serverCheckTitle;
 
-  /// Shown while the app waits for the server
-  ///
-  /// In en, this message translates to:
-  /// **'Checking the server…'**
-  String get serverCheckLoading;
-
   /// Shown when the server is ready
   ///
   /// In en, this message translates to:
@@ -153,6 +147,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get errorUnexpected;
+
+  /// Read aloud and shown while content is on its way
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get stateLoading;
+
+  /// Status of a report: the server has it
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get statusSubmitted;
+
+  /// Status of a report: an operator has checked it
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get statusVerified;
+
+  /// Status of a report: a team will go there
+  ///
+  /// In en, this message translates to:
+  /// **'Team assigned'**
+  String get statusAssigned;
+
+  /// Status of a report: the team is working
+  ///
+  /// In en, this message translates to:
+  /// **'Work in progress'**
+  String get statusInProgress;
+
+  /// Status of a report: the team has finished, an operator still has to check
+  ///
+  /// In en, this message translates to:
+  /// **'Work done, being checked'**
+  String get statusResolved;
+
+  /// Status of a report: the work is checked and finished
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get statusClosed;
+
+  /// Status of a report: an operator has refused it
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get statusRejected;
+
+  /// Status of a report that this version of the app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown status'**
+  String get statusUnknown;
+
+  /// Above content that was saved on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. This was saved on {date}.'**
+  String stateOffline(String date);
+
+  /// Tab in the bottom bar. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// Tab in the bottom bar and title of its page. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get tabMap;
+
+  /// Tab in the bottom bar: the reports of the user. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get tabReports;
+
+  /// Tab in the bottom bar and title of its page. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfile;
+
+  /// Button in the middle of the bottom bar: report an incident. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get actionReport;
+
+  /// Title of the page with the reports of the user
+  ///
+  /// In en, this message translates to:
+  /// **'My reports'**
+  String get reportsTitle;
+
+  /// Title of the page where an incident is reported
+  ///
+  /// In en, this message translates to:
+  /// **'New report'**
+  String get newReportTitle;
+
+  /// On a page that is not built yet
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon.'**
+  String get comingSoon;
+
+  /// The sentence under the name of the app
+  ///
+  /// In en, this message translates to:
+  /// **'Safer roads. Together.'**
+  String get tagline;
+
+  /// Label of the field that changes the language
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// Name of a language, always written in that language
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// Name of a language, always written in that language
+  ///
+  /// In en, this message translates to:
+  /// **'Français'**
+  String get languageFrench;
+
+  /// Name of a language, always written in that language
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Button that sends the report
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get actionSendReport;
+
+  /// Button that keeps an unfinished report on the phone
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get actionSaveDraft;
+
+  /// Button that goes to the next step
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get actionContinue;
+
+  /// Button that deletes an unfinished report
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get actionDeleteDraft;
+
+  /// Label: type of incident
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// Shown while no category is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get fieldCategoryHint;
+
+  /// Label: what the user writes about the incident
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fieldDescription;
+
+  /// Shown while the description is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem'**
+  String get fieldDescriptionHint;
+
+  /// Under a field that must not stay empty
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get errorRequired;
+
+  /// Development only: title of the page with all components
+  ///
+  /// In en, this message translates to:
+  /// **'Components'**
+  String get galleryTitle;
+
+  /// Development only: label of the field that changes the text size
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get galleryTextSize;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Logo'**
+  String get galleryLogo;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get galleryText;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons'**
+  String get galleryButtons;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Fields'**
+  String get galleryFields;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Statuses'**
+  String get galleryStatuses;
+
+  /// Development only: section of the component page
+  ///
+  /// In en, this message translates to:
+  /// **'Page states'**
+  String get galleryStates;
 }
 
 class _AppLocalizationsDelegate

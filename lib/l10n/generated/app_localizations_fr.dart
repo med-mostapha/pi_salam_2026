@@ -19,9 +19,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get serverCheckTitle => 'Connexion au serveur';
 
   @override
-  String get serverCheckLoading => 'Vérification du serveur…';
-
-  @override
   String get serverCheckConnected => 'Connecté';
 
   @override
@@ -38,4 +35,126 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorUnexpected => 'Une erreur s\'est produite. Réessayez.';
+
+  @override
+  String get stateLoading => 'Chargement…';
+
+  @override
+  String get statusSubmitted => 'Reçu';
+
+  @override
+  String get statusVerified => 'Vérifié';
+
+  @override
+  String get statusAssigned => 'Équipe désignée';
+
+  @override
+  String get statusInProgress => 'Intervention en cours';
+
+  @override
+  String get statusResolved => 'Travaux terminés, contrôle en cours';
+
+  @override
+  String get statusClosed => 'Résolu';
+
+  @override
+  String get statusRejected => 'Non retenu';
+
+  @override
+  String get statusUnknown => 'Statut inconnu';
+
+  @override
+  String stateOffline(String date) {
+    return 'Vous êtes hors ligne. Contenu enregistré le $date.';
+  }
+
+  @override
+  String get tabHome => 'Accueil';
+
+  @override
+  String get tabMap => 'Carte';
+
+  @override
+  String get tabReports => 'Suivi';
+
+  @override
+  String get tabProfile => 'Profil';
+
+  @override
+  String get actionReport => 'Signaler';
+
+  @override
+  String get reportsTitle => 'Mes signalements';
+
+  @override
+  String get newReportTitle => 'Nouveau signalement';
+
+  @override
+  String get comingSoon => 'Bientôt disponible.';
+
+  @override
+  String get tagline => 'Des routes plus sûres. Ensemble.';
+
+  @override
+  String get languageLabel => 'Langue';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get actionSendReport => 'Envoyer le signalement';
+
+  @override
+  String get actionSaveDraft => 'Enregistrer le brouillon';
+
+  @override
+  String get actionContinue => 'Continuer';
+
+  @override
+  String get actionDeleteDraft => 'Supprimer le brouillon';
+
+  @override
+  String get fieldCategory => 'Catégorie';
+
+  @override
+  String get fieldCategoryHint => 'Choisir une catégorie';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldDescriptionHint => 'Décrivez le problème';
+
+  @override
+  String get errorRequired => 'Ce champ est obligatoire.';
+
+  @override
+  String get galleryTitle => 'Composants';
+
+  @override
+  String get galleryTextSize => 'Taille du texte';
+
+  @override
+  String get galleryLogo => 'Logo';
+
+  @override
+  String get galleryText => 'Texte';
+
+  @override
+  String get galleryButtons => 'Boutons';
+
+  @override
+  String get galleryFields => 'Champs';
+
+  @override
+  String get galleryStatuses => 'Statuts';
+
+  @override
+  String get galleryStates => 'États des pages';
 }
