@@ -1,0 +1,94 @@
+{
+  "id": "d38440c9-b431-4d00-ab3e-66d84e63a61d",
+  "reference": "BLG-NWDNQQ99",
+  "category": {
+    "id": "e7901913-4eb1-4871-b1e5-9872a13b1b3d",
+    "code": "pothole",
+    "group": "road",
+    "name_fr": "Nid-de-poule",
+    "name_ar": "حفرة في الطريق",
+    "name_en": "Pothole"
+  },
+  "description": "A deep hole",
+  "latitude": 18.259999999999998,
+  "longitude": -15.9,
+  "address": "Near the market",
+  "people_in_danger": false,
+  "status": "closed",
+  "priority": "low",
+  "priority_score": 28,
+  "confirmation_count": 0,
+  "duplicate_of": null,
+  "is_overdue": false,
+  "due_at": "2027-01-07T17:28:02.118397Z",
+  "escalated_at": null,
+  "resolved_at": "2026-12-31T17:28:02.144820Z",
+  "closed_at": "2026-12-31T17:28:02.148331Z",
+  "cover": "http://localhost:8000/media/reports/d38440c9-b431-4d00-ab3e-66d84e63a61d/50771c73-c363-4b4a-9383-18752d144453.jpg",
+  "created_at": "2026-12-31T17:28:02.118397Z",
+  "reporter": {
+    "id": "d1432418-5de9-44cf-8b5b-9f149c50dfa2",
+    "full_name": "Demo Citizen 1",
+    "phone": "+22222000100",
+    "role": "citizen"
+  },
+  "photos": [
+    {
+      "id": "5d80c545-e6a5-4733-8106-7e44361ef652",
+      "kind": "before",
+      "image": "http://localhost:8000/media/reports/d38440c9-b431-4d00-ab3e-66d84e63a61d/50771c73-c363-4b4a-9383-18752d144453.jpg",
+      "created_at": "2026-12-31T17:28:02.119217Z"
+    },
+    {
+      "id": "e3554a4f-cf1d-4531-b256-209642ed662a",
+      "kind": "after",
+      "image": "http://localhost:8000/media/reports/d38440c9-b431-4d00-ab3e-66d84e63a61d/bcfe5bbf-c3fe-49d0-b343-41706fa375d2.jpg",
+      "created_at": "2026-12-31T17:28:02.144382Z"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "0d1045d2-226f-4996-97c1-6a022b86a13d",
+      "type": "created",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.119948Z"
+    },
+    {
+      "id": "3bf0e157-a6a6-4b24-ab7d-27f84dfa4bb0",
+      "type": "verified",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.125059Z"
+    },
+    {
+      "id": "ccb067a8-aff8-4aae-b787-533a3ecbd6ec",
+      "type": "assigned",
+      "note": "Team North",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.132532Z"
+    },
+    {
+      "id": "abf2d8dc-3cc5-4440-ab75-f9898752752f",
+      "type": "started",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.139060Z"
+    },
+    {
+      "id": "2bf79248-a60f-481d-b1d0-c19eb867fff5",
+      "type": "resolved",
+      "note": "Filled with asphalt.",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.145270Z"
+    },
+    {
+      "id": "7696aeb2-de9b-4290-8d44-4d270b5abbf8",
+      "type": "closed",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.148817Z"
+    }
+  ],
+  "assignment": null
+}

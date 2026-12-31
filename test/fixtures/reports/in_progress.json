@@ -1,0 +1,74 @@
+{
+  "id": "e789b50c-5d55-4ee2-a8dd-5a66d2cca853",
+  "reference": "BLG-GR4EHUUG",
+  "category": {
+    "id": "e7901913-4eb1-4871-b1e5-9872a13b1b3d",
+    "code": "pothole",
+    "group": "road",
+    "name_fr": "Nid-de-poule",
+    "name_ar": "حفرة في الطريق",
+    "name_en": "Pothole"
+  },
+  "description": "A deep hole",
+  "latitude": 18.24,
+  "longitude": -15.9,
+  "address": "Near the market",
+  "people_in_danger": false,
+  "status": "in_progress",
+  "priority": "low",
+  "priority_score": 28,
+  "confirmation_count": 0,
+  "duplicate_of": null,
+  "is_overdue": false,
+  "due_at": "2027-01-07T17:28:02.044497Z",
+  "escalated_at": null,
+  "resolved_at": null,
+  "closed_at": null,
+  "cover": "http://localhost:8000/media/reports/e789b50c-5d55-4ee2-a8dd-5a66d2cca853/1d6b12be-7675-4821-ba98-5b7f6b888a04.jpg",
+  "created_at": "2026-12-31T17:28:02.044497Z",
+  "reporter": {
+    "id": "d1432418-5de9-44cf-8b5b-9f149c50dfa2",
+    "full_name": "Demo Citizen 1",
+    "phone": "+22222000100",
+    "role": "citizen"
+  },
+  "photos": [
+    {
+      "id": "6ea94063-acfc-47ef-8954-3d19c7286c6a",
+      "kind": "before",
+      "image": "http://localhost:8000/media/reports/e789b50c-5d55-4ee2-a8dd-5a66d2cca853/1d6b12be-7675-4821-ba98-5b7f6b888a04.jpg",
+      "created_at": "2026-12-31T17:28:02.044929Z"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "bfdfc02f-634a-486b-897b-7d086b166ed2",
+      "type": "created",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.045437Z"
+    },
+    {
+      "id": "1eaa35f5-9b73-475b-9053-2f054a3ad7ee",
+      "type": "verified",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.048490Z"
+    },
+    {
+      "id": "468a3871-73c4-44b3-b38b-74b1da568beb",
+      "type": "assigned",
+      "note": "Team North",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.052705Z"
+    },
+    {
+      "id": "dce16e16-8426-4080-bd08-a12535bd4ee9",
+      "type": "started",
+      "note": "",
+      "actor": null,
+      "created_at": "2026-12-31T17:28:02.058403Z"
+    }
+  ],
+  "assignment": null
+}
