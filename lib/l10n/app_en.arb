@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "appTitle": "Salam",
+  "@appTitle": {
+    "description": "Name of the app in the list of recent apps"
+  },
+  "actionRetry": "Try again",
+  "@actionRetry": {
+    "description": "Button that repeats a request that failed"
+  },
+  "serverCheckTitle": "Server connection",
+  "@serverCheckTitle": {
+    "description": "Title of the development screen that checks the server"
+  },
+  "serverCheckLoading": "Checking the server…",
+  "@serverCheckLoading": {
+    "description": "Shown while the app waits for the server"
+  },
+  "serverCheckConnected": "Connected",
+  "@serverCheckConnected": {
+    "description": "Shown when the server is ready"
+  },
+  "errorNetwork": "The server cannot be reached. Check your internet connection, then try again.",
+  "@errorNetwork": {
+    "description": "No answer from the server"
+  },
+  "errorTimeout": "The server is taking too long to answer. Try again in a moment.",
+  "@errorTimeout": {
+    "description": "The server did not answer in time"
+  },
+  "errorServer": "The server has a problem. Try again later.",
+  "@errorServer": {
+    "description": "The server answered with a 5xx error"
+  },
+  "errorUnexpected": "Something went wrong. Try again.",
+  "@errorUnexpected": {
+    "description": "Any other error"
+  }
+}
