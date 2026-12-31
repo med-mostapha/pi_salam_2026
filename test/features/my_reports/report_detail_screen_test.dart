@@ -75,6 +75,35 @@ void main() {
     );
   });
 
+  testWidgets('tells what happened, without the name of the team', (
+    tester,
+  ) async {
+    await open(tester, fixture: 'closed');
+
+    for (final step in [
+      'You sent the report.',
+      'An operator verified it.',
+      'A team was assigned.',
+      'The work started.',
+      'The team finished. Its work is being checked.',
+      'The problem is solved.',
+    ]) {
+      expect(find.text(step), findsOneWidget, reason: step);
+    }
+    expect(find.text('Filled with asphalt.'), findsOneWidget);
+    expect(find.textContaining('Team North'), findsNothing);
+  });
+
+  testWidgets('gives the reason of a refusal', (tester) async {
+    await open(tester, fixture: 'rejected');
+
+    expect(find.text('Not accepted'), findsOneWidget);
+    expect(
+      find.text('Reason: The photo does not show a road.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('leaves out what the user did not give', (tester) async {
     await open(
       tester,

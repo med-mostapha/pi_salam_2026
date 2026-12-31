@@ -606,4 +606,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get photoMissing => 'تعذّر عرض هذه الصورة.';
+
+  @override
+  String get reportTimeline => 'ما الذي حدث';
+
+  @override
+  String get eventCreated => 'أرسلتَ البلاغ.';
+
+  @override
+  String get eventVerified => 'تحقق منه أحد المشغّلين.';
+
+  @override
+  String get eventRejected => 'لم يُقبل البلاغ.';
+
+  @override
+  String get eventAssigned => 'تم تكليف فريق.';
+
+  @override
+  String get eventStarted => 'بدأ العمل.';
+
+  @override
+  String get eventResolved => 'أنهى الفريق العمل، وتجري مراجعته.';
+
+  @override
+  String get eventClosed => 'حُلّت المشكلة.';
+
+  @override
+  String get eventGrouped => 'ضُمّ إلى بلاغ آخر عن المشكلة نفسها.';
+
+  @override
+  String get eventUnknown => 'حُدّث البلاغ.';
+
+  @override
+  String eventReason(Object reason) {
+    return 'السبب: $reason';
+  }
 }

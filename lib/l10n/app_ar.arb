@@ -176,5 +176,16 @@
   "reportSentOn": "تاريخ الإرسال",
   "reportPhotosBefore": "صور المشكلة",
   "reportPhotosAfter": "صور الأشغال",
-  "photoMissing": "تعذّر عرض هذه الصورة."
+  "photoMissing": "تعذّر عرض هذه الصورة.",
+  "reportTimeline": "ما الذي حدث",
+  "eventCreated": "أرسلتَ البلاغ.",
+  "eventVerified": "تحقق منه أحد المشغّلين.",
+  "eventRejected": "لم يُقبل البلاغ.",
+  "eventAssigned": "تم تكليف فريق.",
+  "eventStarted": "بدأ العمل.",
+  "eventResolved": "أنهى الفريق العمل، وتجري مراجعته.",
+  "eventClosed": "حُلّت المشكلة.",
+  "eventGrouped": "ضُمّ إلى بلاغ آخر عن المشكلة نفسها.",
+  "eventUnknown": "حُدّث البلاغ.",
+  "eventReason": "السبب: {reason}"
 }

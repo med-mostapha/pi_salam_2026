@@ -14,6 +14,7 @@ import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/design/widgets/status_badge.dart';
 import 'package:salam/features/my_reports/application/report_detail.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
+import 'package:salam/features/my_reports/presentation/report_timeline.dart';
 import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 import 'package:salam/l10n/language.dart';
@@ -130,6 +131,14 @@ class _Detail extends StatelessWidget {
             name: l10n.receiptReference,
             value: report.reference,
             isCode: true,
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.space16,
+            children: [
+              _SectionTitle(l10n.reportTimeline),
+              ReportTimeline(detail.timeline),
+            ],
           ),
         ],
       ),

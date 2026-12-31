@@ -1161,6 +1161,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This photo cannot be shown.'**
   String get photoMissing;
+
+  /// Above the steps of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get reportTimeline;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'You sent the report.'**
+  String get eventCreated;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'An operator verified it.'**
+  String get eventVerified;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not accepted.'**
+  String get eventRejected;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'A team was assigned.'**
+  String get eventAssigned;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'The work started.'**
+  String get eventStarted;
+
+  /// A step of a report: the work is done, and an operator checks it.
+  ///
+  /// In en, this message translates to:
+  /// **'The team finished. Its work is being checked.'**
+  String get eventResolved;
+
+  /// The last step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'The problem is solved.'**
+  String get eventClosed;
+
+  /// A step of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'It was joined to another report of the same problem.'**
+  String get eventGrouped;
+
+  /// A step that this version of the app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'The report was updated.'**
+  String get eventUnknown;
+
+  /// Why a report was not accepted. The staff writes the reason, in any language.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String eventReason(Object reason);
 }
 
 class _AppLocalizationsDelegate

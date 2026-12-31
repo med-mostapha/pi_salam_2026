@@ -176,5 +176,16 @@
   "reportSentOn": "Envoyé le",
   "reportPhotosBefore": "Photos du problème",
   "reportPhotosAfter": "Photos des travaux",
-  "photoMissing": "Cette photo ne peut pas s'afficher."
+  "photoMissing": "Cette photo ne peut pas s'afficher.",
+  "reportTimeline": "Suivi",
+  "eventCreated": "Vous avez envoyé le signalement.",
+  "eventVerified": "Un opérateur l'a vérifié.",
+  "eventRejected": "Il n'a pas été retenu.",
+  "eventAssigned": "Une équipe a été désignée.",
+  "eventStarted": "Les travaux ont commencé.",
+  "eventResolved": "L'équipe a terminé. Son travail est contrôlé.",
+  "eventClosed": "Le problème est résolu.",
+  "eventGrouped": "Il a été regroupé avec un autre signalement du même problème.",
+  "eventUnknown": "Le signalement a été mis à jour.",
+  "eventReason": "Motif : {reason}"
 }

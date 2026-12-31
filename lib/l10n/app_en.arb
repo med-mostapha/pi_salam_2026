@@ -797,5 +797,52 @@
   "photoMissing": "This photo cannot be shown.",
   "@photoMissing": {
     "description": "In place of a photo on the whole screen."
+  },
+  "reportTimeline": "What happened",
+  "@reportTimeline": {
+    "description": "Above the steps of a report."
+  },
+  "eventCreated": "You sent the report.",
+  "@eventCreated": {
+    "description": "A step of a report."
+  },
+  "eventVerified": "An operator verified it.",
+  "@eventVerified": {
+    "description": "A step of a report."
+  },
+  "eventRejected": "It was not accepted.",
+  "@eventRejected": {
+    "description": "A step of a report."
+  },
+  "eventAssigned": "A team was assigned.",
+  "@eventAssigned": {
+    "description": "A step of a report."
+  },
+  "eventStarted": "The work started.",
+  "@eventStarted": {
+    "description": "A step of a report."
+  },
+  "eventResolved": "The team finished. Its work is being checked.",
+  "@eventResolved": {
+    "description": "A step of a report: the work is done, and an operator checks it."
+  },
+  "eventClosed": "The problem is solved.",
+  "@eventClosed": {
+    "description": "The last step of a report."
+  },
+  "eventGrouped": "It was joined to another report of the same problem.",
+  "@eventGrouped": {
+    "description": "A step of a report."
+  },
+  "eventUnknown": "The report was updated.",
+  "@eventUnknown": {
+    "description": "A step that this version of the app does not know."
+  },
+  "eventReason": "Reason: {reason}",
+  "@eventReason": {
+    "description": "Why a report was not accepted. The staff writes the reason, in any language.",
+    "reason": {
+      "type": "String"
+    }
   }
 }

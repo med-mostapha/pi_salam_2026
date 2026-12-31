@@ -608,4 +608,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoMissing => 'This photo cannot be shown.';
+
+  @override
+  String get reportTimeline => 'What happened';
+
+  @override
+  String get eventCreated => 'You sent the report.';
+
+  @override
+  String get eventVerified => 'An operator verified it.';
+
+  @override
+  String get eventRejected => 'It was not accepted.';
+
+  @override
+  String get eventAssigned => 'A team was assigned.';
+
+  @override
+  String get eventStarted => 'The work started.';
+
+  @override
+  String get eventResolved => 'The team finished. Its work is being checked.';
+
+  @override
+  String get eventClosed => 'The problem is solved.';
+
+  @override
+  String get eventGrouped =>
+      'It was joined to another report of the same problem.';
+
+  @override
+  String get eventUnknown => 'The report was updated.';
+
+  @override
+  String eventReason(Object reason) {
+    return 'Reason: $reason';
+  }
 }
