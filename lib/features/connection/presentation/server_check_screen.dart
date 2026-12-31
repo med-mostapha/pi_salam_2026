@@ -16,26 +16,28 @@ class ServerCheckScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.serverCheckTitle)),
-      body: Column(
-        children: [
-          Expanded(
-            child: switch (ref.watch(serverCheckProvider)) {
-              AsyncValue(isLoading: true) => const LoadingCards(count: 1),
-              AsyncError(:final error) => ErrorView(
-                error: error,
-                onRetry: () => ref.invalidate(serverCheckProvider),
-              ),
-              _ => MessageView(
-                icon: Icons.cloud_done_outlined,
-                message: l10n.serverCheckConnected,
-              ),
-            },
-          ),
-          SafeArea(
-            minimum: const EdgeInsets.all(AppSpacing.space16),
-            child: Text(ref.watch(appConfigProvider).apiBaseUrl),
-          ),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: switch (ref.watch(serverCheckProvider)) {
+                AsyncValue(isLoading: true) => const LoadingCards(count: 1),
+                AsyncError(:final error) => ErrorView(
+                  error: error,
+                  onRetry: () => ref.invalidate(serverCheckProvider),
+                ),
+                _ => MessageView(
+                  icon: Icons.cloud_done_outlined,
+                  message: l10n.serverCheckConnected,
+                ),
+              },
+            ),
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.space16),
+              child: Text(ref.watch(appConfigProvider).apiBaseUrl),
+            ),
+          ],
+        ),
       ),
     );
   }

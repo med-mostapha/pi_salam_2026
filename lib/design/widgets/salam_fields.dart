@@ -118,30 +118,34 @@ Future<T?> showOptions<T extends Object>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
-  builder: (context) => ListView(
-    shrinkWrap: true,
-    padding: const EdgeInsets.only(bottom: AppSpacing.space24),
-    children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.space16,
-          0,
-          AppSpacing.space16,
-          AppSpacing.space8,
+  // Material leaves the bottom of the sheet to its content.
+  builder: (context) => SafeArea(
+    top: false,
+    child: ListView(
+      shrinkWrap: true,
+      padding: const EdgeInsets.only(bottom: AppSpacing.space24),
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.space16,
+            0,
+            AppSpacing.space16,
+            AppSpacing.space8,
+          ),
+          child: Semantics(
+            header: true,
+            child: Text(title, style: Theme.of(context).textTheme.title),
+          ),
         ),
-        child: Semantics(
-          header: true,
-          child: Text(title, style: Theme.of(context).textTheme.title),
-        ),
-      ),
-      for (final MapEntry(key: option, value: name) in options.entries)
-        ListTile(
-          title: Text(name),
-          selected: option == selected,
-          trailing: option == selected ? const Icon(Icons.check) : null,
-          onTap: () => Navigator.pop(context, option),
-        ),
-    ],
+        for (final MapEntry(key: option, value: name) in options.entries)
+          ListTile(
+            title: Text(name),
+            selected: option == selected,
+            trailing: option == selected ? const Icon(Icons.check) : null,
+            onTap: () => Navigator.pop(context, option),
+          ),
+      ],
+    ),
   ),
 );
 

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/widgets/salam_fields.dart';
 
+import '../../support/phone_view.dart';
 import '../../support/pump_component.dart';
 
 void main() {
@@ -128,6 +129,7 @@ void main() {
   testWidgets('the sheet marks the current option and gives the new one', (
     tester,
   ) async {
+    usePhoneView(tester, const Size(360, 720));
     String? choice;
     await pumpComponent(
       tester,
@@ -157,6 +159,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.byIcon(Icons.check), findsOneWidget);
+    expectTextAboveAndroidButtons(tester);
 
     await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();

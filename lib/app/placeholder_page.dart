@@ -32,29 +32,31 @@ class PlaceholderPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: Column(
-        children: [
-          if (showDeveloperPages)
-            for (final (icon, title, route) in [
-              (Icons.widgets_outlined, l10n.galleryTitle, AppRoutes.gallery),
-              (
-                Icons.cloud_outlined,
-                l10n.serverCheckTitle,
-                AppRoutes.serverCheck,
-              ),
-            ])
-              ListTile(
-                leading: Icon(icon),
-                title: Text(title),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(route),
-              ),
-          Expanded(
-            child: icon == null
-                ? const _Brand()
-                : MessageView(icon: icon!, message: l10n.comingSoon),
-          ),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (showDeveloperPages)
+              for (final (icon, title, route) in [
+                (Icons.widgets_outlined, l10n.galleryTitle, AppRoutes.gallery),
+                (
+                  Icons.cloud_outlined,
+                  l10n.serverCheckTitle,
+                  AppRoutes.serverCheck,
+                ),
+              ])
+                ListTile(
+                  leading: Icon(icon),
+                  title: Text(title),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(route),
+                ),
+            Expanded(
+              child: icon == null
+                  ? const _Brand()
+                  : MessageView(icon: icon!, message: l10n.comingSoon),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -72,32 +72,37 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
           : phone.copyWith(textScaler: TextScaler.linear(chosenSize / 100)),
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.galleryTitle)),
-        body: ListView(
-          padding: const EdgeInsets.all(AppSpacing.space16),
-          children: [
-            SalamSelectField(
-              label: l10n.languageLabel,
-              value: l10n.languageName(language),
-              onTap: () => _chooseLanguage(language),
-            ),
-            const SizedBox(height: AppSpacing.space16),
-            SalamSelectField(
-              label: l10n.galleryTextSize,
-              value: '$textSize %',
-              onTap: () => _chooseTextSize(textSize),
-            ),
-            _Section(title: l10n.galleryLogo, children: const [_Logos()]),
-            _Section(title: l10n.galleryText, children: const [_TextStyles()]),
-            _Section(title: l10n.galleryButtons, children: _buttons(l10n)),
-            _Section(title: l10n.galleryFields, children: _fields(l10n)),
-            _Section(
-              title: l10n.galleryStatuses,
-              children: [
-                for (final status in ReportStatus.values) StatusBadge(status),
-              ],
-            ),
-            _Section(title: l10n.galleryStates, children: _states(l10n)),
-          ],
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.space16),
+            children: [
+              SalamSelectField(
+                label: l10n.languageLabel,
+                value: l10n.languageName(language),
+                onTap: () => _chooseLanguage(language),
+              ),
+              const SizedBox(height: AppSpacing.space16),
+              SalamSelectField(
+                label: l10n.galleryTextSize,
+                value: '$textSize %',
+                onTap: () => _chooseTextSize(textSize),
+              ),
+              _Section(title: l10n.galleryLogo, children: const [_Logos()]),
+              _Section(
+                title: l10n.galleryText,
+                children: const [_TextStyles()],
+              ),
+              _Section(title: l10n.galleryButtons, children: _buttons(l10n)),
+              _Section(title: l10n.galleryFields, children: _fields(l10n)),
+              _Section(
+                title: l10n.galleryStatuses,
+                children: [
+                  for (final status in ReportStatus.values) StatusBadge(status),
+                ],
+              ),
+              _Section(title: l10n.galleryStates, children: _states(l10n)),
+            ],
+          ),
         ),
       ),
     );

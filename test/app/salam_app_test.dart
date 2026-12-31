@@ -30,6 +30,8 @@ void main() {
     expect(bars.statusBarIconBrightness, Brightness.dark);
     expect(bars.systemNavigationBarIconBrightness, Brightness.dark);
     expect(bars.systemNavigationBarColor, AppColors.white);
+    // Without this, Android 15 and later draws a dark bar behind the buttons.
+    expect(bars.systemNavigationBarContrastEnforced, isFalse);
   });
 
   testWidgets('the real app follows a server that stops and comes back', (

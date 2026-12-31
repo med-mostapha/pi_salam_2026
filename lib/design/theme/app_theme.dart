@@ -14,6 +14,9 @@ const appSystemBars = SystemUiOverlayStyle(
   statusBarIconBrightness: Brightness.dark,
   systemNavigationBarColor: AppColors.white,
   systemNavigationBarIconBrightness: Brightness.dark,
+  // Android 15 and later ignores the color above, and draws a dark bar behind
+  // these dark buttons. Without that bar, the page itself is behind them.
+  systemNavigationBarContrastEnforced: false,
 );
 
 /// Material draws many small parts in `primary` on a white page. It is asphalt,

@@ -6,6 +6,7 @@ import 'package:salam/l10n/language.dart';
 
 import 'support/local_server.dart';
 import 'support/open_page.dart';
+import 'support/phone_view.dart';
 
 /// Opens every page in every language on a small phone, with normal and with
 /// very large text.
@@ -21,19 +22,26 @@ void main() {
     AppRoutes.gallery: 9000.0,
   };
 
+  for (final page in pages.keys) {
+    testWidgets('$page can be read above the Android buttons', (tester) async {
+      usePhoneView(tester, const Size(320, 640), textScale: 2);
+      await tester.pumpWidget(
+        SalamRoot(config: localConfig(8000), savedLanguage: AppLanguage.fr),
+      );
+      await openPage(tester, page);
+
+      await scrollToEnd(tester);
+      expectTextAboveAndroidButtons(tester);
+    });
+  }
+
   for (final language in AppLanguage.values) {
     for (final MapEntry(key: page, value: height) in pages.entries) {
       for (final textScale in [1.0, 2.0]) {
         testWidgets('${language.name} $page, text × $textScale', (
           tester,
         ) async {
-          tester.view
-            ..devicePixelRatio = 1
-            ..physicalSize = Size(320, height);
-          tester.platformDispatcher.textScaleFactorTestValue = textScale;
-          addTearDown(tester.view.reset);
-          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-
+          usePhoneView(tester, Size(320, height), textScale: textScale);
           await tester.pumpWidget(
             SalamRoot(config: localConfig(8000), savedLanguage: language),
           );
