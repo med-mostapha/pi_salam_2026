@@ -96,5 +96,18 @@
   "errorReportChanged": "تغيّر هذا البلاغ للتو. إليك القائمة المحدّثة.",
   "categoryTitle": "ما المشكلة؟",
   "groupRoad": "أضرار الطريق",
-  "groupOther": "مشاكل أخرى"
+  "groupOther": "مشاكل أخرى",
+  "mapAuthors": "© مساهمو OpenStreetMap",
+  "locationTitle": "أين المشكلة؟",
+  "locationSearching": "جارٍ تحديد موقعك…",
+  "locationFound": "موقعك محدد بدقة {meters} م. إذا لم تكن المشكلة تحت الدبوس، فحرّك الخريطة.",
+  "locationInaccurate": "موقعك محدد بدقة {meters} م فقط. حرّك الخريطة لوضع الدبوس على المشكلة.",
+  "locationChosen": "يشير الدبوس إلى المكان الذي اخترته.",
+  "locationOff": "خدمة الموقع في هاتفك متوقفة. شغّلها، أو حرّك الخريطة إلى مكان المشكلة.",
+  "locationRefused": "لا يُسمح للتطبيق بمعرفة موقعك. اسمح له، أو حرّك الخريطة إلى مكان المشكلة.",
+  "locationNotFound": "تعذّر تحديد موقعك. أعد المحاولة في الخارج، أو حرّك الخريطة إلى مكان المشكلة.",
+  "actionMyPosition": "موقعي",
+  "actionOpenSettings": "فتح الإعدادات",
+  "actionAllow": "السماح",
+  "actionConfirmPlace": "تأكيد هذا المكان"
 }

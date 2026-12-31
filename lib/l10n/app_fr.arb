@@ -96,5 +96,18 @@
   "errorReportChanged": "Ce signalement vient de changer. Voici la liste à jour.",
   "categoryTitle": "Quel est le problème ?",
   "groupRoad": "Dégâts sur la route",
-  "groupOther": "Autres problèmes"
+  "groupOther": "Autres problèmes",
+  "mapAuthors": "© Contributeurs d'OpenStreetMap",
+  "locationTitle": "Où est le problème ?",
+  "locationSearching": "Recherche de votre position…",
+  "locationFound": "Votre position est connue à {meters} m près. Si le problème n'est pas sous l'épingle, déplacez la carte.",
+  "locationInaccurate": "Votre position n'est connue qu'à {meters} m près. Déplacez la carte pour mettre l'épingle sur le problème.",
+  "locationChosen": "L'épingle montre l'endroit que vous avez choisi.",
+  "locationOff": "La localisation de votre téléphone est désactivée. Activez-la, ou déplacez la carte jusqu'au problème.",
+  "locationRefused": "L'application n'a pas accès à votre position. Autorisez-la, ou déplacez la carte jusqu'au problème.",
+  "locationNotFound": "Votre position n'a pas été trouvée. Réessayez dehors, ou déplacez la carte jusqu'au problème.",
+  "actionMyPosition": "Ma position",
+  "actionOpenSettings": "Ouvrir les réglages",
+  "actionAllow": "Autoriser",
+  "actionConfirmPlace": "Confirmer cet endroit"
 }

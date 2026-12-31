@@ -1,10 +1,13 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart' show CancelToken;
+import 'package:flutter/painting.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:latlong2/latlong.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/reports/category.dart';
+import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/data/nearby_repository.dart';
 import 'package:salam/features/reporting/data/category_repository.dart';
@@ -15,6 +18,13 @@ import 'package:salam/features/reporting/data/report_draft.dart';
 import 'package:salam/features/reporting/data/report_repository.dart';
 
 import 'report_data.dart';
+
+/// A map without images.
+class _NoTiles extends TileProvider {
+  @override
+  ImageProvider getImage(TileCoordinates coordinates, TileLayer options) =>
+      MemoryImage(TileProvider.transparentImage);
+}
 
 /// The phone and the server of the reporting flow. Everything answers at once,
 /// or fails as told.
@@ -81,6 +91,7 @@ class FakeReporting
     photoCameraProvider.overrideWithValue(this),
     photoFolderProvider.overrideWithValue(this),
     locationServiceProvider.overrideWithValue(this),
+    mapTilesProvider.overrideWithValue(_NoTiles.new),
   ];
 
   Future<void> _answer(String call, [Exception? failure]) async {

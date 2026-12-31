@@ -446,5 +446,67 @@
   "groupOther": "Other problems",
   "@groupOther": {
     "description": "Above the other categories."
+  },
+  "mapAuthors": "© OpenStreetMap contributors",
+  "@mapAuthors": {
+    "description": "On every map. The license of the map asks for it."
+  },
+  "locationTitle": "Where is the problem?",
+  "@locationTitle": {
+    "description": "Title of the second step of a new report."
+  },
+  "locationSearching": "Looking for your position…",
+  "@locationSearching": {
+    "description": "Below the map while the phone looks for its position."
+  },
+  "locationFound": "Your position is known within {meters} m. If the problem is not under the pin, move the map.",
+  "@locationFound": {
+    "description": "Below the map when the phone knows where it is.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "locationInaccurate": "Your position is only known within {meters} m. Move the map to put the pin on the problem.",
+  "@locationInaccurate": {
+    "description": "Below the map when the position is not precise.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "locationChosen": "The pin shows the place you chose.",
+  "@locationChosen": {
+    "description": "Below the map after the user moved it."
+  },
+  "locationOff": "The location of your phone is turned off. Turn it on, or move the map to the problem.",
+  "@locationOff": {
+    "description": "Below the map when the phone does not look for its position."
+  },
+  "locationRefused": "The app may not see your position. Allow it, or move the map to the problem.",
+  "@locationRefused": {
+    "description": "Below the map when the user refused the permission."
+  },
+  "locationNotFound": "Your position was not found. Try again outside, or move the map to the problem.",
+  "@locationNotFound": {
+    "description": "Below the map when the phone finds no position in time."
+  },
+  "actionMyPosition": "My position",
+  "@actionMyPosition": {
+    "description": "Button on the map that looks for the phone again."
+  },
+  "actionOpenSettings": "Open the settings",
+  "@actionOpenSettings": {
+    "description": "Button that opens the settings of the phone."
+  },
+  "actionAllow": "Allow",
+  "@actionAllow": {
+    "description": "Button that asks for the permission again."
+  },
+  "actionConfirmPlace": "Confirm this place",
+  "@actionConfirmPlace": {
+    "description": "Button of the second step."
   }
 }

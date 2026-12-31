@@ -326,4 +326,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupOther => 'Other problems';
+
+  @override
+  String get mapAuthors => '© OpenStreetMap contributors';
+
+  @override
+  String get locationTitle => 'Where is the problem?';
+
+  @override
+  String get locationSearching => 'Looking for your position…';
+
+  @override
+  String locationFound(int meters) {
+    return 'Your position is known within $meters m. If the problem is not under the pin, move the map.';
+  }
+
+  @override
+  String locationInaccurate(int meters) {
+    return 'Your position is only known within $meters m. Move the map to put the pin on the problem.';
+  }
+
+  @override
+  String get locationChosen => 'The pin shows the place you chose.';
+
+  @override
+  String get locationOff =>
+      'The location of your phone is turned off. Turn it on, or move the map to the problem.';
+
+  @override
+  String get locationRefused =>
+      'The app may not see your position. Allow it, or move the map to the problem.';
+
+  @override
+  String get locationNotFound =>
+      'Your position was not found. Try again outside, or move the map to the problem.';
+
+  @override
+  String get actionMyPosition => 'My position';
+
+  @override
+  String get actionOpenSettings => 'Open the settings';
+
+  @override
+  String get actionAllow => 'Allow';
+
+  @override
+  String get actionConfirmPlace => 'Confirm this place';
 }

@@ -75,4 +75,27 @@ void main() {
   test('a build without settings is refused', () {
     expect(AppConfig.fromEnvironment, stopsWith('API_BASE_URL is missing'));
   }, skip: const bool.hasEnvironment('API_BASE_URL'));
+
+  group('address of the map', () {
+    AppConfig parseMap(String url) => AppConfig.parse(
+      apiBaseUrl: 'http://localhost:8000',
+      mapTileUrl: url,
+      isRelease: false,
+    );
+
+    test('is the public server unless another one is given', () {
+      expect(parseMap('').mapTileUrl, contains('tile.openstreetmap.org'));
+      const other = 'https://tiles.example.org/{z}/{x}/{y}.png?key=1';
+      expect(parseMap(' $other ').mapTileUrl, other);
+    });
+
+    for (final url in [
+      'http://tiles.example.org/{z}/{x}/{y}.png',
+      'https://tiles.example.org/{z}/{x}.png',
+    ]) {
+      test('refuses "$url"', () {
+        expect(() => parseMap(url), stopsWith('MAP_TILE_URL'));
+      });
+    }
+  });
 }

@@ -681,6 +681,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other problems'**
   String get groupOther;
+
+  /// On every map. The license of the map asks for it.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get mapAuthors;
+
+  /// Title of the second step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the problem?'**
+  String get locationTitle;
+
+  /// Below the map while the phone looks for its position.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for your position…'**
+  String get locationSearching;
+
+  /// Below the map when the phone knows where it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position is known within {meters} m. If the problem is not under the pin, move the map.'**
+  String locationFound(int meters);
+
+  /// Below the map when the position is not precise.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position is only known within {meters} m. Move the map to put the pin on the problem.'**
+  String locationInaccurate(int meters);
+
+  /// Below the map after the user moved it.
+  ///
+  /// In en, this message translates to:
+  /// **'The pin shows the place you chose.'**
+  String get locationChosen;
+
+  /// Below the map when the phone does not look for its position.
+  ///
+  /// In en, this message translates to:
+  /// **'The location of your phone is turned off. Turn it on, or move the map to the problem.'**
+  String get locationOff;
+
+  /// Below the map when the user refused the permission.
+  ///
+  /// In en, this message translates to:
+  /// **'The app may not see your position. Allow it, or move the map to the problem.'**
+  String get locationRefused;
+
+  /// Below the map when the phone finds no position in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Your position was not found. Try again outside, or move the map to the problem.'**
+  String get locationNotFound;
+
+  /// Button on the map that looks for the phone again.
+  ///
+  /// In en, this message translates to:
+  /// **'My position'**
+  String get actionMyPosition;
+
+  /// Button that opens the settings of the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the settings'**
+  String get actionOpenSettings;
+
+  /// Button that asks for the permission again.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get actionAllow;
+
+  /// Button of the second step.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this place'**
+  String get actionConfirmPlace;
 }
 
 class _AppLocalizationsDelegate

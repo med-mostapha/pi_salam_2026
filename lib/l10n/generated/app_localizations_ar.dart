@@ -327,4 +327,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get groupOther => 'مشاكل أخرى';
+
+  @override
+  String get mapAuthors => '© مساهمو OpenStreetMap';
+
+  @override
+  String get locationTitle => 'أين المشكلة؟';
+
+  @override
+  String get locationSearching => 'جارٍ تحديد موقعك…';
+
+  @override
+  String locationFound(int meters) {
+    return 'موقعك محدد بدقة $meters م. إذا لم تكن المشكلة تحت الدبوس، فحرّك الخريطة.';
+  }
+
+  @override
+  String locationInaccurate(int meters) {
+    return 'موقعك محدد بدقة $meters م فقط. حرّك الخريطة لوضع الدبوس على المشكلة.';
+  }
+
+  @override
+  String get locationChosen => 'يشير الدبوس إلى المكان الذي اخترته.';
+
+  @override
+  String get locationOff =>
+      'خدمة الموقع في هاتفك متوقفة. شغّلها، أو حرّك الخريطة إلى مكان المشكلة.';
+
+  @override
+  String get locationRefused =>
+      'لا يُسمح للتطبيق بمعرفة موقعك. اسمح له، أو حرّك الخريطة إلى مكان المشكلة.';
+
+  @override
+  String get locationNotFound =>
+      'تعذّر تحديد موقعك. أعد المحاولة في الخارج، أو حرّك الخريطة إلى مكان المشكلة.';
+
+  @override
+  String get actionMyPosition => 'موقعي';
+
+  @override
+  String get actionOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get actionAllow => 'السماح';
+
+  @override
+  String get actionConfirmPlace => 'تأكيد هذا المكان';
 }

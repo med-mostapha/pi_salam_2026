@@ -328,4 +328,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get groupOther => 'Autres problèmes';
+
+  @override
+  String get mapAuthors => '© Contributeurs d\'OpenStreetMap';
+
+  @override
+  String get locationTitle => 'Où est le problème ?';
+
+  @override
+  String get locationSearching => 'Recherche de votre position…';
+
+  @override
+  String locationFound(int meters) {
+    return 'Votre position est connue à $meters m près. Si le problème n\'est pas sous l\'épingle, déplacez la carte.';
+  }
+
+  @override
+  String locationInaccurate(int meters) {
+    return 'Votre position n\'est connue qu\'à $meters m près. Déplacez la carte pour mettre l\'épingle sur le problème.';
+  }
+
+  @override
+  String get locationChosen =>
+      'L\'épingle montre l\'endroit que vous avez choisi.';
+
+  @override
+  String get locationOff =>
+      'La localisation de votre téléphone est désactivée. Activez-la, ou déplacez la carte jusqu\'au problème.';
+
+  @override
+  String get locationRefused =>
+      'L\'application n\'a pas accès à votre position. Autorisez-la, ou déplacez la carte jusqu\'au problème.';
+
+  @override
+  String get locationNotFound =>
+      'Votre position n\'a pas été trouvée. Réessayez dehors, ou déplacez la carte jusqu\'au problème.';
+
+  @override
+  String get actionMyPosition => 'Ma position';
+
+  @override
+  String get actionOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get actionAllow => 'Autoriser';
+
+  @override
+  String get actionConfirmPlace => 'Confirmer cet endroit';
 }
