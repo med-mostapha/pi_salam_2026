@@ -39,6 +39,8 @@ const _colors = ColorScheme(
 /// The look of every Material widget, built from the tokens.
 ThemeData appTheme({required bool isArabic}) {
   final text = AppTypography.textTheme(isArabic: isArabic);
+  // Flutter rounds the height of a line of text up.
+  final lineHeight = (text.body.fontSize! * text.body.height!).ceil();
 
   return ThemeData(
     colorScheme: _colors,
@@ -76,6 +78,28 @@ ThemeData appTheme({required bool isArabic}) {
             }),
           ),
     ),
+    inputDecorationTheme: InputDecorationThemeData(
+      filled: true,
+      fillColor: AppColors.white,
+      // Makes a field of one line exactly as high as a button.
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.space16,
+        vertical: (AppSizes.control - lineHeight) / 2,
+      ),
+      hintStyle: text.body.copyWith(color: AppColors.gray),
+      errorStyle: text.body.copyWith(color: AppColors.critical),
+      enabledBorder: _fieldBorder(AppColors.gray, AppSizes.border),
+      focusedBorder: _fieldBorder(AppColors.asphalt, AppSizes.focusBorder),
+      errorBorder: _fieldBorder(AppColors.critical, AppSizes.focusBorder),
+      focusedErrorBorder: _fieldBorder(
+        AppColors.critical,
+        AppSizes.focusBorder,
+      ),
+    ),
+    listTileTheme: ListTileThemeData(
+      titleTextStyle: text.body.copyWith(color: AppColors.asphalt),
+      subtitleTextStyle: text.body.copyWith(color: AppColors.gray),
+    ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.white,
       showDragHandle: true,
@@ -94,3 +118,9 @@ ThemeData appTheme({required bool isArabic}) {
     ),
   );
 }
+
+OutlineInputBorder _fieldBorder(Color color, double width) =>
+    OutlineInputBorder(
+      borderRadius: AppRadius.field,
+      borderSide: BorderSide(color: color, width: width),
+    );
