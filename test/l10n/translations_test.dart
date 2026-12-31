@@ -19,7 +19,8 @@ void main() {
       if (!key.startsWith('@')) key: value! as String,
   };
   Set<String> placeholdersOf(String text) => {
-    for (final match in RegExp(r'\{(\w+)').allMatches(text)) match[1]!,
+    // `{count}` or `{count, plural, …}`, but not the texts of a plural.
+    for (final match in RegExp(r'\{(\w+)[,}]').allMatches(text)) match[1]!,
   };
 
   test('each English text explains where it is used', () {

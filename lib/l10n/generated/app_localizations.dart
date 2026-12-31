@@ -759,6 +759,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm this place'**
   String get actionConfirmPlace;
+
+  /// Title of the third step while it searches.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the same problem nearby…'**
+  String get existingSearching;
+
+  /// Title of the third step of a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it already reported?'**
+  String get existingTitle;
+
+  /// Below the title of the third step.
+  ///
+  /// In en, this message translates to:
+  /// **'The same kind of problem was reported nearby. If it is this one, confirm it: that helps more than a second report.'**
+  String get existingText;
+
+  /// On the card of a report nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m away, reported on {date}'**
+  String reportDistance(int meters, String date);
+
+  /// On the card of a report that no operator has read yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Its text and photo will appear once it has been verified.'**
+  String get reportNotVerified;
+
+  /// On the card of a report nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Confirmed by 1 person} other{Confirmed by {count} people}}'**
+  String reportConfirmations(int count);
+
+  /// On the card of the user's own report.
+  ///
+  /// In en, this message translates to:
+  /// **'You sent this report.'**
+  String get reportIsMine;
+
+  /// On the card of a report that the user confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already confirmed it.'**
+  String get reportIsConfirmed;
+
+  /// Read aloud for the photo of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the report'**
+  String get reportPhoto;
+
+  /// Button that confirms a report nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'It is this one'**
+  String get actionSameProblem;
+
+  /// Button that goes on with a new report.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine is different'**
+  String get actionDifferent;
 }
 
 class _AppLocalizationsDelegate

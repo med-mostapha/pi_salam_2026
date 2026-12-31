@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/presentation/capture_step.dart';
 import 'package:salam/features/reporting/presentation/category_step.dart';
+import 'package:salam/features/reporting/presentation/existing_step.dart';
 import 'package:salam/features/reporting/presentation/location_step.dart';
 import 'package:salam/features/reporting/presentation/step_page.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -36,6 +37,7 @@ class ReportScreen extends ConsumerWidget {
         ReportStep.capture => CaptureStep(onLeave: leave),
         ReportStep.category => CategoryStep(onLeave: leave),
         ReportStep.location => LocationStep(onLeave: leave),
+        ReportStep.existing => ExistingStep(onLeave: leave),
         _ => StepPage(
           key: ValueKey(step),
           step: step,

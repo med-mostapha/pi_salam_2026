@@ -373,4 +373,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionConfirmPlace => 'تأكيد هذا المكان';
+
+  @override
+  String get existingSearching => 'جارٍ البحث عن المشكلة نفسها في الجوار…';
+
+  @override
+  String get existingTitle => 'هل أُبلغ عنها من قبل؟';
+
+  @override
+  String get existingText =>
+      'أُبلغ عن مشكلة من النوع نفسه في الجوار. إذا كانت هي نفسها، فأكّدها: فذلك أنفع من بلاغ ثانٍ.';
+
+  @override
+  String reportDistance(int meters, String date) {
+    return 'على بعد $meters م، أُبلغ عنها في $date';
+  }
+
+  @override
+  String get reportNotVerified => 'سيظهر النص والصورة بعد التحقق من البلاغ.';
+
+  @override
+  String reportConfirmations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أكّده $count شخص',
+      many: 'أكّده $count شخصًا',
+      few: 'أكّده $count أشخاص',
+      two: 'أكّده شخصان',
+      one: 'أكّده شخص واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportIsMine => 'أنت من أرسل هذا البلاغ.';
+
+  @override
+  String get reportIsConfirmed => 'لقد أكّدته من قبل.';
+
+  @override
+  String get reportPhoto => 'صورة البلاغ';
+
+  @override
+  String get actionSameProblem => 'إنها هي';
+
+  @override
+  String get actionDifferent => 'مشكلتي مختلفة';
 }

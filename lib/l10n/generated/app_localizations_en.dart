@@ -372,4 +372,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionConfirmPlace => 'Confirm this place';
+
+  @override
+  String get existingSearching => 'Looking for the same problem nearby…';
+
+  @override
+  String get existingTitle => 'Is it already reported?';
+
+  @override
+  String get existingText =>
+      'The same kind of problem was reported nearby. If it is this one, confirm it: that helps more than a second report.';
+
+  @override
+  String reportDistance(int meters, String date) {
+    return '$meters m away, reported on $date';
+  }
+
+  @override
+  String get reportNotVerified =>
+      'Its text and photo will appear once it has been verified.';
+
+  @override
+  String reportConfirmations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmed by $count people',
+      one: 'Confirmed by 1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportIsMine => 'You sent this report.';
+
+  @override
+  String get reportIsConfirmed => 'You have already confirmed it.';
+
+  @override
+  String get reportPhoto => 'Photo of the report';
+
+  @override
+  String get actionSameProblem => 'It is this one';
+
+  @override
+  String get actionDifferent => 'Mine is different';
 }

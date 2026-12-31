@@ -508,5 +508,62 @@
   "actionConfirmPlace": "Confirm this place",
   "@actionConfirmPlace": {
     "description": "Button of the second step."
+  },
+  "existingSearching": "Looking for the same problem nearby…",
+  "@existingSearching": {
+    "description": "Title of the third step while it searches."
+  },
+  "existingTitle": "Is it already reported?",
+  "@existingTitle": {
+    "description": "Title of the third step of a new report."
+  },
+  "existingText": "The same kind of problem was reported nearby. If it is this one, confirm it: that helps more than a second report.",
+  "@existingText": {
+    "description": "Below the title of the third step."
+  },
+  "reportDistance": "{meters} m away, reported on {date}",
+  "@reportDistance": {
+    "description": "On the card of a report nearby.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNotVerified": "Its text and photo will appear once it has been verified.",
+  "@reportNotVerified": {
+    "description": "On the card of a report that no operator has read yet."
+  },
+  "reportConfirmations": "{count, plural, one{Confirmed by 1 person} other{Confirmed by {count} people}}",
+  "@reportConfirmations": {
+    "description": "On the card of a report nearby.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportIsMine": "You sent this report.",
+  "@reportIsMine": {
+    "description": "On the card of the user's own report."
+  },
+  "reportIsConfirmed": "You have already confirmed it.",
+  "@reportIsConfirmed": {
+    "description": "On the card of a report that the user confirmed."
+  },
+  "reportPhoto": "Photo of the report",
+  "@reportPhoto": {
+    "description": "Read aloud for the photo of a report."
+  },
+  "actionSameProblem": "It is this one",
+  "@actionSameProblem": {
+    "description": "Button that confirms a report nearby."
+  },
+  "actionDifferent": "Mine is different",
+  "@actionDifferent": {
+    "description": "Button that goes on with a new report."
   }
 }

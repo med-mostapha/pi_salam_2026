@@ -109,5 +109,16 @@
   "actionMyPosition": "Ma position",
   "actionOpenSettings": "Ouvrir les réglages",
   "actionAllow": "Autoriser",
-  "actionConfirmPlace": "Confirmer cet endroit"
+  "actionConfirmPlace": "Confirmer cet endroit",
+  "existingSearching": "Recherche du même problème à proximité…",
+  "existingTitle": "Est-ce déjà signalé ?",
+  "existingText": "Un problème du même type a été signalé à proximité. Si c'est celui-ci, confirmez-le : c'est plus utile qu'un second signalement.",
+  "reportDistance": "À {meters} m, signalé le {date}",
+  "reportNotVerified": "Son texte et sa photo apparaîtront une fois le signalement vérifié.",
+  "reportConfirmations": "{count, plural, one{Confirmé par {count} personne} other{Confirmé par {count} personnes}}",
+  "reportIsMine": "Vous avez envoyé ce signalement.",
+  "reportIsConfirmed": "Vous l'avez déjà confirmé.",
+  "reportPhoto": "Photo du signalement",
+  "actionSameProblem": "C'est celui-ci",
+  "actionDifferent": "Le mien est différent"
 }

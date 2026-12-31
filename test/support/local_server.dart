@@ -15,8 +15,11 @@ Future<HttpServer> startLocalServer(
 }
 
 /// Settings that point to a server on this computer.
-AppConfig localConfig(int port) =>
-    AppConfig.parse(apiBaseUrl: 'http://127.0.0.1:$port', isRelease: false);
+AppConfig localConfig(int port) => AppConfig.parse(
+  apiBaseUrl: 'http://127.0.0.1:$port',
+  mapTileUrl: 'https://tiles.invalid/{z}/{x}/{y}.png',
+  isRelease: false,
+);
 
 extension AnswerRequest on HttpRequest {
   Future<void> answerJson(

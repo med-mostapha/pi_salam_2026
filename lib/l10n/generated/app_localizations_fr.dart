@@ -375,4 +375,49 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionConfirmPlace => 'Confirmer cet endroit';
+
+  @override
+  String get existingSearching => 'Recherche du même problème à proximité…';
+
+  @override
+  String get existingTitle => 'Est-ce déjà signalé ?';
+
+  @override
+  String get existingText =>
+      'Un problème du même type a été signalé à proximité. Si c\'est celui-ci, confirmez-le : c\'est plus utile qu\'un second signalement.';
+
+  @override
+  String reportDistance(int meters, String date) {
+    return 'À $meters m, signalé le $date';
+  }
+
+  @override
+  String get reportNotVerified =>
+      'Son texte et sa photo apparaîtront une fois le signalement vérifié.';
+
+  @override
+  String reportConfirmations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmé par $count personnes',
+      one: 'Confirmé par $count personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportIsMine => 'Vous avez envoyé ce signalement.';
+
+  @override
+  String get reportIsConfirmed => 'Vous l\'avez déjà confirmé.';
+
+  @override
+  String get reportPhoto => 'Photo du signalement';
+
+  @override
+  String get actionSameProblem => 'C\'est celui-ci';
+
+  @override
+  String get actionDifferent => 'Le mien est différent';
 }

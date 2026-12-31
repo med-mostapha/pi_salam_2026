@@ -109,5 +109,16 @@
   "actionMyPosition": "موقعي",
   "actionOpenSettings": "فتح الإعدادات",
   "actionAllow": "السماح",
-  "actionConfirmPlace": "تأكيد هذا المكان"
+  "actionConfirmPlace": "تأكيد هذا المكان",
+  "existingSearching": "جارٍ البحث عن المشكلة نفسها في الجوار…",
+  "existingTitle": "هل أُبلغ عنها من قبل؟",
+  "existingText": "أُبلغ عن مشكلة من النوع نفسه في الجوار. إذا كانت هي نفسها، فأكّدها: فذلك أنفع من بلاغ ثانٍ.",
+  "reportDistance": "على بعد {meters} م، أُبلغ عنها في {date}",
+  "reportNotVerified": "سيظهر النص والصورة بعد التحقق من البلاغ.",
+  "reportConfirmations": "{count, plural, one{أكّده شخص واحد} two{أكّده شخصان} few{أكّده {count} أشخاص} many{أكّده {count} شخصًا} other{أكّده {count} شخص}}",
+  "reportIsMine": "أنت من أرسل هذا البلاغ.",
+  "reportIsConfirmed": "لقد أكّدته من قبل.",
+  "reportPhoto": "صورة البلاغ",
+  "actionSameProblem": "إنها هي",
+  "actionDifferent": "مشكلتي مختلفة"
 }
