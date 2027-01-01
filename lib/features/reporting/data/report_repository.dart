@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_client.dart';
@@ -78,10 +80,7 @@ class ReportRepository {
         'address': draft.landmark.trim(),
         'people_in_danger': '${draft.peopleInDanger}',
         // The same field for each photo, as the server expects.
-        'photos': [
-          for (final photo in draft.photos)
-            await MultipartFile.fromFile(photo, filename: 'photo.jpg'),
-        ],
+        'photos': await _read(draft.photos),
       }, ListFormat.multi),
       options: Options(sendTimeout: _sendTimeout),
       cancelToken: cancel,
@@ -94,6 +93,20 @@ class ReportRepository {
       isNew: response.statusCode == 201,
     );
   });
+
+  static Future<List<MultipartFile>> _read(List<String> photos) async {
+    try {
+      return [
+        for (final photo in photos)
+          await MultipartFile.fromFile(photo, filename: 'photo.jpg'),
+      ];
+    } on FileSystemException {
+      // The user has to take it again, as when the server refuses one.
+      throw const InvalidRequestFailure({
+        'photos': ['The file is missing.'],
+      });
+    }
+  }
 }
 
 final reportRepositoryProvider = Provider<ReportRepository>(

@@ -14,7 +14,7 @@ final latestReportOfMineProvider = Provider<MyReport?>((ref) {
   ];
   // With one list missing, the other could show an older report as the latest.
   if (lists.any((list) => list.value == null)) return null;
-  final newest = [for (final list in lists) ?list.value!.reports.firstOrNull]
+  final newest = [for (final list in lists) ?list.value!.items.firstOrNull]
     ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   return newest.firstOrNull;
 });

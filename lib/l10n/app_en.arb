@@ -687,17 +687,13 @@
   "@receiptAlready": {
     "description": "Text when an earlier try had reached the server."
   },
-  "leaveTitle": "Delete this report?",
+  "leaveTitle": "Finish it later?",
   "@leaveTitle": {
-    "description": "Question before leaving a report that was not sent."
+    "description": "Asked when the user closes a report that is not finished."
   },
-  "leaveText": "It was not sent. Its photos and text will be deleted.",
+  "leaveText": "This report was not sent. Save it as a draft to finish it later, or delete it with its photos.",
   "@leaveText": {
-    "description": "Below the question before leaving a report."
-  },
-  "actionDeleteReport": "Delete the report",
-  "@actionDeleteReport": {
-    "description": "Button that leaves a report and deletes it."
+    "description": "Below the question about a report that is not finished."
   },
   "mapLabel": "Map. Move it to change the place under the pin.",
   "@mapLabel": {
@@ -957,5 +953,124 @@
   "actionShowMap": "Show the map",
   "@actionShowMap": {
     "description": "Button of the Map tab, above the list."
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Title of the page with the news about the reports."
+  },
+  "notificationsUnread": "{count, plural, =1{Notifications: 1 unread} other{Notifications: {count} unread}}",
+  "@notificationsUnread": {
+    "description": "Read aloud for the bell with a number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsAll": "All",
+  "@notificationsAll": {
+    "description": "First tab of the notifications."
+  },
+  "notificationsNew": "Unread",
+  "@notificationsNew": {
+    "description": "Second tab of the notifications."
+  },
+  "notificationsNone": "No news yet. You will find the progress of your reports here.",
+  "@notificationsNone": {
+    "description": "The list of notifications is empty."
+  },
+  "notificationsNoneNew": "You have read everything.",
+  "@notificationsNoneNew": {
+    "description": "No unread notification."
+  },
+  "actionReadAll": "Mark all as read",
+  "@actionReadAll": {
+    "description": "Button above the notifications."
+  },
+  "notificationUnread": "Unread",
+  "@notificationUnread": {
+    "description": "Read aloud before a notification that was not opened yet."
+  },
+  "listMayBeOld": "This list may have changed since.",
+  "@listMayBeOld": {
+    "description": "Follows an error above a list that is shown anyway."
+  },
+  "homeNews": "Recent updates",
+  "@homeNews": {
+    "description": "Title above the last notifications on the first page."
+  },
+  "draftsTitle": "Drafts",
+  "@draftsTitle": {
+    "description": "Tab with the reports that are still on the phone."
+  },
+  "draftsNone": "Nothing is waiting here. A report that you save for later stays on this phone.",
+  "@draftsNone": {
+    "description": "Shown without any draft."
+  },
+  "draftsUnsent": "Not sent yet",
+  "@draftsUnsent": {
+    "description": "Title above the drafts on the first page."
+  },
+  "draftUntitled": "New report",
+  "@draftUntitled": {
+    "description": "Name of a draft without a category."
+  },
+  "draftUnfinished": "Not finished",
+  "@draftUnfinished": {
+    "description": "State of a draft."
+  },
+  "draftQueued": "Waiting to be sent",
+  "@draftQueued": {
+    "description": "State of a finished report that waits for the network."
+  },
+  "draftAttention": "Needs a change",
+  "@draftAttention": {
+    "description": "State of a report that the server refused."
+  },
+  "draftText": "This report is only on this phone. Deleting it also deletes its photos.",
+  "@draftText": {
+    "description": "Shown before continuing or deleting a draft."
+  },
+  "existingOffline": "Without internet, save this report and finish it later. Everything you entered is kept.",
+  "@existingOffline": {
+    "description": "Shown when the reports nearby cannot be read."
+  },
+  "queuedTitle": "Saved, not sent yet",
+  "@queuedTitle": {
+    "description": "Title when the server could not be reached at the end of a report."
+  },
+  "queuedText": "The server cannot be reached. Salam sends this report by itself when it can, while the app is open. You find it in Reports, under Drafts.",
+  "@queuedText": {
+    "description": "Explains what happens to a report that could not be sent."
+  },
+  "queueSent": "Report {reference} was sent.",
+  "@queueSent": {
+    "description": "Shown when a waiting report has arrived.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "draftSending": "Being sent",
+  "@draftSending": {
+    "description": "State of a draft that is on its way."
+  },
+  "actionSendNow": "Send now",
+  "@actionSendNow": {
+    "description": "Tries to send a waiting report without delay."
+  },
+  "offlineStrip": "No internet",
+  "@offlineStrip": {
+    "description": "Above the bottom bar while the phone has no network."
+  },
+  "signOutDrafts": "{count, plural, =1{1 report that was not sent will be deleted from this phone.} other{{count} reports that were not sent will be deleted from this phone.}}",
+  "@signOutDrafts": {
+    "description": "Warns before a sign-out that drafts will be lost.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

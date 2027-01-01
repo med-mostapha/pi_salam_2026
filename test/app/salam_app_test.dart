@@ -9,6 +9,7 @@ import 'package:salam/design/tokens/app_colors.dart';
 
 import '../support/local_server.dart';
 import '../support/open_page.dart';
+import '../support/test_database.dart';
 
 /// Lets real network events reach the app until [finder] matches.
 Future<void> _pumpUntil(WidgetTester tester, Finder finder) async {
@@ -23,7 +24,9 @@ Future<void> _pumpUntil(WidgetTester tester, Finder finder) async {
 
 void main() {
   testWidgets('the bars of Android are white with dark icons', (tester) async {
-    await tester.pumpWidget(SalamRoot(config: localConfig(8000)));
+    await tester.pumpWidget(
+      SalamRoot(overrides: barePhone, config: localConfig(8000)),
+    );
     await tester.pumpAndSettle();
 
     final bars = SystemChrome.latestStyle!;
@@ -53,7 +56,7 @@ void main() {
     final config = localConfig(server.port);
     Future<void> startApp() async {
       await tester.pumpWidget(const SizedBox());
-      await tester.pumpWidget(SalamRoot(config: config));
+      await tester.pumpWidget(SalamRoot(overrides: barePhone, config: config));
       await openPage(tester, AppRoutes.serverCheck);
     }
 

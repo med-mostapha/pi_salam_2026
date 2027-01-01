@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:salam/design/widgets/report_photo.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/photo_camera.dart';
 import 'package:salam/features/reporting/presentation/capture_step.dart';

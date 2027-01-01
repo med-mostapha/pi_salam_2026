@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:salam/design/widgets/confirm_sheet.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/presentation/capture_step.dart';
 import 'package:salam/features/reporting/presentation/category_step.dart';
 import 'package:salam/features/reporting/presentation/existing_step.dart';
+import 'package:salam/features/reporting/presentation/leave_sheet.dart';
 import 'package:salam/features/reporting/presentation/location_step.dart';
+import 'package:salam/features/reporting/presentation/queued_page.dart';
 import 'package:salam/features/reporting/presentation/receipt_page.dart';
 import 'package:salam/features/reporting/presentation/submit_step.dart';
 import 'package:salam/features/reporting/presentation/thanks_page.dart';
-import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The whole flow of a new report, one step at a time.
 class ReportScreen extends ConsumerStatefulWidget {
@@ -33,6 +33,9 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   late final ReportFlowController _controller;
   var _isLeaving = false;
 
+  /// What happens to the draft once the page is closed.
+  late Future<void> Function() _end = _controller.discard;
+
   @override
   void initState() {
     super.initState();
@@ -43,23 +46,27 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   void dispose() {
     // Only now, or the first step would appear while the page closes. When the
     // session expires, the page closes too, but the draft must stay.
-    if (_isLeaving) Future.microtask(_controller.discard);
+    if (_isLeaving) Future.microtask(_end);
     super.dispose();
   }
 
   Future<void> _leave() async {
     final flow = ref.read(reportFlowProvider);
     if (flow.end == null && !flow.draft.isEmpty) {
-      final l10n = AppLocalizations.of(context);
-      final isSure = await confirm(
-        context,
-        title: l10n.leaveTitle,
-        text: l10n.leaveText,
-        action: l10n.actionDeleteReport,
-        icon: Icons.delete_outline,
-      );
-      if (!isSure || !mounted) return;
+      final choice = await askBeforeLeaving(context);
+      if (choice == null || !mounted) return;
+      if (choice == LeaveChoice.keep) return _keep();
     }
+    _close();
+  }
+
+  /// Leaves, and keeps the draft for later.
+  void _keep() {
+    _end = _controller.putAside;
+    _close();
+  }
+
+  void _close() {
     if (_isLeaving) return;
     _isLeaving = true;
     widget.onClose();
@@ -84,6 +91,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
       },
       child: switch (step) {
         _ when end is ReportConfirmed => ThanksPage(end, onDone: _leave),
+        _ when end is ReportQueued => QueuedPage(onDone: _leave),
         _ when end is ReportSent => ReceiptPage(
           end.report,
           onDone: _leave,
@@ -92,7 +100,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
         ReportStep.capture => CaptureStep(onLeave: _leave),
         ReportStep.category => CategoryStep(onLeave: _leave),
         ReportStep.location => LocationStep(onLeave: _leave),
-        ReportStep.existing => ExistingStep(onLeave: _leave),
+        ReportStep.existing => ExistingStep(onLeave: _leave, onSave: _keep),
         ReportStep.submit => SubmitStep(onLeave: _leave),
       },
     );

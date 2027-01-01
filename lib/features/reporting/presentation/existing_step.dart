@@ -15,9 +15,12 @@ import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// Step 3: the same problem may already be reported.
 class ExistingStep extends ConsumerWidget {
-  const ExistingStep({required this.onLeave, super.key});
+  const ExistingStep({required this.onLeave, required this.onSave, super.key});
 
   final VoidCallback onLeave;
+
+  /// Leaves the flow and keeps the draft, when the server cannot be reached.
+  final VoidCallback onSave;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,15 +32,23 @@ class ExistingStep extends ConsumerWidget {
 
     return StepPage(
       step: ReportStep.existing,
-      title: found == null ? l10n.existingSearching : l10n.existingTitle,
+      title: found == null && failure == null
+          ? l10n.existingSearching
+          : l10n.existingTitle,
       icon: Icons.travel_explore_outlined,
       onLeave: onLeave,
       children: [
-        if (found == null)
-          failure == null
-              ? const LoadingCards()
-              : ErrorView(error: failure, onRetry: controller.findExisting)
-        else ...[
+        if (found == null && failure == null)
+          const LoadingCards()
+        else if (found == null) ...[
+          ErrorView(error: failure!, onRetry: controller.findExisting),
+          Notice.info(l10n.existingOffline),
+          SalamButton.secondary(
+            label: l10n.actionSaveDraft,
+            icon: Icons.save_outlined,
+            onPressed: onSave,
+          ),
+        ] else ...[
           Text(l10n.existingText),
           if (failure != null) Notice.error(l10n.flowFailure(failure)),
           for (final report in found)

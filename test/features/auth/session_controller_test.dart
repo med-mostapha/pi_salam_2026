@@ -4,8 +4,11 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/storage/app_database.dart';
 import 'package:salam/core/storage/token_store.dart';
+import 'package:salam/features/auth/application/my_copies.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/features/auth/data/session.dart';
@@ -17,6 +20,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 import '../../support/auth_data.dart';
 import '../../support/fake_auth_repository.dart';
+import '../../support/test_database.dart';
 
 void main() {
   late FakeAuthRepository server;
@@ -31,6 +35,7 @@ void main() {
     final saved = await readSavedSession();
     return ProviderContainer.test(
       overrides: [
+        brokenDatabase,
         authRepositoryProvider.overrideWithValue(server),
         savedLanguageProvider.overrideWithValue(language),
         savedTokensProvider.overrideWithValue(saved?.tokens),
@@ -183,5 +188,35 @@ void main() {
       time.elapse(const Duration(seconds: 1));
       expect(user(container), isNull);
     });
+  });
+
+  test('only a sign-out deletes what the server said', () async {
+    final database = testDatabase().open();
+    final app = ProviderContainer(
+      retry: neverRetry,
+      overrides: [
+        appDatabaseProvider.overrideWithValue(database),
+        authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        savedTokensProvider.overrideWithValue(savedSession().tokens),
+        savedUserProvider.overrideWithValue(savedSession().user),
+      ],
+    );
+    addTearDown(app.dispose);
+    final session = app.read(sessionProvider.notifier);
+    Future<int> count() =>
+        database.run((db) async => (await db.query('copies')).length);
+    await app
+        .read(myCopiesProvider)
+        .read('list', () async => <Object?>[], (json, _) => json);
+    expect(await count(), 1);
+
+    await app.read(tokenStoreProvider).expire();
+    await pumpEventQueue();
+    expect(app.read(sessionProvider), isA<SignedOut>());
+    expect(await count(), 1);
+
+    await session.start(savedSession(), AppLanguage.en);
+    await session.signOut();
+    expect(await count(), 0);
   });
 }

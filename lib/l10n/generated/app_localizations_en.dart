@@ -520,14 +520,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'It had already arrived at the first try. Changes made after that were not added.';
 
   @override
-  String get leaveTitle => 'Delete this report?';
+  String get leaveTitle => 'Finish it later?';
 
   @override
   String get leaveText =>
-      'It was not sent. Its photos and text will be deleted.';
-
-  @override
-  String get actionDeleteReport => 'Delete the report';
+      'This report was not sent. Save it as a draft to finish it later, or delete it with its photos.';
 
   @override
   String get mapLabel => 'Map. Move it to change the place under the pin.';
@@ -746,4 +743,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionShowMap => 'Show the map';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications: $count unread',
+      one: 'Notifications: 1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsAll => 'All';
+
+  @override
+  String get notificationsNew => 'Unread';
+
+  @override
+  String get notificationsNone =>
+      'No news yet. You will find the progress of your reports here.';
+
+  @override
+  String get notificationsNoneNew => 'You have read everything.';
+
+  @override
+  String get actionReadAll => 'Mark all as read';
+
+  @override
+  String get notificationUnread => 'Unread';
+
+  @override
+  String get listMayBeOld => 'This list may have changed since.';
+
+  @override
+  String get homeNews => 'Recent updates';
+
+  @override
+  String get draftsTitle => 'Drafts';
+
+  @override
+  String get draftsNone =>
+      'Nothing is waiting here. A report that you save for later stays on this phone.';
+
+  @override
+  String get draftsUnsent => 'Not sent yet';
+
+  @override
+  String get draftUntitled => 'New report';
+
+  @override
+  String get draftUnfinished => 'Not finished';
+
+  @override
+  String get draftQueued => 'Waiting to be sent';
+
+  @override
+  String get draftAttention => 'Needs a change';
+
+  @override
+  String get draftText =>
+      'This report is only on this phone. Deleting it also deletes its photos.';
+
+  @override
+  String get existingOffline =>
+      'Without internet, save this report and finish it later. Everything you entered is kept.';
+
+  @override
+  String get queuedTitle => 'Saved, not sent yet';
+
+  @override
+  String get queuedText =>
+      'The server cannot be reached. Salam sends this report by itself when it can, while the app is open. You find it in Reports, under Drafts.';
+
+  @override
+  String queueSent(String reference) {
+    return 'Report $reference was sent.';
+  }
+
+  @override
+  String get draftSending => 'Being sent';
+
+  @override
+  String get actionSendNow => 'Send now';
+
+  @override
+  String get offlineStrip => 'No internet';
+
+  @override
+  String signOutDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count reports that were not sent will be deleted from this phone.',
+      one: '1 report that was not sent will be deleted from this phone.',
+    );
+    return '$_temp0';
+  }
 }

@@ -1000,23 +1000,17 @@ abstract class AppLocalizations {
   /// **'It had already arrived at the first try. Changes made after that were not added.'**
   String get receiptAlready;
 
-  /// Question before leaving a report that was not sent.
+  /// Asked when the user closes a report that is not finished.
   ///
   /// In en, this message translates to:
-  /// **'Delete this report?'**
+  /// **'Finish it later?'**
   String get leaveTitle;
 
-  /// Below the question before leaving a report.
+  /// Below the question about a report that is not finished.
   ///
   /// In en, this message translates to:
-  /// **'It was not sent. Its photos and text will be deleted.'**
+  /// **'This report was not sent. Save it as a draft to finish it later, or delete it with its photos.'**
   String get leaveText;
-
-  /// Button that leaves a report and deletes it.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete the report'**
-  String get actionDeleteReport;
 
   /// Read aloud for the map of the second step.
   ///
@@ -1383,6 +1377,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show the map'**
   String get actionShowMap;
+
+  /// Title of the page with the news about the reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// Read aloud for the bell with a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Notifications: 1 unread} other{Notifications: {count} unread}}'**
+  String notificationsUnread(int count);
+
+  /// First tab of the notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notificationsAll;
+
+  /// Second tab of the notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsNew;
+
+  /// The list of notifications is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No news yet. You will find the progress of your reports here.'**
+  String get notificationsNone;
+
+  /// No unread notification.
+  ///
+  /// In en, this message translates to:
+  /// **'You have read everything.'**
+  String get notificationsNoneNew;
+
+  /// Button above the notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get actionReadAll;
+
+  /// Read aloud before a notification that was not opened yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationUnread;
+
+  /// Follows an error above a list that is shown anyway.
+  ///
+  /// In en, this message translates to:
+  /// **'This list may have changed since.'**
+  String get listMayBeOld;
+
+  /// Title above the last notifications on the first page.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent updates'**
+  String get homeNews;
+
+  /// Tab with the reports that are still on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get draftsTitle;
+
+  /// Shown without any draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting here. A report that you save for later stays on this phone.'**
+  String get draftsNone;
+
+  /// Title above the drafts on the first page.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get draftsUnsent;
+
+  /// Name of a draft without a category.
+  ///
+  /// In en, this message translates to:
+  /// **'New report'**
+  String get draftUntitled;
+
+  /// State of a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Not finished'**
+  String get draftUnfinished;
+
+  /// State of a finished report that waits for the network.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get draftQueued;
+
+  /// State of a report that the server refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a change'**
+  String get draftAttention;
+
+  /// Shown before continuing or deleting a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'This report is only on this phone. Deleting it also deletes its photos.'**
+  String get draftText;
+
+  /// Shown when the reports nearby cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Without internet, save this report and finish it later. Everything you entered is kept.'**
+  String get existingOffline;
+
+  /// Title when the server could not be reached at the end of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, not sent yet'**
+  String get queuedTitle;
+
+  /// Explains what happens to a report that could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'The server cannot be reached. Salam sends this report by itself when it can, while the app is open. You find it in Reports, under Drafts.'**
+  String get queuedText;
+
+  /// Shown when a waiting report has arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {reference} was sent.'**
+  String queueSent(String reference);
+
+  /// State of a draft that is on its way.
+  ///
+  /// In en, this message translates to:
+  /// **'Being sent'**
+  String get draftSending;
+
+  /// Tries to send a waiting report without delay.
+  ///
+  /// In en, this message translates to:
+  /// **'Send now'**
+  String get actionSendNow;
+
+  /// Above the bottom bar while the phone has no network.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet'**
+  String get offlineStrip;
+
+  /// Warns before a sign-out that drafts will be lost.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 report that was not sent will be deleted from this phone.} other{{count} reports that were not sent will be deleted from this phone.}}'**
+  String signOutDrafts(int count);
 }
 
 class _AppLocalizationsDelegate

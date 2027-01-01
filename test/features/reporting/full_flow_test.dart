@@ -6,6 +6,7 @@ import 'package:salam/app/bottom_bar.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
+import 'package:salam/features/drafts/application/sending_queue.dart';
 import 'package:salam/l10n/language.dart';
 
 import '../../support/auth_data.dart';
@@ -95,9 +96,7 @@ void main() {
     expect(find.byType(BottomBar), findsOneWidget);
   });
 
-  testWidgets('a cut connection, then a retry with the same report', (
-    tester,
-  ) async {
+  testWidgets('a cut connection: the same report leaves later', (tester) async {
     fake.nearby = [nearbyJson()];
     await reportUntilPlace(tester);
     await tap(tester, 'Mine is different');
@@ -105,12 +104,18 @@ void main() {
     fake.sendFailure = const NetworkFailure();
     await tap(tester, 'Send report');
     expect(find.textContaining('never sent twice'), findsOneWidget);
+    await tap(tester, 'Done');
+    expect(find.text('Waiting to be sent'), findsOneWidget);
 
+    // The first try had arrived: only its answer was lost.
     fake
       ..sendFailure = null
       ..isNew = false;
-    await tap(tester, 'Send report');
-    expect(find.textContaining('at the first try'), findsOneWidget);
+    await tester.pump(SendingQueue.delays.first);
+    await tester.pumpAndSettle();
+    expect(find.text('Report BLG-7K2M9QXA was sent.'), findsOneWidget);
+    expect(find.text('Waiting to be sent'), findsNothing);
+    expect(fake.files, isEmpty);
     final [first, second] = fake.drafts;
     expect(second.toJson(), first.toJson());
   });

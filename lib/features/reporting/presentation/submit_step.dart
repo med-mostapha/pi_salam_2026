@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
@@ -10,11 +9,11 @@ import 'package:salam/design/widgets/category_icon.dart';
 import 'package:salam/design/widgets/countdown.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/place_map.dart';
+import 'package:salam/design/widgets/report_photo.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/design/widgets/salam_fields.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
-import 'package:salam/features/reporting/presentation/capture_step.dart';
 import 'package:salam/features/reporting/presentation/flow_failure_text.dart';
 import 'package:salam/features/reporting/presentation/step_page.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -106,12 +105,7 @@ class _SubmitStepState extends ConsumerState<SubmitStep> {
               : (isOn) => controller.changeDetails(peopleInDanger: isOn),
         ),
         Notice.info(l10n.submitVisibility),
-        if (failure != null)
-          Notice.error(switch (failure) {
-            NetworkFailure() || TimeoutFailure() || ServerFailure() =>
-              '${l10n.flowFailure(failure)} ${l10n.sendAgainIsSafe}',
-            _ => l10n.flowFailure(failure),
-          }),
+        if (failure != null) Notice.error(l10n.flowFailure(failure)),
         if (flow.progress case final progress?) ...[
           _Progress(progress),
           SalamButton.secondary(

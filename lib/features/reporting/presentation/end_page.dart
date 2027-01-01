@@ -12,6 +12,7 @@ class EndPage extends StatelessWidget {
     required this.children,
     required this.onDone,
     this.other,
+    this.icon,
     super.key,
   });
 
@@ -24,6 +25,9 @@ class EndPage extends StatelessWidget {
   /// A second action, below the main one.
   final SalamButton? other;
 
+  /// Instead of the sign of success.
+  final IconData? icon;
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -34,10 +38,10 @@ class EndPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.space16,
             children: [
-              const Icon(
-                Icons.check_circle_outline,
+              Icon(
+                icon ?? Icons.check_circle_outline,
                 size: AppSpacing.space64,
-                color: AppColors.resolved,
+                color: icon == null ? AppColors.resolved : AppColors.asphalt,
               ),
               Semantics(
                 header: true,

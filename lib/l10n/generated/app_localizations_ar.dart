@@ -521,13 +521,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'كان البلاغ قد وصل من المحاولة الأولى. ولم تُضف التعديلات التي أُجريت بعدها.';
 
   @override
-  String get leaveTitle => 'هل تريد حذف هذا البلاغ؟';
+  String get leaveTitle => 'هل تريد إكماله لاحقًا؟';
 
   @override
-  String get leaveText => 'لم يُرسل البلاغ بعد. ستُحذف صوره ونصه.';
-
-  @override
-  String get actionDeleteReport => 'حذف البلاغ';
+  String get leaveText =>
+      'لم يُرسَل هذا البلاغ. احفظه كمسودة لإكماله لاحقًا، أو احذفه مع صوره.';
 
   @override
   String get mapLabel => 'خريطة. حرّكها لتغيير المكان تحت الدبوس.';
@@ -743,4 +741,109 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionShowMap => 'عرض الخريطة';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الإشعارات: $count إشعارًا غير مقروء',
+      few: 'الإشعارات: $count إشعارات غير مقروءة',
+      two: 'الإشعارات: إشعاران غير مقروءين',
+      one: 'الإشعارات: إشعار واحد غير مقروء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsAll => 'الكل';
+
+  @override
+  String get notificationsNew => 'غير المقروءة';
+
+  @override
+  String get notificationsNone => 'لا توجد أخبار بعد. ستجد هنا تقدّم بلاغاتك.';
+
+  @override
+  String get notificationsNoneNew => 'لقد قرأت كل شيء.';
+
+  @override
+  String get actionReadAll => 'تحديد الكل كمقروء';
+
+  @override
+  String get notificationUnread => 'غير مقروء';
+
+  @override
+  String get listMayBeOld => 'ربما تغيّرت هذه القائمة منذ ذلك الحين.';
+
+  @override
+  String get homeNews => 'آخر الأخبار';
+
+  @override
+  String get draftsTitle => 'المسودات';
+
+  @override
+  String get draftsNone =>
+      'لا شيء في الانتظار هنا. البلاغ الذي تحفظه لوقت لاحق يبقى على هذا الهاتف.';
+
+  @override
+  String get draftsUnsent => 'لم تُرسَل بعد';
+
+  @override
+  String get draftUntitled => 'بلاغ جديد';
+
+  @override
+  String get draftUnfinished => 'غير مكتمل';
+
+  @override
+  String get draftQueued => 'في انتظار الإرسال';
+
+  @override
+  String get draftAttention => 'يحتاج إلى تعديل';
+
+  @override
+  String get draftText =>
+      'هذا البلاغ موجود على هذا الهاتف فقط. حذفه يحذف صوره أيضًا.';
+
+  @override
+  String get existingOffline =>
+      'بدون إنترنت، احفظ هذا البلاغ وأكمله لاحقًا. كل ما أدخلته محفوظ.';
+
+  @override
+  String get queuedTitle => 'حُفظ ولم يُرسَل بعد';
+
+  @override
+  String get queuedText =>
+      'تعذّر الوصول إلى الخادم. سيرسل سلام هذا البلاغ تلقائيًا عندما يصبح ذلك ممكنًا ما دام التطبيق مفتوحًا. تجده في بلاغاتي ضمن المسودات.';
+
+  @override
+  String queueSent(String reference) {
+    return 'أُرسِل البلاغ $reference.';
+  }
+
+  @override
+  String get draftSending => 'جارٍ الإرسال';
+
+  @override
+  String get actionSendNow => 'أرسل الآن';
+
+  @override
+  String get offlineStrip => 'لا يوجد إنترنت';
+
+  @override
+  String signOutDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سيُحذف من هذا الهاتف $count بلاغ لم يُرسَل.',
+      many: 'سيُحذف من هذا الهاتف $count بلاغًا لم يُرسَل.',
+      few: 'ستُحذف من هذا الهاتف $count بلاغات لم تُرسَل.',
+      two: 'سيُحذف من هذا الهاتف بلاغان لم يُرسَلا.',
+      one: 'سيُحذف من هذا الهاتف بلاغ واحد لم يُرسَل.',
+    );
+    return '$_temp0';
+  }
 }

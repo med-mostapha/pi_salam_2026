@@ -36,9 +36,9 @@ void main() {
       'GET /api/v1/reports/?is_open=true&page=1',
       'GET /api/v1/reports/?is_open=true&page=2',
     ]);
-    expect(first.reports, hasLength(3));
+    expect(first.items, hasLength(3));
     expect(first.hasMore, isTrue);
-    expect(second.reports.first.id, isNot(first.reports.first.id));
+    expect(second.items.first.id, isNot(first.items.first.id));
   });
 
   test('knows the last page', () async {
@@ -76,5 +76,24 @@ void main() {
       repository.readPage(isOpen: true, page: 1),
       throwsA(isA<UnexpectedFailure>()),
     );
+  });
+
+  test('finds my report that was joined to another one', () async {
+    answer = (request) {
+      final isLast = request.uri.queryParameters['page'] == '2';
+      return request.answerJson(200, {
+        'next': isLast ? null : 'http://server/?page=2',
+        'results': [
+          {'id': isLast ? 'mine' : 'x', 'duplicate_of': isLast ? 'main' : 'y'},
+        ],
+      });
+    };
+
+    expect(await repository.findJoinedTo('main'), 'mine');
+    expect(received, [
+      'GET /api/v1/reports/?is_duplicate=true&page_size=100&page=1',
+      'GET /api/v1/reports/?is_duplicate=true&page_size=100&page=2',
+    ]);
+    expect(await repository.findJoinedTo('other'), isNull);
   });
 }

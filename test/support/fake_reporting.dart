@@ -8,11 +8,14 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:latlong2/latlong.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/network/network_status.dart';
 import 'package:salam/core/reports/category.dart';
 import 'package:salam/design/widgets/salam_map.dart';
+import 'package:salam/features/drafts/data/draft_store.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/data/nearby_repository.dart';
+import 'package:salam/features/notifications/data/notification_repository.dart';
 import 'package:salam/features/reporting/data/category_repository.dart';
 import 'package:salam/features/reporting/data/location_service.dart';
 import 'package:salam/features/reporting/data/photo_camera.dart';
@@ -20,8 +23,11 @@ import 'package:salam/features/reporting/data/photo_folder.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
 import 'package:salam/features/reporting/data/report_repository.dart';
 
+import 'fake_drafts.dart';
 import 'fake_my_reports.dart';
+import 'fake_notifications.dart';
 import 'report_data.dart';
+import 'test_database.dart';
 
 /// What the server of the map does.
 enum MapImages { load, fail, hang }
@@ -79,6 +85,17 @@ class FakeReporting
   /// The reports of the user.
   var myReports = FakeMyReports();
 
+  /// The drafts on the phone.
+  var savedDrafts = FakeDrafts();
+
+  /// Whether the phone has a network, after each change.
+  // It lives as long as the test, also when the app restarts.
+  // ignore: close_sinks
+  final network = StreamController<bool>.broadcast();
+
+  /// The news for the user.
+  var notifications = FakeNotifications();
+
   /// The next failure of each part. None means success.
   Exception? cameraFailure;
   Exception? photoFailure;
@@ -128,7 +145,11 @@ class FakeReporting
     categoryRepositoryProvider.overrideWithValue(this),
     nearbyRepositoryProvider.overrideWithValue(this),
     myReportsRepositoryProvider.overrideWithValue(myReports),
+    notificationRepositoryProvider.overrideWithValue(notifications),
     reportRepositoryProvider.overrideWithValue(this),
+    networkChangesProvider.overrideWith((ref) => network.stream),
+    brokenDatabase,
+    draftStoreProvider.overrideWithValue(savedDrafts),
     photoCameraProvider.overrideWithValue(this),
     photoFolderProvider.overrideWithValue(this),
     locationServiceProvider.overrideWithValue(this),
@@ -163,7 +184,11 @@ class FakeReporting
       files.removeAll(photos.toList());
 
   @override
-  Future<void> clear() async => files.clear();
+  Future<List<String>> existing(Iterable<String> photos) async =>
+      photos.where(files.contains).toList();
+
+  @override
+  Future<void> keepOnly(Set<String> photos) async => files.retainAll(photos);
 
   @override
   Future<List<Category>> readCategories() async {

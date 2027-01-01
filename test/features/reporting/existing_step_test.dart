@@ -28,7 +28,7 @@ void main() {
       ProviderScope(
         retry: neverRetry,
         overrides: fake.overrides,
-        child: ExistingStep(onLeave: () {}),
+        child: ExistingStep(onSave: () {}, onLeave: () {}),
       ),
       language: language,
     );

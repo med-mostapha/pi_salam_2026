@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,11 +16,17 @@ import 'package:salam/features/auth/presentation/phone_screen.dart';
 import 'package:salam/features/auth/presentation/unsupported_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
+import 'package:salam/features/drafts/data/saved_draft.dart';
+import 'package:salam/features/drafts/presentation/drafts_list.dart';
 import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
 import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
 import 'package:salam/features/nearby/presentation/home_screen.dart';
 import 'package:salam/features/nearby/presentation/map_screen.dart';
+import 'package:salam/features/notifications/presentation/notifications_button.dart';
+import 'package:salam/features/notifications/presentation/notifications_screen.dart';
+import 'package:salam/features/notifications/presentation/recent_news.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
+import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
@@ -30,6 +38,7 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const newReport = '/new-report';
   static const editName = '/edit-name';
+  static const notifications = '/notifications';
   static String report(String id) => '/report/$id';
 
   /// Signed out.
@@ -58,6 +67,11 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 
   late final GoRouter router;
+  void continueDraft(SavedDraft draft) {
+    unawaited(ref.read(reportFlowProvider.notifier).restore(draft));
+    router.push(AppRoutes.newReport);
+  }
+
   router = GoRouter(
     refreshListenable: access,
     redirect: (context, state) => access.value.redirect(state.matchedLocation),
@@ -71,6 +85,18 @@ final routerProvider = Provider<GoRouter>((ref) {
             (_) => HomeScreen(
               onReport: () => router.push(AppRoutes.newReport),
               onOpenMine: (id) => router.push(AppRoutes.report(id)),
+              actions: [
+                NotificationsButton(
+                  onPressed: () => router.push(AppRoutes.notifications),
+                ),
+              ],
+              sections: [
+                UnsentReports(onContinue: continueDraft),
+                RecentNews(
+                  onOpenReport: (id) => router.push(AppRoutes.report(id)),
+                  onOpenReports: () => router.go(AppRoutes.reports),
+                ),
+              ],
             ),
           ),
           _tab(
@@ -84,6 +110,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             (_) => MyReportsScreen(
               onOpen: (report) => router.push(AppRoutes.report(report.id)),
               onReport: () => router.push(AppRoutes.newReport),
+              drafts: DraftsList(onContinue: continueDraft),
             ),
           ),
           _tab(
@@ -130,6 +157,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.editName,
         builder: (context, state) => NameScreen(onSaved: () => context.pop()),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (context, state) => NotificationsScreen(
+          onOpenReport: (id) => context.push(AppRoutes.report(id)),
+          onOpenReports: () => context.go(AppRoutes.reports),
+        ),
       ),
       GoRoute(
         path: AppRoutes.report(':id'),

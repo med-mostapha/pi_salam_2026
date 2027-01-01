@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/paging/paged.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/my_reports/application/my_reports.dart';
 import 'package:salam/features/my_reports/application/report_detail.dart';
+import 'package:salam/features/my_reports/data/my_report.dart';
 
 import '../../support/auth_data.dart';
 import '../../support/fake_my_reports.dart';
@@ -38,8 +40,8 @@ void main() {
 
   final provider = myReportsProvider(true);
   MyReports controller() => container.read(provider.notifier);
-  MyReportsList list() => container.read(provider).requireValue;
-  List<String> ids() => [for (final report in list().reports) report.id];
+  Paged<MyReport> list() => container.read(provider).requireValue;
+  List<String> ids() => [for (final report in list().items) report.id];
 
   test('adds the next page, without the report that comes twice', () async {
     await container.read(provider.future);

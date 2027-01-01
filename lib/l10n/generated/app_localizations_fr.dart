@@ -524,14 +524,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Il était déjà arrivé au premier essai. Les modifications faites ensuite n\'ont pas été ajoutées.';
 
   @override
-  String get leaveTitle => 'Supprimer ce signalement ?';
+  String get leaveTitle => 'Le terminer plus tard ?';
 
   @override
   String get leaveText =>
-      'Il n\'a pas été envoyé. Ses photos et son texte seront supprimés.';
-
-  @override
-  String get actionDeleteReport => 'Supprimer le signalement';
+      'Ce signalement n\'a pas été envoyé. Enregistrez-le comme brouillon pour le terminer plus tard, ou supprimez-le avec ses photos.';
 
   @override
   String get mapLabel =>
@@ -752,4 +749,106 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionShowMap => 'Afficher la carte';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications: $count non lues',
+      one: 'Notifications: 1 non lue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsAll => 'Toutes';
+
+  @override
+  String get notificationsNew => 'Non lues';
+
+  @override
+  String get notificationsNone =>
+      'Aucune nouvelle pour l\'instant. Vous verrez ici l\'avancement de vos signalements.';
+
+  @override
+  String get notificationsNoneNew => 'Vous avez tout lu.';
+
+  @override
+  String get actionReadAll => 'Tout marquer comme lu';
+
+  @override
+  String get notificationUnread => 'Non lue';
+
+  @override
+  String get listMayBeOld => 'Cette liste a pu changer depuis.';
+
+  @override
+  String get homeNews => 'Dernières nouvelles';
+
+  @override
+  String get draftsTitle => 'Brouillons';
+
+  @override
+  String get draftsNone =>
+      'Rien n\'attend ici. Un signalement enregistré pour plus tard reste sur ce téléphone.';
+
+  @override
+  String get draftsUnsent => 'Pas encore envoyés';
+
+  @override
+  String get draftUntitled => 'Nouveau signalement';
+
+  @override
+  String get draftUnfinished => 'À terminer';
+
+  @override
+  String get draftQueued => 'En attente d\'envoi';
+
+  @override
+  String get draftAttention => 'À corriger';
+
+  @override
+  String get draftText =>
+      'Ce signalement est seulement sur ce téléphone. Le supprimer supprime aussi ses photos.';
+
+  @override
+  String get existingOffline =>
+      'Sans internet, enregistrez ce signalement et terminez-le plus tard. Tout ce que vous avez saisi est gardé.';
+
+  @override
+  String get queuedTitle => 'Enregistré, pas encore envoyé';
+
+  @override
+  String get queuedText =>
+      'Le serveur est injoignable. Salam enverra ce signalement dès que possible, tant que l\'application est ouverte. Vous le trouverez dans Suivi, sous Brouillons.';
+
+  @override
+  String queueSent(String reference) {
+    return 'Le signalement $reference a été envoyé.';
+  }
+
+  @override
+  String get draftSending => 'Envoi en cours';
+
+  @override
+  String get actionSendNow => 'Envoyer maintenant';
+
+  @override
+  String get offlineStrip => 'Pas d\'internet';
+
+  @override
+  String signOutDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count signalements non envoyés seront supprimés de ce téléphone.',
+      one: '1 signalement non envoyé sera supprimé de ce téléphone.',
+    );
+    return '$_temp0';
+  }
 }

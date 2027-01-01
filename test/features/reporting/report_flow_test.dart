@@ -12,6 +12,8 @@ import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/features/drafts/application/drafts.dart';
+import 'package:salam/features/drafts/data/saved_draft.dart';
 import 'package:salam/features/reporting/application/categories.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/photo_camera.dart';
@@ -21,6 +23,7 @@ import 'package:salam/l10n/language.dart';
 
 import '../../support/auth_data.dart';
 import '../../support/fake_auth_repository.dart';
+import '../../support/fake_drafts.dart';
 import '../../support/fake_reporting.dart';
 import '../../support/report_data.dart';
 
@@ -308,20 +311,29 @@ void main() {
       expect(fake.files, isEmpty);
     });
 
-    test('a retry sends the same reference and photos', () async {
-      await reachExisting();
-      fake.sendFailure = const TimeoutFailure();
-      await controller().send();
-      expect(flow().failure, isA<TimeoutFailure>());
-      expect(flow().isSending, isFalse);
+    for (final failure in [
+      const NetworkFailure(),
+      const TimeoutFailure(),
+      const ServerFailure(503),
+    ]) {
+      test('$failure: the report waits in the queue', () async {
+        await reachExisting();
+        fake.sendFailure = failure;
+        await controller().send();
+        await pumpEventQueue();
+        expect(flow().end, isA<ReportQueued>());
 
-      fake.sendFailure = null;
-      await controller().send();
-      final [first, second] = fake.drafts;
-      expect(second.clientRef, first.clientRef);
-      expect(second.photos, first.photos);
-      expect(flow().end, isA<ReportSent>());
-    });
+        final sent = fake.drafts.single;
+        await controller().discard();
+        await pumpEventQueue();
+        final saved = fake.savedDrafts.drafts.values.single;
+        expect(saved.state, DraftState.queued);
+        expect(saved.isOpen, isFalse);
+        expect(saved.content.toJson(), sent.toJson());
+        expect(fake.files, sent.photos.toSet());
+        expect(flow().draft.isEmpty, isTrue);
+      });
+    }
 
     test('two quick taps send once, and Back waits', () async {
       await reachExisting();
@@ -434,15 +446,147 @@ void main() {
       );
 
       expect(flow().draft.photos, isEmpty);
-      expect(fake.files, isEmpty);
+      await pumpEventQueue();
+      expect(await container.read(draftsProvider.future), isEmpty);
+      final me = savedSession().user.id;
+      expect(await fake.savedDrafts.read(me), hasLength(1));
+      expect(fake.files, hasLength(1), reason: 'It waits for its owner.');
     });
 
-    test('signing out deletes it', () async {
+    test('signing out deletes all of their drafts, and no others', () async {
+      final me = savedSession().user.id;
+      for (final (name, owner) in [('mine', me), ('theirs', 'someone-else')]) {
+        final draft = savedDraft(name, state: DraftState.queued);
+        await fake.savedDrafts.write(owner, draft);
+        fake.files.addAll(draft.content.photos);
+      }
       await controller().takePhoto();
       await session().signOut();
+      await pumpEventQueue();
 
       expect(flow().draft.photos, isEmpty);
-      expect(fake.files, isEmpty);
+      expect(await fake.savedDrafts.read(me), isEmpty);
+      expect(await fake.savedDrafts.read('someone-else'), hasLength(1));
+      expect(fake.files, {'/ready/theirs.jpg'});
+    });
+  });
+
+  group('the draft is kept on the phone', () {
+    Future<SavedDraft> saved() async {
+      await pumpEventQueue();
+      return fake.savedDrafts.drafts.values.single;
+    }
+
+    test('after each step, until it is sent', () async {
+      await controller().takePhoto();
+      expect((await saved()).step, 'capture');
+      controller()
+        ..acceptPhotos()
+        ..chooseCategory(pothole);
+      expect((await saved()).step, 'location');
+      await controller().choosePosition(place);
+      controller().changeDetails(description: 'Hole');
+
+      final last = await saved();
+      expect(last.step, 'submit');
+      expect(last.isOpen, isTrue);
+      expect(last.content.toJson(), flow().draft.toJson());
+
+      await controller().send();
+      await pumpEventQueue();
+      expect(fake.savedDrafts.drafts, isEmpty);
+    });
+
+    test('not without its only photo', () async {
+      await controller().takePhoto();
+      await controller().removePhoto('/ready/1.jpg');
+      await pumpEventQueue();
+      expect(fake.savedDrafts.drafts, isEmpty);
+    });
+
+    test('not after a confirmation, unless it is taken back', () async {
+      fake.nearby = [nearbyJson()];
+      await reachExisting();
+      await controller().confirm(flow().found!.single);
+      await pumpEventQueue();
+      expect(fake.savedDrafts.drafts, isEmpty);
+
+      await controller().undoConfirmation();
+      expect((await saved()).step, 'existing');
+    });
+
+    test('and opens again where the user stopped', () async {
+      await reachExisting();
+      controller().changeDetails(description: 'Hole');
+      final content = flow().draft.toJson();
+      await controller().putAside();
+      expect(flow().draft.isEmpty, isTrue);
+      final draft = await saved();
+      expect(draft.isOpen, isFalse);
+
+      await controller().restore(draft);
+      expect(flow().step, ReportStep.submit);
+      expect(flow().draft.toJson(), content);
+      expect((await saved()).isOpen, isTrue);
+    });
+
+    test('a draft whose photos are gone starts at the camera', () async {
+      await reachExisting();
+      controller().changeDetails(description: 'Hole');
+      await controller().putAside();
+      fake.files.clear();
+
+      await controller().restore(await saved());
+      expect(flow().step, ReportStep.capture);
+      expect(flow().draft.description, 'Hole');
+    });
+
+    test('a refused draft opens on the page to change', () async {
+      await reachExisting();
+      await controller().putAside();
+      final draft = (await saved()).copyWith(problems: ['category']);
+
+      await controller().restore(draft);
+      expect(flow().step, ReportStep.category);
+      expect(flow().failure, isA<InvalidRequestFailure>());
+    });
+
+    test('the photo of a closed app joins the open draft', () async {
+      await reachExisting();
+      final draft = await saved();
+      final next = ProviderContainer(
+        retry: neverRetry,
+        overrides: [
+          ...fake.overrides,
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+          savedTokensProvider.overrideWithValue(savedSession().tokens),
+          savedUserProvider.overrideWithValue(savedSession().user),
+        ],
+      );
+      addTearDown(next.dispose);
+      next.listen(reportFlowProvider, (_, _) {});
+      fake
+        ..files.add('/ready/orphan.jpg')
+        ..lostPhoto = '/cache/lost.jpg';
+
+      final restarted = next.read(reportFlowProvider.notifier);
+      expect(await restarted.recoverPhoto(), isTrue);
+      final open = next.read(reportFlowProvider).draft;
+      expect(open.clientRef, draft.id);
+      expect(open.photos, ['/ready/1.jpg', '/ready/lost.jpg']);
+      expect(fake.files, {'/ready/1.jpg', '/ready/lost.jpg'});
+    });
+
+    test('a broken storage does not stop the report', () async {
+      fake
+        ..savedDrafts.isBroken = true
+        ..files.add('/ready/old.jpg');
+      expect(await controller().recoverPhoto(), isFalse);
+      expect(fake.files, {'/ready/old.jpg'}, reason: 'It may be of a draft.');
+
+      await reachExisting();
+      await controller().send();
+      expect(flow().end, isA<ReportSent>());
     });
   });
 }

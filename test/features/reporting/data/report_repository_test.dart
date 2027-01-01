@@ -153,6 +153,21 @@ void main() {
     );
   });
 
+  test('asks for the photo again when its file is gone', () async {
+    File(draft.photos.last).deleteSync();
+    await expectLater(
+      send(),
+      throwsA(
+        isA<InvalidRequestFailure>().having(
+          (failure) => failure.concerns('photos'),
+          'photos',
+          isTrue,
+        ),
+      ),
+    );
+    expect(bodies, isEmpty);
+  });
+
   test('can be stopped', () async {
     final cancel = CancelToken();
     answer = (request) async => cancel.cancel();
