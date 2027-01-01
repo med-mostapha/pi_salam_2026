@@ -70,6 +70,7 @@ void main() {
     await tap(tester, 'Continue');
     await tap(tester, 'Pothole');
     await tap(tester, 'Confirm this place');
+    expect(find.textContaining('Looking for'), findsNothing);
     await tap(tester, 'Save draft');
     expect(find.text('Not sent yet'), findsOneWidget);
 

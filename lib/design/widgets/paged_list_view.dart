@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/paging/paged.dart';
 import 'package:salam/design/tokens/app_colors.dart';
+import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/salam_button.dart';
@@ -76,7 +77,8 @@ class PagedListView<T> extends StatelessWidget {
     // They scroll away: large text needs the whole page for the items.
     final notices = [
       if (failure != null) Notice.error('${l10n.failure(failure)} $oldText'),
-      ?_banner(list),
+      if (_banner(list) case final banner?)
+        ClipRRect(borderRadius: AppRadius.card, child: banner),
     ];
 
     return ListView.separated(

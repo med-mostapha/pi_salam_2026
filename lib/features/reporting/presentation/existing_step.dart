@@ -32,7 +32,9 @@ class ExistingStep extends ConsumerWidget {
 
     return StepPage(
       step: ReportStep.existing,
-      title: found == null ? l10n.existingSearching : l10n.existingTitle,
+      title: found == null && failure == null
+          ? l10n.existingSearching
+          : l10n.existingTitle,
       icon: Icons.travel_explore_outlined,
       onLeave: onLeave,
       children: [
