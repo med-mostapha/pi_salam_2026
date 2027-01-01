@@ -213,5 +213,14 @@
   "mapLocationRefused": "لا يمكن للتطبيق معرفة موقعك، لذلك تعرض الخريطة نواكشوط. اسمح له بذلك، أو حرّك الخريطة.",
   "mapLocationNotFound": "تعذّر تحديد موقعك. حاول مجددًا في الخارج، أو حرّك الخريطة.",
   "actionShowList": "عرض كقائمة",
-  "actionShowMap": "عرض الخريطة"
+  "actionShowMap": "عرض الخريطة",
+  "notificationsTitle": "الإشعارات",
+  "notificationsUnread": "{count, plural, =1{الإشعارات: إشعار واحد غير مقروء} =2{الإشعارات: إشعاران غير مقروءين} few{الإشعارات: {count} إشعارات غير مقروءة} other{الإشعارات: {count} إشعارًا غير مقروء}}",
+  "notificationsAll": "الكل",
+  "notificationsNew": "غير المقروءة",
+  "notificationsNone": "لا توجد أخبار بعد. ستجد هنا تقدّم بلاغاتك.",
+  "notificationsNoneNew": "لقد قرأت كل شيء.",
+  "actionReadAll": "تحديد الكل كمقروء",
+  "notificationUnread": "غير مقروء",
+  "listMayBeOld": "ربما تغيّرت هذه القائمة منذ ذلك الحين."
 }

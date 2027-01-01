@@ -24,6 +24,7 @@ class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({
     required this.onReport,
     required this.onOpenMine,
+    this.actions = const [],
     super.key,
   });
 
@@ -32,6 +33,9 @@ class HomeScreen extends ConsumerStatefulWidget {
 
   /// Opens the report of the user with this id.
   final ValueChanged<String> onOpenMine;
+
+  /// Go in the top bar.
+  final List<Widget> actions;
 
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
@@ -64,7 +68,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final count = view.problem == null ? reports.length : 0;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
+      appBar: AppBar(title: Text(l10n.appTitle), actions: widget.actions),
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColors.asphalt,

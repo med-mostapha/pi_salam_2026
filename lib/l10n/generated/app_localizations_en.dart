@@ -746,4 +746,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionShowMap => 'Show the map';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications: $count unread',
+      one: 'Notifications: 1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsAll => 'All';
+
+  @override
+  String get notificationsNew => 'Unread';
+
+  @override
+  String get notificationsNone =>
+      'No news yet. You will find the progress of your reports here.';
+
+  @override
+  String get notificationsNoneNew => 'You have read everything.';
+
+  @override
+  String get actionReadAll => 'Mark all as read';
+
+  @override
+  String get notificationUnread => 'Unread';
+
+  @override
+  String get listMayBeOld => 'This list may have changed since.';
 }

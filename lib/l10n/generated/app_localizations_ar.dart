@@ -743,4 +743,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionShowMap => 'عرض الخريطة';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'الإشعارات: $count إشعارًا غير مقروء',
+      few: 'الإشعارات: $count إشعارات غير مقروءة',
+      two: 'الإشعارات: إشعاران غير مقروءين',
+      one: 'الإشعارات: إشعار واحد غير مقروء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsAll => 'الكل';
+
+  @override
+  String get notificationsNew => 'غير المقروءة';
+
+  @override
+  String get notificationsNone => 'لا توجد أخبار بعد. ستجد هنا تقدّم بلاغاتك.';
+
+  @override
+  String get notificationsNoneNew => 'لقد قرأت كل شيء.';
+
+  @override
+  String get actionReadAll => 'تحديد الكل كمقروء';
+
+  @override
+  String get notificationUnread => 'غير مقروء';
+
+  @override
+  String get listMayBeOld => 'ربما تغيّرت هذه القائمة منذ ذلك الحين.';
 }

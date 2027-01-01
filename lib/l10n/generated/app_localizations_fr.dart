@@ -752,4 +752,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionShowMap => 'Afficher la carte';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications: $count non lues',
+      one: 'Notifications: 1 non lue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsAll => 'Toutes';
+
+  @override
+  String get notificationsNew => 'Non lues';
+
+  @override
+  String get notificationsNone =>
+      'Aucune nouvelle pour l\'instant. Vous verrez ici l\'avancement de vos signalements.';
+
+  @override
+  String get notificationsNoneNew => 'Vous avez tout lu.';
+
+  @override
+  String get actionReadAll => 'Tout marquer comme lu';
+
+  @override
+  String get notificationUnread => 'Non lue';
+
+  @override
+  String get listMayBeOld => 'Cette liste a pu changer depuis.';
 }

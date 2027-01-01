@@ -38,6 +38,15 @@ final sessionProvider = NotifierProvider<SessionController, SessionState>(
   SessionController.new,
 );
 
+/// The id of the citizen who is signed in. What belongs to one person watches it,
+/// so that the next person starts without it.
+final citizenIdProvider = Provider<String?>(
+  (ref) => switch (ref.watch(sessionProvider)) {
+    SignedIn(:final user) when user.role == UserRole.citizen => user.id,
+    _ => null,
+  },
+);
+
 class SessionController extends Notifier<SessionState> {
   /// How long the user waits for the server before the phone signs out alone.
   static const _signOutLimit = Duration(seconds: 10);

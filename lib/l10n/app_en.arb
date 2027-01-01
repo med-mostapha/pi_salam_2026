@@ -957,5 +957,46 @@
   "actionShowMap": "Show the map",
   "@actionShowMap": {
     "description": "Button of the Map tab, above the list."
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Title of the page with the news about the reports."
+  },
+  "notificationsUnread": "{count, plural, =1{Notifications: 1 unread} other{Notifications: {count} unread}}",
+  "@notificationsUnread": {
+    "description": "Read aloud for the bell with a number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsAll": "All",
+  "@notificationsAll": {
+    "description": "First tab of the notifications."
+  },
+  "notificationsNew": "Unread",
+  "@notificationsNew": {
+    "description": "Second tab of the notifications."
+  },
+  "notificationsNone": "No news yet. You will find the progress of your reports here.",
+  "@notificationsNone": {
+    "description": "The list of notifications is empty."
+  },
+  "notificationsNoneNew": "You have read everything.",
+  "@notificationsNoneNew": {
+    "description": "No unread notification."
+  },
+  "actionReadAll": "Mark all as read",
+  "@actionReadAll": {
+    "description": "Button above the notifications."
+  },
+  "notificationUnread": "Unread",
+  "@notificationUnread": {
+    "description": "Read aloud before a notification that was not opened yet."
+  },
+  "listMayBeOld": "This list may have changed since.",
+  "@listMayBeOld": {
+    "description": "Follows an error above a list that is shown anyway."
   }
 }

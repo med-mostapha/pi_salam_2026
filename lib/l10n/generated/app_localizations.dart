@@ -1383,6 +1383,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show the map'**
   String get actionShowMap;
+
+  /// Title of the page with the news about the reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// Read aloud for the bell with a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Notifications: 1 unread} other{Notifications: {count} unread}}'**
+  String notificationsUnread(int count);
+
+  /// First tab of the notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notificationsAll;
+
+  /// Second tab of the notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationsNew;
+
+  /// The list of notifications is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No news yet. You will find the progress of your reports here.'**
+  String get notificationsNone;
+
+  /// No unread notification.
+  ///
+  /// In en, this message translates to:
+  /// **'You have read everything.'**
+  String get notificationsNoneNew;
+
+  /// Button above the notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get actionReadAll;
+
+  /// Read aloud before a notification that was not opened yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationUnread;
+
+  /// Follows an error above a list that is shown anyway.
+  ///
+  /// In en, this message translates to:
+  /// **'This list may have changed since.'**
+  String get listMayBeOld;
 }
 
 class _AppLocalizationsDelegate

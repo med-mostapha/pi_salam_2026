@@ -11,6 +11,7 @@ import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/design/theme/app_theme.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/data/session.dart';
+import 'package:salam/features/notifications/application/unread_count.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 import 'package:salam/l10n/language.dart';
@@ -58,12 +59,23 @@ class SalamApp extends ConsumerStatefulWidget {
 }
 
 class _SalamAppState extends ConsumerState<SalamApp> {
+  late final AppLifecycleListener _lifecycle;
+
   @override
   void initState() {
     super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: ref.read(unreadCountProvider.notifier).refresh,
+    );
     // The app opens at once with the saved profile, then checks it.
     unawaited(ref.read(sessionProvider.notifier).reload());
     unawaited(_recoverPhoto());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   /// Phones with little memory can close the app behind the camera. The photo
