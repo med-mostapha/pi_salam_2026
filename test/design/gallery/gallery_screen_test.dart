@@ -19,7 +19,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(
       SalamRoot(
-        overrides: [noDatabase],
+        overrides: barePhone,
         config: localConfig(8000),
         savedLanguage: AppLanguage.en,
         savedSession: savedSession(),

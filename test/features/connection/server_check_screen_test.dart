@@ -65,7 +65,7 @@ void main() {
       ProviderScope(
         retry: neverRetry,
         overrides: [
-          noDatabase,
+          ...barePhone,
           appConfigProvider.overrideWithValue(localConfig(8000)),
           connectionRepositoryProvider.overrideWithValue(repository),
         ],

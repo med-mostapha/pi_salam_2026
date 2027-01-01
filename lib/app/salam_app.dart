@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/router.dart';
 import 'package:salam/core/config/app_config.dart';
 import 'package:salam/core/network/api_client.dart';
+import 'package:salam/core/network/network_status.dart';
 import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/design/theme/app_theme.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
@@ -69,6 +70,8 @@ class _SalamAppState extends ConsumerState<SalamApp> {
     super.initState();
     _lifecycle = AppLifecycleListener(
       onResume: () {
+        // Android says nothing of the changes meanwhile.
+        ref.invalidate(networkChangesProvider);
         unawaited(ref.read(unreadCountProvider.notifier).refresh());
         unawaited(ref.read(sendingQueueProvider.notifier).run());
       },

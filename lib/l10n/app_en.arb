@@ -1059,5 +1059,9 @@
   "actionSendNow": "Send now",
   "@actionSendNow": {
     "description": "Tries to send a waiting report without delay."
+  },
+  "offlineStrip": "No internet. Your reports stay on this phone.",
+  "@offlineStrip": {
+    "description": "Above the bottom bar while the phone has no network."
   }
 }

@@ -1521,6 +1521,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send now'**
   String get actionSendNow;
+
+  /// Above the bottom bar while the phone has no network.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Your reports stay on this phone.'**
+  String get offlineStrip;
 }
 
 class _AppLocalizationsDelegate

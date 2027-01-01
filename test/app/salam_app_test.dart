@@ -25,7 +25,7 @@ Future<void> _pumpUntil(WidgetTester tester, Finder finder) async {
 void main() {
   testWidgets('the bars of Android are white with dark icons', (tester) async {
     await tester.pumpWidget(
-      SalamRoot(overrides: [noDatabase], config: localConfig(8000)),
+      SalamRoot(overrides: barePhone, config: localConfig(8000)),
     );
     await tester.pumpAndSettle();
 
@@ -56,9 +56,7 @@ void main() {
     final config = localConfig(server.port);
     Future<void> startApp() async {
       await tester.pumpWidget(const SizedBox());
-      await tester.pumpWidget(
-        SalamRoot(overrides: [noDatabase], config: config),
-      );
+      await tester.pumpWidget(SalamRoot(overrides: barePhone, config: config));
       await openPage(tester, AppRoutes.serverCheck);
     }
 

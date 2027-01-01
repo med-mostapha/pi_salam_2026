@@ -44,4 +44,26 @@ void main() {
     expect(find.text('Recent updates'), findsOneWidget);
     expect(find.byType(NotificationTile), findsOneWidget);
   });
+
+  testWidgets('says when the phone has no network', (tester) async {
+    final fake = FakeReporting();
+    await tester.pumpWidget(
+      SalamRoot(
+        config: localConfig(8000),
+        savedLanguage: AppLanguage.en,
+        savedSession: savedSession(),
+        overrides: fake.overrides,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No internet'), findsNothing);
+
+    fake.network.add(false);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No internet'), findsOneWidget);
+
+    fake.network.add(true);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No internet'), findsNothing);
+  });
 }

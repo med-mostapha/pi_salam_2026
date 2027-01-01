@@ -8,6 +8,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:latlong2/latlong.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/network/network_status.dart';
 import 'package:salam/core/reports/category.dart';
 import 'package:salam/design/widgets/salam_map.dart';
 import 'package:salam/features/drafts/data/draft_store.dart';
@@ -86,6 +87,11 @@ class FakeReporting
   /// The drafts on the phone.
   var savedDrafts = FakeDrafts();
 
+  /// Whether the phone has a network, after each change.
+  // It lives as long as the test, also when the app restarts.
+  // ignore: close_sinks
+  final network = StreamController<bool>.broadcast();
+
   /// The news for the user.
   var notifications = FakeNotifications();
 
@@ -140,6 +146,7 @@ class FakeReporting
     myReportsRepositoryProvider.overrideWithValue(myReports),
     notificationRepositoryProvider.overrideWithValue(notifications),
     reportRepositoryProvider.overrideWithValue(this),
+    networkChangesProvider.overrideWith((ref) => network.stream),
     draftStoreProvider.overrideWithValue(savedDrafts),
     photoCameraProvider.overrideWithValue(this),
     photoFolderProvider.overrideWithValue(this),

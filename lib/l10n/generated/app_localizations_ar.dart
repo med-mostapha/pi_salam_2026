@@ -817,7 +817,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get queuedText =>
-      'تعذّر الوصول إلى الخادم. سيرسل سلام هذا البلاغ تلقائيًا عندما يصبح ذلك ممكنًا ما دام التطبيق مفتوحًا. تجده في البلاغات ضمن المسودات.';
+      'تعذّر الوصول إلى الخادم. سيرسل سلام هذا البلاغ تلقائيًا عندما يصبح ذلك ممكنًا ما دام التطبيق مفتوحًا. تجده في بلاغاتي ضمن المسودات.';
 
   @override
   String queueSent(String reference) {
@@ -829,4 +829,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionSendNow => 'أرسل الآن';
+
+  @override
+  String get offlineStrip => 'لا يوجد إنترنت. تبقى بلاغاتك على هذا الهاتف.';
 }

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:salam/core/network/network_status.dart';
 import 'package:salam/core/storage/app_database.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -25,11 +26,12 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
   );
 }
 
-/// A phone whose storage is broken. For tests that open the app and do not
-/// care about drafts.
-final noDatabase = appDatabaseProvider.overrideWithValue(
-  AppDatabase(factory: _NoDatabase()),
-);
+/// A phone whose storage is broken, with a network that never changes. For
+/// tests that open the app and do not care about them.
+final barePhone = [
+  appDatabaseProvider.overrideWithValue(AppDatabase(factory: _NoDatabase())),
+  networkChangesProvider.overrideWithValue(const Stream.empty()),
+];
 
 class _NoDatabase implements DatabaseFactory {
   @override

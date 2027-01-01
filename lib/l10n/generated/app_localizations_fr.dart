@@ -824,7 +824,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get queuedText =>
-      'Le serveur est injoignable. Salam enverra ce signalement dès que possible, tant que l\'application est ouverte. Vous le trouverez dans Signalements, sous Brouillons.';
+      'Le serveur est injoignable. Salam enverra ce signalement dès que possible, tant que l\'application est ouverte. Vous le trouverez dans Suivi, sous Brouillons.';
 
   @override
   String queueSent(String reference) {
@@ -836,4 +836,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionSendNow => 'Envoyer maintenant';
+
+  @override
+  String get offlineStrip =>
+      'Pas d\'internet. Vos signalements restent sur ce téléphone.';
 }

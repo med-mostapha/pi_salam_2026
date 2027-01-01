@@ -830,4 +830,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionSendNow => 'Send now';
+
+  @override
+  String get offlineStrip => 'No internet. Your reports stay on this phone.';
 }

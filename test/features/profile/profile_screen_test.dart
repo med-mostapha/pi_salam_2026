@@ -39,7 +39,7 @@ void main() {
         savedLanguage: AppLanguage.values.byName(language),
         savedSession: savedSession(language: language),
         overrides: [
-          noDatabase,
+          ...barePhone,
           authRepositoryProvider.overrideWithValue(server),
         ],
       ),

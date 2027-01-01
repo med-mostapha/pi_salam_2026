@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/network/network_status.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/drafts/application/drafts.dart';
 import 'package:salam/features/drafts/data/saved_draft.dart';
@@ -47,6 +48,9 @@ class SendingQueue extends Notifier<Sending> {
     _isBusy = false;
     _failures = 0;
     ref
+      ..listen(networkStatusProvider, (_, hasNetwork) {
+        if (hasNetwork) unawaited(run());
+      })
       ..onDispose(() {
         _timer?.cancel();
         _timer = null;

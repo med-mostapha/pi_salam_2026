@@ -16,7 +16,7 @@ void main() {
         InMemorySharedPreferencesAsync.empty();
     await tester.pumpWidget(
       SalamRoot(
-        overrides: [noDatabase],
+        overrides: barePhone,
         config: localConfig(8000),
         savedLanguage: AppLanguage.fr,
       ),

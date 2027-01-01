@@ -236,5 +236,6 @@
   "queuedText": "Le serveur est injoignable. Salam enverra ce signalement dès que possible, tant que l'application est ouverte. Vous le trouverez dans Suivi, sous Brouillons.",
   "queueSent": "Le signalement {reference} a été envoyé.",
   "draftSending": "Envoi en cours",
-  "actionSendNow": "Envoyer maintenant"
+  "actionSendNow": "Envoyer maintenant",
+  "offlineStrip": "Pas d'internet. Vos signalements restent sur ce téléphone."
 }

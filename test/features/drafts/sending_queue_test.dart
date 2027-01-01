@@ -197,4 +197,18 @@ void main() {
     expect(fake.drafts, isEmpty);
     app.dispose();
   });
+
+  testWidgets('tries again as soon as the network is back', (tester) async {
+    add('one');
+    fake.sendFailure = const NetworkFailure();
+    final app = await start(tester);
+    fake.network.add(false);
+    await tester.pump();
+    fake.sendFailure = null;
+    fake.network.add(true);
+    await tester.pump(const Duration(milliseconds: 1));
+    expect(sent(), ['one', 'one']);
+    expect(left(), isEmpty);
+    app.dispose();
+  });
 }
