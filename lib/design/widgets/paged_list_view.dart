@@ -45,7 +45,16 @@ class PagedListView<T> extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => RefreshIndicator(
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (answer.value?.savedAt case final savedAt?)
+        OfflineBanner(savedAt: savedAt),
+      Expanded(child: _content(context)),
+    ],
+  );
+
+  Widget _content(BuildContext context) => RefreshIndicator(
     color: AppColors.asphalt,
     onRefresh: _refresh,
     child: switch (answer) {

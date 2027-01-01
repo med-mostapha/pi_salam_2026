@@ -25,7 +25,10 @@ void main() {
       ..detail = MyReportDetail.fromJson(reportFixture('closed'));
   });
 
-  Future<void> open(WidgetTester tester) async {
+  Future<FakeReporting> open(WidgetTester tester) async {
+    final reporting = FakeReporting()
+      ..notifications = fake
+      ..myReports = reports;
     await pumpComponent(
       tester,
       NotificationsScreen(
@@ -33,16 +36,14 @@ void main() {
         onOpenReports: () => opened.add('all'),
       ),
       overrides: [
-        ...(FakeReporting()
-              ..notifications = fake
-              ..myReports = reports)
-            .overrides,
+        ...reporting.overrides,
         sessionProvider.overrideWithBuild(
           (ref, _) => SignedIn(savedSession().user),
         ),
       ],
     );
     await tester.pumpAndSettle();
+    return reporting;
   }
 
   testWidgets('shows all the news, or only the unread ones', (tester) async {
@@ -156,5 +157,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(opened, isEmpty);
     expect(find.textContaining('cannot be reached'), findsOneWidget);
+  });
+
+  testWidgets('a copy has its date, and is replaced with the network', (
+    tester,
+  ) async {
+    fake
+      ..savedAt = DateTime(2026, 12, 31, 14, 5)
+      ..add(newsJson('1'));
+    final reporting = await open(tester);
+    expect(find.textContaining('You are offline'), findsOneWidget);
+    expect(find.byType(NotificationTile), findsOneWidget);
+
+    fake.savedAt = null;
+    reporting.network.add(false);
+    await tester.pump();
+    reporting.network.add(true);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('You are offline'), findsNothing);
   });
 }

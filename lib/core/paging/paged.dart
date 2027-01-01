@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/network/network_status.dart';
 
-/// One page of a list on the server.
-typedef PageOf<T> = ({List<T> items, bool hasMore});
+/// One page of a list on the server. Only a copy has a date.
+typedef PageOf<T> = ({List<T> items, bool hasMore, DateTime? savedAt});
 
 /// The part of a list on the server that was read so far.
 class Paged<T> {
@@ -11,6 +12,7 @@ class Paged<T> {
     required this.hasMore,
     this.nextPage = 2,
     this.moreFailure,
+    this.savedAt,
   });
 
   const Paged.empty() : this(items: const [], hasMore: false);
@@ -22,11 +24,15 @@ class Paged<T> {
   /// Why the next page is missing.
   final ApiFailure? moreFailure;
 
+  /// When the server gave this list, if it cannot be reached now.
+  final DateTime? savedAt;
+
   Paged<T> withItems(List<T> items) => Paged(
     items: items,
     hasMore: hasMore,
     nextPage: nextPage,
     moreFailure: moreFailure,
+    savedAt: savedAt,
   );
 }
 
@@ -39,9 +45,19 @@ abstract class PagedNotifier<T> extends AsyncNotifier<Paged<T>> {
 
   String idOf(T item);
 
+  /// Reads the first page. Call it from [build]: when the network comes back,
+  /// a list that is missing or old is read again.
   Future<Paged<T>> readFirst() async {
+    ref.listen(networkStatusProvider, (_, hasNetwork) {
+      final isOld = state.hasError || state.value?.savedAt != null;
+      if (hasNetwork && isOld) ref.invalidateSelf();
+    });
     final page = await readPage(1);
-    return Paged(items: page.items, hasMore: page.hasMore);
+    return Paged(
+      items: page.items,
+      hasMore: page.hasMore,
+      savedAt: page.savedAt,
+    );
   }
 
   /// Adds the next page.

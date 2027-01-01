@@ -30,6 +30,9 @@ class FakeNotifications implements NotificationRepository {
   Exception? failure;
   Completer<void>? pause;
 
+  /// Set when the pages are copies.
+  DateTime? savedAt;
+
   void add(Map<String, Object?> json) =>
       news.add(AppNotification.fromJson(json));
 
@@ -55,6 +58,7 @@ class FakeNotifications implements NotificationRepository {
     return (
       items: all.skip(start).take(pageSize).toList(),
       hasMore: all.length > start + pageSize,
+      savedAt: savedAt,
     );
   }
 

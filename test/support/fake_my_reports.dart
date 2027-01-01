@@ -30,6 +30,9 @@ class FakeMyReports implements MyReportsRepository {
   /// Holds the answers back until it completes.
   Completer<void>? pause;
 
+  /// Set when the pages are copies.
+  DateTime? savedAt;
+
   @override
   Future<PageOf<MyReport>> readPage({
     required bool isOpen,
@@ -44,6 +47,7 @@ class FakeMyReports implements MyReportsRepository {
     return (
       items: pages[page - 1],
       hasMore: hasBrokenEnd || page < pages.length,
+      savedAt: savedAt,
     );
   }
 

@@ -28,6 +28,17 @@ class AppDatabase {
       ''',
       'CREATE INDEX drafts_owner ON drafts (owner, created_at)',
     ],
+    [
+      '''
+      CREATE TABLE copies (
+        owner TEXT NOT NULL,
+        name TEXT NOT NULL,
+        content TEXT NOT NULL,
+        saved_at INTEGER NOT NULL,
+        PRIMARY KEY (owner, name)
+      )
+      ''',
+    ],
   ];
 
   final DatabaseFactory? _factory;
