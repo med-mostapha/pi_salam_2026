@@ -998,5 +998,9 @@
   "listMayBeOld": "This list may have changed since.",
   "@listMayBeOld": {
     "description": "Follows an error above a list that is shown anyway."
+  },
+  "homeNews": "Recent updates",
+  "@homeNews": {
+    "description": "Title above the last notifications on the first page."
   }
 }

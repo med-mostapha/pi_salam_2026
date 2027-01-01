@@ -222,5 +222,6 @@
   "notificationsNoneNew": "لقد قرأت كل شيء.",
   "actionReadAll": "تحديد الكل كمقروء",
   "notificationUnread": "غير مقروء",
-  "listMayBeOld": "ربما تغيّرت هذه القائمة منذ ذلك الحين."
+  "listMayBeOld": "ربما تغيّرت هذه القائمة منذ ذلك الحين.",
+  "homeNews": "آخر الأخبار"
 }

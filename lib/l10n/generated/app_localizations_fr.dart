@@ -788,4 +788,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get listMayBeOld => 'Cette liste a pu changer depuis.';
+
+  @override
+  String get homeNews => 'Dernières nouvelles';
 }

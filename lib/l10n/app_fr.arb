@@ -222,5 +222,6 @@
   "notificationsNoneNew": "Vous avez tout lu.",
   "actionReadAll": "Tout marquer comme lu",
   "notificationUnread": "Non lue",
-  "listMayBeOld": "Cette liste a pu changer depuis."
+  "listMayBeOld": "Cette liste a pu changer depuis.",
+  "homeNews": "Dernières nouvelles"
 }

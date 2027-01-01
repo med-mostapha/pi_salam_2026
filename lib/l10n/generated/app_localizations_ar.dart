@@ -780,4 +780,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get listMayBeOld => 'ربما تغيّرت هذه القائمة منذ ذلك الحين.';
+
+  @override
+  String get homeNews => 'آخر الأخبار';
 }

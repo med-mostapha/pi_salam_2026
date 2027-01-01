@@ -15,6 +15,8 @@ import 'package:salam/features/nearby/application/nearby_reports.dart';
 import 'package:salam/features/nearby/presentation/location_problem_view.dart';
 import 'package:salam/features/nearby/presentation/nearby_card.dart';
 import 'package:salam/features/nearby/presentation/nearby_sheet.dart';
+import 'package:salam/features/notifications/application/notifications.dart';
+import 'package:salam/features/notifications/application/unread_count.dart';
 import 'package:salam/features/reporting/data/location_service.dart';
 import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -25,6 +27,7 @@ class HomeScreen extends ConsumerStatefulWidget {
     required this.onReport,
     required this.onOpenMine,
     this.actions = const [],
+    this.sections = const [],
     super.key,
   });
 
@@ -36,6 +39,9 @@ class HomeScreen extends ConsumerStatefulWidget {
 
   /// Go in the top bar.
   final List<Widget> actions;
+
+  /// Go below the Report button.
+  final List<Widget> sections;
 
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
@@ -73,7 +79,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         child: RefreshIndicator(
           color: AppColors.asphalt,
           onRefresh: () {
-            ref.invalidate(myReportsProvider);
+            ref
+              ..invalidate(myReportsProvider)
+              ..invalidate(notificationsProvider)
+              ..invalidate(unreadCountProvider);
             return _search(mayAsk: false);
           },
           child: CustomScrollView(
@@ -107,6 +116,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      ...widget.sections,
                       LatestReport(onOpen: widget.onOpenMine),
                       SectionTitle(l10n.homeNearby),
                     ],

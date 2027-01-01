@@ -1437,6 +1437,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This list may have changed since.'**
   String get listMayBeOld;
+
+  /// Title above the last notifications on the first page.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent updates'**
+  String get homeNews;
 }
 
 class _AppLocalizationsDelegate

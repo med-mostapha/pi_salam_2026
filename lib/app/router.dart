@@ -20,6 +20,7 @@ import 'package:salam/features/nearby/presentation/home_screen.dart';
 import 'package:salam/features/nearby/presentation/map_screen.dart';
 import 'package:salam/features/notifications/presentation/notifications_button.dart';
 import 'package:salam/features/notifications/presentation/notifications_screen.dart';
+import 'package:salam/features/notifications/presentation/recent_news.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -77,6 +78,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               actions: [
                 NotificationsButton(
                   onPressed: () => router.push(AppRoutes.notifications),
+                ),
+              ],
+              sections: [
+                RecentNews(
+                  onOpenReport: (id) => router.push(AppRoutes.report(id)),
+                  onOpenReports: () => router.go(AppRoutes.reports),
                 ),
               ],
             ),

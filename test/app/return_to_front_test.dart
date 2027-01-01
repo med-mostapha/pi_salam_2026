@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:salam/app/salam_app.dart';
+import 'package:salam/features/notifications/presentation/notification_tile.dart';
 import 'package:salam/l10n/language.dart';
 
 import '../support/auth_data.dart';
@@ -25,6 +26,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('1'), findsNothing);
+    expect(find.text('Recent updates'), findsNothing);
 
     fake.notifications.add(newsJson('1'));
     for (final state in [
@@ -39,5 +41,7 @@ void main() {
     }
     await tester.pumpAndSettle();
     expect(find.text('1'), findsOneWidget);
+    expect(find.text('Recent updates'), findsOneWidget);
+    expect(find.byType(NotificationTile), findsOneWidget);
   });
 }
