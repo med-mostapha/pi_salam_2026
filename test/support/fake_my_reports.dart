@@ -17,6 +17,11 @@ class FakeMyReports implements MyReportsRepository {
   var open = <List<MyReport>>[[]];
   var finished = <List<MyReport>>[[]];
   MyReportDetail? detail;
+
+  /// The reports of the user that were joined, by the id of the main one. The
+  /// user cannot read these main reports.
+  final joined = <String, String>{};
+  final missing = <String>{};
   Exception? failure;
 
   /// Whether the server announces a next page, and then fails to give it.
@@ -48,7 +53,16 @@ class FakeMyReports implements MyReportsRepository {
     final failure = this.failure;
     await pause?.future;
     if (failure != null) throw failure;
+    if (joined.containsKey(id) || missing.contains(id)) {
+      throw const NotFoundFailure();
+    }
     return detail!;
+  }
+
+  @override
+  Future<String?> findJoinedTo(String mainId) async {
+    calls.add('joined to $mainId');
+    return joined[mainId];
   }
 }
 

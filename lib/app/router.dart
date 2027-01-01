@@ -141,7 +141,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.notifications,
-        builder: (context, state) => const NotificationsScreen(),
+        builder: (context, state) => NotificationsScreen(
+          onOpenReport: (id) => context.push(AppRoutes.report(id)),
+          onOpenReports: () => context.go(AppRoutes.reports),
+        ),
       ),
       GoRoute(
         path: AppRoutes.report(':id'),

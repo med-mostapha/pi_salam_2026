@@ -6,13 +6,21 @@ import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/notifications/application/notifications.dart';
 import 'package:salam/features/notifications/application/read_news.dart';
 import 'package:salam/features/notifications/application/unread_count.dart';
-import 'package:salam/features/notifications/presentation/notification_tile.dart';
+import 'package:salam/features/notifications/presentation/news_item.dart';
 import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The news about the reports of the user.
 class NotificationsScreen extends StatelessWidget {
-  const NotificationsScreen({super.key});
+  const NotificationsScreen({
+    required this.onOpenReport,
+    required this.onOpenReports,
+    super.key,
+  });
+
+  /// Opens the report of the user with this id.
+  final ValueChanged<String> onOpenReport;
+  final VoidCallback onOpenReports;
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +41,16 @@ class NotificationsScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: const SafeArea(
+        body: SafeArea(
           child: TabBarView(
-            children: [_News(onlyUnread: false), _News(onlyUnread: true)],
+            children: [
+              for (final onlyUnread in [false, true])
+                _News(
+                  onlyUnread: onlyUnread,
+                  onOpenReport: onOpenReport,
+                  onOpenReports: onOpenReports,
+                ),
+            ],
           ),
         ),
       ),
@@ -80,9 +95,15 @@ class _ReadAllButtonState extends ConsumerState<_ReadAllButton> {
 }
 
 class _News extends ConsumerWidget {
-  const _News({required this.onlyUnread});
+  const _News({
+    required this.onlyUnread,
+    required this.onOpenReport,
+    required this.onOpenReports,
+  });
 
   final bool onlyUnread;
+  final ValueChanged<String> onOpenReport;
+  final VoidCallback onOpenReports;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -107,9 +128,10 @@ class _News extends ConsumerWidget {
             ? l10n.notificationsNoneNew
             : l10n.notificationsNone,
       ),
-      itemBuilder: (news) => NotificationTile(
+      itemBuilder: (news) => NewsItem(
         news,
-        onTap: () => ref.read(readNewsProvider.notifier).markRead(news),
+        onOpenReport: onOpenReport,
+        onOpenReports: onOpenReports,
       ),
     );
   }

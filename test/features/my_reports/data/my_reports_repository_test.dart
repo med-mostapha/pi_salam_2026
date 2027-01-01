@@ -77,4 +77,23 @@ void main() {
       throwsA(isA<UnexpectedFailure>()),
     );
   });
+
+  test('finds my report that was joined to another one', () async {
+    answer = (request) {
+      final isLast = request.uri.queryParameters['page'] == '2';
+      return request.answerJson(200, {
+        'next': isLast ? null : 'http://server/?page=2',
+        'results': [
+          {'id': isLast ? 'mine' : 'x', 'duplicate_of': isLast ? 'main' : 'y'},
+        ],
+      });
+    };
+
+    expect(await repository.findJoinedTo('main'), 'mine');
+    expect(received, [
+      'GET /api/v1/reports/?is_duplicate=true&page_size=100&page=1',
+      'GET /api/v1/reports/?is_duplicate=true&page_size=100&page=2',
+    ]);
+    expect(await repository.findJoinedTo('other'), isNull);
+  });
 }

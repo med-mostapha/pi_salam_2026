@@ -2,27 +2,41 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/my_reports/data/my_report.dart';
 import 'package:salam/features/notifications/presentation/notification_tile.dart';
 import 'package:salam/features/notifications/presentation/notifications_screen.dart';
 
 import '../../support/auth_data.dart';
+import '../../support/fake_my_reports.dart';
 import '../../support/fake_notifications.dart';
 import '../../support/fake_reporting.dart';
+import '../../support/fixtures.dart';
 import '../../support/pump_component.dart';
 
 void main() {
   late FakeNotifications fake;
+  late FakeMyReports reports;
+  late List<String> opened;
   setUp(() {
     FlutterSecureStorage.setMockInitialValues({});
     fake = FakeNotifications();
+    opened = [];
+    reports = FakeMyReports()
+      ..detail = MyReportDetail.fromJson(reportFixture('closed'));
   });
 
   Future<void> open(WidgetTester tester) async {
     await pumpComponent(
       tester,
-      const NotificationsScreen(),
+      NotificationsScreen(
+        onOpenReport: opened.add,
+        onOpenReports: () => opened.add('all'),
+      ),
       overrides: [
-        ...(FakeReporting()..notifications = fake).overrides,
+        ...(FakeReporting()
+              ..notifications = fake
+              ..myReports = reports)
+            .overrides,
         sessionProvider.overrideWithBuild(
           (ref, _) => SignedIn(savedSession().user),
         ),
@@ -114,5 +128,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(dots(tester), [true, true]);
     expect(find.byTooltip('Mark all as read'), findsNothing);
+  });
+
+  testWidgets('opens the report, mine or the one that was joined', (
+    tester,
+  ) async {
+    fake
+      ..add(newsJson('1', report: 'mine'))
+      ..add(newsJson('2', report: 'main'))
+      ..add(newsJson('3', report: 'gone'));
+    reports
+      ..joined['main'] = 'my joined one'
+      ..missing.add('gone');
+    await open(tester);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.byType(NotificationTile).at(i));
+      await tester.pumpAndSettle();
+    }
+    expect(opened, ['mine', 'my joined one', 'all']);
+  });
+
+  testWidgets('says why the report does not open', (tester) async {
+    fake.add(newsJson('1'));
+    reports.failure = const NetworkFailure();
+    await open(tester);
+    await tester.tap(find.byType(NotificationTile));
+    await tester.pumpAndSettle();
+    expect(opened, isEmpty);
+    expect(find.textContaining('cannot be reached'), findsOneWidget);
   });
 }
