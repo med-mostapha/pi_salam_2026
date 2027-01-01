@@ -13,6 +13,7 @@ import 'package:salam/features/connection/data/connection_repository.dart';
 
 import '../../support/local_server.dart';
 import '../../support/open_page.dart';
+import '../../support/test_database.dart';
 
 /// Each check waits until the test completes or fails it.
 class _FakeRepository implements ConnectionRepository {
@@ -64,6 +65,7 @@ void main() {
       ProviderScope(
         retry: neverRetry,
         overrides: [
+          noDatabase,
           appConfigProvider.overrideWithValue(localConfig(8000)),
           connectionRepositoryProvider.overrideWithValue(repository),
         ],

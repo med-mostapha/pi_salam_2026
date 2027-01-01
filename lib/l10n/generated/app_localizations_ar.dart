@@ -521,13 +521,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'كان البلاغ قد وصل من المحاولة الأولى. ولم تُضف التعديلات التي أُجريت بعدها.';
 
   @override
-  String get leaveTitle => 'هل تريد حذف هذا البلاغ؟';
+  String get leaveTitle => 'هل تريد إكماله لاحقًا؟';
 
   @override
-  String get leaveText => 'لم يُرسل البلاغ بعد. ستُحذف صوره ونصه.';
-
-  @override
-  String get actionDeleteReport => 'حذف البلاغ';
+  String get leaveText =>
+      'لم يُرسَل هذا البلاغ. احفظه كمسودة لإكماله لاحقًا، أو احذفه مع صوره.';
 
   @override
   String get mapLabel => 'خريطة. حرّكها لتغيير المكان تحت الدبوس.';

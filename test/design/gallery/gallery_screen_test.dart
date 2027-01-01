@@ -9,6 +9,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 import '../../support/auth_data.dart';
 import '../../support/local_server.dart';
+import '../../support/test_database.dart';
 
 void main() {
   testWidgets('the language and the text size can be changed', (tester) async {
@@ -18,6 +19,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(
       SalamRoot(
+        overrides: [noDatabase],
         config: localConfig(8000),
         savedLanguage: AppLanguage.en,
         savedSession: savedSession(),

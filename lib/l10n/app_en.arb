@@ -687,17 +687,13 @@
   "@receiptAlready": {
     "description": "Text when an earlier try had reached the server."
   },
-  "leaveTitle": "Delete this report?",
+  "leaveTitle": "Finish it later?",
   "@leaveTitle": {
-    "description": "Question before leaving a report that was not sent."
+    "description": "Asked when the user closes a report that is not finished."
   },
-  "leaveText": "It was not sent. Its photos and text will be deleted.",
+  "leaveText": "This report was not sent. Save it as a draft to finish it later, or delete it with its photos.",
   "@leaveText": {
-    "description": "Below the question before leaving a report."
-  },
-  "actionDeleteReport": "Delete the report",
-  "@actionDeleteReport": {
-    "description": "Button that leaves a report and deletes it."
+    "description": "Below the question about a report that is not finished."
   },
   "mapLabel": "Map. Move it to change the place under the pin.",
   "@mapLabel": {

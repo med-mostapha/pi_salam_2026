@@ -19,6 +19,7 @@ import '../../support/fake_auth_repository.dart';
 import '../../support/local_server.dart';
 import '../../support/open_page.dart';
 import '../../support/phone_view.dart';
+import '../../support/test_database.dart';
 
 void main() {
   late FakeAuthRepository server;
@@ -37,7 +38,10 @@ void main() {
         config: localConfig(8000),
         savedLanguage: AppLanguage.values.byName(language),
         savedSession: savedSession(language: language),
-        overrides: [authRepositoryProvider.overrideWithValue(server)],
+        overrides: [
+          noDatabase,
+          authRepositoryProvider.overrideWithValue(server),
+        ],
       ),
     );
     await openPage(tester, AppRoutes.profile);

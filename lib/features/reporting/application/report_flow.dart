@@ -7,6 +7,8 @@ import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/reports/category.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/data/user.dart';
+import 'package:salam/features/drafts/application/drafts.dart';
+import 'package:salam/features/drafts/data/saved_draft.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/data/nearby_repository.dart';
 import 'package:salam/features/reporting/application/categories.dart';
@@ -137,7 +139,8 @@ final reportFlowProvider = NotifierProvider<ReportFlowController, ReportFlow>(
 /// Leads from the first photo to the receipt.
 ///
 /// It outlives its pages: when the session expires on the way, the user finds
-/// the same draft after signing in again.
+/// the same draft after signing in again. Each change is also saved, so that
+/// nothing is lost when the app closes.
 class ReportFlowController extends Notifier<ReportFlow> {
   /// Whose draft it is.
   String? _owner;
@@ -147,6 +150,7 @@ class ReportFlowController extends Notifier<ReportFlow> {
   CancelToken? _sending;
 
   PhotoFolder get _folder => ref.read(photoFolderProvider);
+  Drafts get _drafts => ref.read(draftsProvider.notifier);
   NearbyRepository get _nearby => ref.read(nearbyRepositoryProvider);
 
   @override
@@ -159,10 +163,44 @@ class ReportFlowController extends Notifier<ReportFlow> {
         SignedOut() => null,
       };
       if (owner == _owner) return;
+      unawaited(owner == null ? discard() : putAside());
       _owner = owner;
-      unawaited(discard());
     });
+    listenSelf(_save);
     return ReportFlow(draft: ReportDraft.empty());
+  }
+
+  /// Saves what has changed since [before].
+  void _save(ReportFlow? before, ReportFlow flow) {
+    final isKnown =
+        before != null &&
+        identical(before.draft, flow.draft) &&
+        before.step == flow.step &&
+        before.end == flow.end;
+    if (isKnown) return;
+    if (flow.end != null) {
+      // Nothing is left to do. Taking a confirmation back saves it again.
+      unawaited(_drafts.remove(flow.draft.clientRef));
+    } else if (!flow.draft.isEmpty) {
+      unawaited(_write(flow, isOpen: true));
+    } else if (before?.draft.clientRef == flow.draft.clientRef) {
+      // The user has just removed the only photo.
+      unawaited(_drafts.remove(flow.draft.clientRef));
+    }
+  }
+
+  Future<void> _write(ReportFlow flow, {required bool isOpen}) async {
+    final owner = _owner;
+    if (owner == null) return;
+    await _drafts.save(
+      owner,
+      SavedDraft(
+        content: flow.draft,
+        step: flow.step.name,
+        createdAt: clock.now(),
+        isOpen: isOpen,
+      ),
+    );
   }
 
   /// Opens the camera, for one more photo or instead of [replaced].
@@ -200,14 +238,19 @@ class ReportFlowController extends Notifier<ReportFlow> {
     if (place >= 0) await folder.delete([replaced!]);
   }
 
-  /// Starts a report with the photo that the last run of the app did not
-  /// receive. False when there is none. Call it once, at the start.
+  /// Goes on with the photo that the last run of the app did not receive, in the
+  /// draft that was open. False when there is none. Call it once, at the start.
   Future<bool> recoverPhoto() async {
     final folder = _folder;
     final camera = ref.read(photoCameraProvider);
-    // Drafts are not saved, so the photos of the last run are of no use.
-    await folder.keepOnly({});
+    final drafts = _drafts;
+    final owner = _owner;
+    // The others were left by a run that stopped too early.
+    final photos = await drafts.readPhotos();
+    if (photos != null) await folder.keepOnly(photos);
     final source = await camera.recover();
+    if (!ref.mounted) return false;
+    final open = owner == null ? null : await drafts.takeOpen(owner);
     if (source == null || !ref.mounted) return false;
     final isCitizen = switch (ref.read(sessionProvider)) {
       SignedIn(:final user) => user.role == UserRole.citizen,
@@ -218,8 +261,12 @@ class ReportFlowController extends Notifier<ReportFlow> {
       return false;
     }
 
+    final hasPlace =
+        open != null && open.content.photos.length < ReportDraft.maxPhotos;
+    state = hasPlace
+        ? ReportFlow(draft: open.content, isPreparing: true)
+        : state.next(isPreparing: true);
     final draft = state.draft.clientRef;
-    state = state.next(isPreparing: true);
     String? photo;
     try {
       photo = await folder.prepare(source);
@@ -230,8 +277,15 @@ class ReportFlowController extends Notifier<ReportFlow> {
       await folder.delete([?photo]);
       return false;
     }
-    state = state.next(draft: state.draft.copyWith(photos: [?photo]));
-    return photo != null;
+    if (photo == null) {
+      state = state.next();
+      await putAside();
+      return false;
+    }
+    state = state.next(
+      draft: state.draft.copyWith(photos: [...state.draft.photos, photo]),
+    );
+    return true;
   }
 
   Future<void> removePhoto(String photo) async {
@@ -358,8 +412,9 @@ class ReportFlowController extends Notifier<ReportFlow> {
             },
           );
       if (!_isStill(draft.clientRef)) return;
+      final folder = _folder;
       state = state.withEnd(ReportSent(report));
-      await _folder.delete(draft.photos);
+      await folder.delete(draft.photos);
     } on ApiFailure catch (failure) {
       if (_isStill(draft.clientRef)) _handleRefusal(failure);
     }
@@ -376,20 +431,21 @@ class ReportFlowController extends Notifier<ReportFlow> {
       case InvalidRequestFailure():
         // Someone may have just disabled the category.
         if (failure.concerns('category')) ref.invalidate(categoriesProvider);
-        state = state.next(
-          failure: failure,
-          step: failure.concerns('photos')
-              ? ReportStep.capture
-              : failure.concerns('category')
-              ? ReportStep.category
-              : failure.concerns('latitude') || failure.concerns('longitude')
-              ? ReportStep.location
-              : ReportStep.submit,
-        );
+        state = state.next(failure: failure, step: _stepFor(failure));
       default:
         state = state.next(failure: failure);
     }
   }
+
+  /// The page that can solve what the server refused.
+  static ReportStep _stepFor(InvalidRequestFailure failure) =>
+      failure.concerns('photos')
+      ? ReportStep.capture
+      : failure.concerns('category')
+      ? ReportStep.category
+      : failure.concerns('latitude') || failure.concerns('longitude')
+      ? ReportStep.location
+      : ReportStep.submit;
 
   void stopSending() => _sending?.cancel();
 
@@ -411,14 +467,68 @@ class ReportFlowController extends Notifier<ReportFlow> {
     return true;
   }
 
+  /// Opens a saved draft where the user stopped.
+  Future<void> restore(SavedDraft saved) async {
+    if (state.draft.clientRef == saved.id) return;
+    await putAside();
+    final photos = await _folder.existing(saved.content.photos);
+    if (!ref.mounted) return;
+    final draft = saved.content.copyWith(photos: photos);
+    final problems = InvalidRequestFailure({
+      for (final field in saved.problems) field: const [],
+    });
+    var step = ReportStep.values.asNameMap()[saved.step] ?? ReportStep.capture;
+    if (saved.problems.isNotEmpty) step = _stepFor(problems);
+    // A page needs what the pages before it gave.
+    final last = photos.isEmpty
+        ? ReportStep.capture
+        : draft.category == null
+        ? ReportStep.category
+        : draft.position == null
+        ? ReportStep.location
+        : ReportStep.submit;
+    if (step.index > last.index) step = last;
+
+    state = ReportFlow(
+      draft: draft,
+      step: step,
+      failure: saved.problems.isEmpty ? null : problems,
+    );
+    if (step == ReportStep.existing) await findExisting();
+  }
+
+  /// Keeps the draft for later, and gets ready for the next report.
+  Future<void> putAside() async {
+    if (!ref.mounted) return;
+    final flow = state;
+    _reset();
+    if (flow.end == null && !flow.draft.isEmpty) {
+      await _write(flow, isOpen: false);
+    }
+  }
+
+  /// Forgets a saved draft and its photos.
+  Future<void> delete(SavedDraft saved) async {
+    if (state.draft.clientRef == saved.id) return discard();
+    final folder = _folder;
+    await _drafts.remove(saved.id);
+    await folder.delete(saved.content.photos);
+  }
+
+  void _reset() {
+    _search++;
+    _sending?.cancel();
+    state = ReportFlow(draft: ReportDraft.empty());
+  }
+
   /// Forgets the draft and its photos, and gets ready for the next report.
   Future<void> discard() async {
     if (!ref.mounted) return;
-    _search++;
-    _sending?.cancel();
-    final photos = state.draft.photos;
-    state = ReportFlow(draft: ReportDraft.empty());
-    await _folder.delete(photos);
+    final draft = state.draft;
+    final folder = _folder;
+    _reset();
+    await _drafts.remove(draft.clientRef);
+    await folder.delete(draft.photos);
   }
 
   /// Whether the user still works on the same draft after a wait.

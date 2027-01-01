@@ -62,14 +62,14 @@ void main() {
   testWidgets('asks before a photo is lost', (tester) async {
     await openWithPhoto(tester);
     await tap(tester, find.byTooltip('Close'));
-    expect(find.text('Delete this report?'), findsOneWidget);
+    expect(find.text('Finish it later?'), findsOneWidget);
 
     await tap(tester, find.text('Cancel'));
     expect(find.byType(ReportPhoto), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    await tap(tester, find.text('Delete the report'));
+    await tap(tester, find.text('Delete draft'));
     expect(find.byType(BottomBar), findsOneWidget);
     expect(fake.files, isEmpty);
 
@@ -95,7 +95,7 @@ void main() {
   ) async {
     await openWithPhoto(tester);
     await tap(tester, find.byTooltip('Close'));
-    await tester.tap(find.text('Delete the report'));
+    await tester.tap(find.text('Delete draft'));
     for (var i = 0; i < 40; i++) {
       await tester.pump(const Duration(milliseconds: 10));
       expect(find.text('Take a photo'), findsNothing);
@@ -130,7 +130,19 @@ void main() {
 
     unawaited(tester.binding.handlePopRoute());
     await tester.pumpAndSettle();
-    await tap(tester, find.text('Delete the report'));
+    await tap(tester, find.text('Delete draft'));
     expect(find.byType(BottomBar), findsOneWidget);
+  });
+
+  testWidgets('keeps the draft for later', (tester) async {
+    await openWithPhoto(tester);
+    await tap(tester, find.byTooltip('Close'));
+    await tap(tester, find.text('Save draft'));
+    expect(find.byType(BottomBar), findsOneWidget);
+    expect(fake.files, hasLength(1));
+    expect(fake.savedDrafts.drafts.values.single.isOpen, isFalse);
+
+    await tap(tester, find.text('Report'));
+    expect(find.byType(ReportPhoto), findsNothing, reason: 'A new report.');
   });
 }

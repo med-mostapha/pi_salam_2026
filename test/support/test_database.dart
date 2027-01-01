@@ -24,3 +24,15 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
     path: path,
   );
 }
+
+/// A phone whose storage is broken. For tests that open the app and do not
+/// care about drafts.
+final noDatabase = appDatabaseProvider.overrideWithValue(
+  AppDatabase(factory: _NoDatabase()),
+);
+
+class _NoDatabase implements DatabaseFactory {
+  @override
+  Object? noSuchMethod(Invocation invocation) =>
+      throw Exception('There is no database in this test.');
+}

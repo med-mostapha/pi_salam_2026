@@ -1000,23 +1000,17 @@ abstract class AppLocalizations {
   /// **'It had already arrived at the first try. Changes made after that were not added.'**
   String get receiptAlready;
 
-  /// Question before leaving a report that was not sent.
+  /// Asked when the user closes a report that is not finished.
   ///
   /// In en, this message translates to:
-  /// **'Delete this report?'**
+  /// **'Finish it later?'**
   String get leaveTitle;
 
-  /// Below the question before leaving a report.
+  /// Below the question about a report that is not finished.
   ///
   /// In en, this message translates to:
-  /// **'It was not sent. Its photos and text will be deleted.'**
+  /// **'This report was not sent. Save it as a draft to finish it later, or delete it with its photos.'**
   String get leaveText;
-
-  /// Button that leaves a report and deletes it.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete the report'**
-  String get actionDeleteReport;
 
   /// Read aloud for the map of the second step.
   ///

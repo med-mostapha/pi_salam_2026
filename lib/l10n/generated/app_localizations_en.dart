@@ -520,14 +520,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'It had already arrived at the first try. Changes made after that were not added.';
 
   @override
-  String get leaveTitle => 'Delete this report?';
+  String get leaveTitle => 'Finish it later?';
 
   @override
   String get leaveText =>
-      'It was not sent. Its photos and text will be deleted.';
-
-  @override
-  String get actionDeleteReport => 'Delete the report';
+      'This report was not sent. Save it as a draft to finish it later, or delete it with its photos.';
 
   @override
   String get mapLabel => 'Map. Move it to change the place under the pin.';

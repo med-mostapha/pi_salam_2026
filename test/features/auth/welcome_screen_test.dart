@@ -8,13 +8,18 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 import '../../support/local_server.dart';
 import '../../support/open_page.dart';
+import '../../support/test_database.dart';
 
 void main() {
   testWidgets('the language can be changed before the sign-in', (tester) async {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
     await tester.pumpWidget(
-      SalamRoot(config: localConfig(8000), savedLanguage: AppLanguage.fr),
+      SalamRoot(
+        overrides: [noDatabase],
+        config: localConfig(8000),
+        savedLanguage: AppLanguage.fr,
+      ),
     );
     await openPage(tester, AppRoutes.welcome);
     expect(find.text('Continuer'), findsOneWidget);

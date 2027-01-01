@@ -38,6 +38,16 @@ class SavedDraft {
 
   String get id => content.clientRef;
 
+  /// The same draft with its first date.
+  SavedDraft since(DateTime createdAt) => SavedDraft(
+    content: content,
+    step: step,
+    createdAt: createdAt,
+    state: state,
+    problems: problems,
+    isOpen: isOpen,
+  );
+
   SavedDraft copyWith({
     DraftState? state,
     List<String>? problems,

@@ -10,6 +10,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/reports/category.dart';
 import 'package:salam/design/widgets/salam_map.dart';
+import 'package:salam/features/drafts/data/draft_store.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/features/nearby/data/nearby_repository.dart';
@@ -21,6 +22,7 @@ import 'package:salam/features/reporting/data/photo_folder.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
 import 'package:salam/features/reporting/data/report_repository.dart';
 
+import 'fake_drafts.dart';
 import 'fake_my_reports.dart';
 import 'fake_notifications.dart';
 import 'report_data.dart';
@@ -81,6 +83,9 @@ class FakeReporting
   /// The reports of the user.
   var myReports = FakeMyReports();
 
+  /// The drafts on the phone.
+  var savedDrafts = FakeDrafts();
+
   /// The news for the user.
   var notifications = FakeNotifications();
 
@@ -135,6 +140,7 @@ class FakeReporting
     myReportsRepositoryProvider.overrideWithValue(myReports),
     notificationRepositoryProvider.overrideWithValue(notifications),
     reportRepositoryProvider.overrideWithValue(this),
+    draftStoreProvider.overrideWithValue(savedDrafts),
     photoCameraProvider.overrideWithValue(this),
     photoFolderProvider.overrideWithValue(this),
     locationServiceProvider.overrideWithValue(this),
