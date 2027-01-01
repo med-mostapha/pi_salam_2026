@@ -66,6 +66,11 @@ void main() {
     ),
     'submit, no map': at(ReportStep.submit),
     'existing': at(ReportStep.existing, failure: const ConflictFailure()),
+    'existing, offline': ReportFlow(
+      step: ReportStep.existing,
+      draft: draft,
+      failure: const NetworkFailure(),
+    ),
     'submit': at(ReportStep.submit, failure: const NetworkFailure()),
     'sending': at(ReportStep.submit, progress: 0.4),
     'thanks': at(

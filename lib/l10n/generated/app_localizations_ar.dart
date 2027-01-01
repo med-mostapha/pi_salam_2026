@@ -831,7 +831,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionSendNow => 'أرسل الآن';
 
   @override
-  String get offlineStrip => 'لا يوجد إنترنت. تبقى بلاغاتك على هذا الهاتف.';
+  String get offlineStrip => 'لا يوجد إنترنت';
 
   @override
   String signOutDrafts(int count) {

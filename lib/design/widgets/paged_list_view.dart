@@ -45,21 +45,12 @@ class PagedListView<T> extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      if (answer.value?.savedAt case final savedAt?)
-        OfflineBanner(savedAt: savedAt),
-      Expanded(child: _content(context)),
-    ],
-  );
-
-  Widget _content(BuildContext context) => RefreshIndicator(
+  Widget build(BuildContext context) => RefreshIndicator(
     color: AppColors.asphalt,
     onRefresh: _refresh,
     child: switch (answer) {
       AsyncValue(value: final list?, hasError: false) when list.items.isEmpty =>
-        _FullPage(child: empty),
+        _FullPage(top: _banner(list), child: empty),
       AsyncValue(value: final list?) when list.items.isNotEmpty => _list(
         context,
         list,
@@ -73,25 +64,31 @@ class PagedListView<T> extends StatelessWidget {
     },
   );
 
+  Widget? _banner(Paged<T> list) => switch (list.savedAt) {
+    null => null,
+    final date => OfflineBanner(savedAt: date),
+  };
+
   /// [failure] is why the items could not be read again.
   Widget _list(BuildContext context, Paged<T> list, Object? failure) {
     final l10n = AppLocalizations.of(context);
     final items = list.items;
-    final notices = failure == null ? 0 : 1;
+    // They scroll away: large text needs the whole page for the items.
+    final notices = [
+      if (failure != null) Notice.error('${l10n.failure(failure)} $oldText'),
+      ?_banner(list),
+    ];
 
     return ListView.separated(
       key: PageStorageKey(name),
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(AppSpacing.space16),
-      itemCount: notices + items.length + (list.hasMore ? 1 : 0),
+      itemCount: notices.length + items.length + (list.hasMore ? 1 : 0),
       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.space12),
       itemBuilder: (_, index) {
-        if (index < notices) {
-          return Notice.error('${l10n.failure(failure!)} $oldText');
-        }
-        if (index - notices < items.length) {
-          return itemBuilder(items[index - notices]);
-        }
+        if (index < notices.length) return notices[index];
+        final place = index - notices.length;
+        if (place < items.length) return itemBuilder(items[place]);
         return switch (list.moreFailure) {
           null => _More(key: ValueKey(list.nextPage), onVisible: onMore),
           final failure => _MoreFailed(failure, onRetry: onMore),
@@ -171,15 +168,22 @@ class _MoreFailedState extends State<_MoreFailed> {
 
 /// Fills the page, and can still be pulled down.
 class _FullPage extends StatelessWidget {
-  const _FullPage({required this.child});
+  const _FullPage({required this.child, this.top});
 
   final Widget child;
+  final Widget? top;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, page) => SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
-      child: SizedBox(height: page.maxHeight, child: child),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ?top,
+          SizedBox(height: page.maxHeight, child: child),
+        ],
+      ),
     ),
   );
 }

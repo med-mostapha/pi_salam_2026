@@ -1525,7 +1525,7 @@ abstract class AppLocalizations {
   /// Above the bottom bar while the phone has no network.
   ///
   /// In en, this message translates to:
-  /// **'No internet. Your reports stay on this phone.'**
+  /// **'No internet'**
   String get offlineStrip;
 
   /// Warns before a sign-out that drafts will be lost.

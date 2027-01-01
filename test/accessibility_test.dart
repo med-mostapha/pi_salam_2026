@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/router.dart';
 import 'package:salam/app/salam_app.dart';
+import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
 import 'package:salam/features/auth/application/sign_in.dart';
 import 'package:salam/l10n/language.dart';
@@ -10,6 +11,7 @@ import 'package:salam/l10n/language.dart';
 import 'support/auth_data.dart';
 import 'support/fake_drafts.dart';
 import 'support/fake_my_reports.dart';
+import 'support/fake_notifications.dart';
 import 'support/fake_reporting.dart';
 import 'support/local_server.dart';
 import 'support/open_page.dart';
@@ -114,6 +116,57 @@ void main() {
           }
         });
       }
+    }
+  }
+
+  for (final language in AppLanguage.values) {
+    for (final page in [
+      AppRoutes.home,
+      AppRoutes.reports,
+      AppRoutes.notifications,
+    ]) {
+      testWidgets('${language.name} $page without internet', (tester) async {
+        usePhoneView(tester, const Size(320, 640), textScale: 2);
+        final date = DateTime(2026, 12, 31, 14, 5);
+        final fake = FakeReporting()
+          ..savedDrafts = draftsOfEveryKind()
+          ..nearbyFailure = const NetworkFailure()
+          ..myReports = (FakeMyReports()
+            ..savedAt = date
+            ..open = [
+              [myReport('1')],
+            ])
+          ..notifications = (FakeNotifications()
+            ..savedAt = date
+            ..add(newsJson('1')));
+        await tester.pumpWidget(
+          SalamRoot(
+            config: localConfig(8000),
+            savedLanguage: language,
+            savedSession: savedSession(),
+            overrides: fake.overrides,
+          ),
+        );
+        await openPage(tester, page);
+        fake.network.add(false);
+        await tester.pumpAndSettle();
+
+        // The other pages have no bottom bar.
+        final isTab = page != AppRoutes.notifications;
+        expect(
+          find.byIcon(Icons.cloud_off_outlined),
+          isTab ? findsOneWidget : findsNothing,
+        );
+        if (page != AppRoutes.home) {
+          expect(find.byIcon(Icons.wifi_off), findsOneWidget);
+        }
+        expect(tester.takeException(), isNull, reason: 'Nothing is cut.');
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        if (language != AppLanguage.ar) {
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+        }
+      });
     }
   }
 }

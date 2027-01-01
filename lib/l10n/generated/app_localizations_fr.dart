@@ -838,8 +838,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionSendNow => 'Envoyer maintenant';
 
   @override
-  String get offlineStrip =>
-      'Pas d\'internet. Vos signalements restent sur ce téléphone.';
+  String get offlineStrip => 'Pas d\'internet';
 
   @override
   String signOutDrafts(int count) {
