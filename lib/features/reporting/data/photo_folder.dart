@@ -66,10 +66,20 @@ class PhotoFolder {
     }
   }
 
-  /// Deletes every photo, for example those of a draft that was never sent.
-  Future<void> clear() async {
+  /// Those of [photos] that are still there.
+  Future<List<String>> existing(Iterable<String> photos) async => [
+    for (final photo in photos)
+      if (await File(photo).exists()) photo,
+  ];
+
+  /// Deletes every photo except [photos], which belong to a draft.
+  Future<void> keepOnly(Set<String> photos) async {
     try {
-      await (await _folder).delete(recursive: true);
+      final files = await (await _folder).list().toList();
+      await delete([
+        for (final file in files)
+          if (!photos.contains(file.path)) file.path,
+      ]);
     } on Exception {
       // Nothing to delete, or no access. The app must still open.
     }

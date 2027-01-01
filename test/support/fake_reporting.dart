@@ -169,7 +169,11 @@ class FakeReporting
       files.removeAll(photos.toList());
 
   @override
-  Future<void> clear() async => files.clear();
+  Future<List<String>> existing(Iterable<String> photos) async =>
+      photos.where(files.contains).toList();
+
+  @override
+  Future<void> keepOnly(Set<String> photos) async => files.retainAll(photos);
 
   @override
   Future<List<Category>> readCategories() async {

@@ -143,7 +143,7 @@ void main() {
     expect(folder.listSync(recursive: true).whereType<File>(), isEmpty);
   });
 
-  test('deletes one photo or all of them', () async {
+  test('deletes one photo, or all except some', () async {
     final first = await photos.prepare(await photo(20, 10));
     final second = await photos.prepare(await photo(20, 10));
 
@@ -151,8 +151,12 @@ void main() {
     expect(File(first).existsSync(), isFalse);
     expect(File(second).existsSync(), isTrue);
 
-    await photos.clear();
+    final third = await photos.prepare(await photo(20, 10));
+    await photos.keepOnly({third});
     expect(File(second).existsSync(), isFalse);
-    await photos.clear();
+    expect(await photos.existing([second, third]), [third]);
+
+    await photos.keepOnly({});
+    expect(await photos.existing([third]), isEmpty);
   });
 }

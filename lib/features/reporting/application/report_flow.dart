@@ -206,7 +206,7 @@ class ReportFlowController extends Notifier<ReportFlow> {
     final folder = _folder;
     final camera = ref.read(photoCameraProvider);
     // Drafts are not saved, so the photos of the last run are of no use.
-    await folder.clear();
+    await folder.keepOnly({});
     final source = await camera.recover();
     if (source == null || !ref.mounted) return false;
     final isCitizen = switch (ref.read(sessionProvider)) {
