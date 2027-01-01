@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/paging/paged.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/drafts/application/sending_queue.dart';
 import 'package:salam/features/my_reports/application/report_detail.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
@@ -18,6 +19,9 @@ class MyReports extends PagedNotifier<MyReport> {
     final user = ref.watch(citizenIdProvider);
     ref.listen(reportFlowProvider.select((flow) => flow.end), (_, end) {
       if (end is ReportSent) ref.invalidateSelf();
+    });
+    ref.listen(sendingQueueProvider.select((queue) => queue.sent), (_, sent) {
+      if (sent != null) ref.invalidateSelf();
     });
     ref.listen(latestReportProvider, (_, report) {
       if (report != null) _compare(report);

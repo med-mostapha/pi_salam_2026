@@ -818,4 +818,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get existingOffline =>
       'Sans internet, enregistrez ce signalement et terminez-le plus tard. Tout ce que vous avez saisi est gardé.';
+
+  @override
+  String get queuedTitle => 'Enregistré, pas encore envoyé';
+
+  @override
+  String get queuedText =>
+      'Le serveur est injoignable. Salam enverra ce signalement dès que possible, tant que l\'application est ouverte. Vous le trouverez dans Signalements, sous Brouillons.';
+
+  @override
+  String queueSent(String reference) {
+    return 'Le signalement $reference a été envoyé.';
+  }
+
+  @override
+  String get draftSending => 'Envoi en cours';
+
+  @override
+  String get actionSendNow => 'Envoyer maintenant';
 }

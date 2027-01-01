@@ -73,6 +73,7 @@ void main() {
       end: ReportConfirmed(nearby, isNew: true),
       failure: const ConflictFailure(),
     ),
+    'queued': at(ReportStep.submit, end: const ReportQueued()),
     'receipt': at(
       ReportStep.submit,
       end: ReportSent(

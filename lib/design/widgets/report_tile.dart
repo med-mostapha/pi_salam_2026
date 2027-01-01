@@ -24,7 +24,7 @@ class ReportTile extends StatelessWidget {
 
   /// Small gray lines, each with an icon when it needs one.
   final List<({IconData? icon, String text})> details;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {

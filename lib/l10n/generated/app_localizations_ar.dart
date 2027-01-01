@@ -811,4 +811,22 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get existingOffline =>
       'بدون إنترنت، احفظ هذا البلاغ وأكمله لاحقًا. كل ما أدخلته محفوظ.';
+
+  @override
+  String get queuedTitle => 'حُفظ ولم يُرسَل بعد';
+
+  @override
+  String get queuedText =>
+      'تعذّر الوصول إلى الخادم. سيرسل سلام هذا البلاغ تلقائيًا عندما يصبح ذلك ممكنًا ما دام التطبيق مفتوحًا. تجده في البلاغات ضمن المسودات.';
+
+  @override
+  String queueSent(String reference) {
+    return 'أُرسِل البلاغ $reference.';
+  }
+
+  @override
+  String get draftSending => 'جارٍ الإرسال';
+
+  @override
+  String get actionSendNow => 'أرسل الآن';
 }

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/reports/category.dart';
+import 'package:salam/design/widgets/form_page.dart';
 import 'package:salam/design/widgets/report_photo.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
@@ -112,10 +113,10 @@ void main() {
   testWidgets('a failure keeps the texts, and a new try works', (tester) async {
     await open(tester);
     await tester.enterText(find.byType(TextField).first, 'Hole');
-    fake.sendFailure = const NetworkFailure();
+    fake.sendFailure = const ForbiddenFailure();
     await tapSend(tester);
     await tester.pumpAndSettle();
-    expect(find.textContaining('cannot be reached'), findsOneWidget);
+    expect(find.byType(Notice), findsNWidgets(2));
     expect(find.text('Hole'), findsOneWidget);
 
     fake.sendFailure = null;
@@ -138,16 +139,6 @@ void main() {
     fake.sendFailure = null;
     await tapSend(tester);
     expect(fake.drafts, hasLength(1), reason: 'The button is disabled.');
-  });
-
-  testWidgets('says that a new try is safe', (tester) async {
-    await open(tester);
-    await tester.enterText(find.byType(TextField).first, 'Hole');
-    fake.sendFailure = const TimeoutFailure();
-    await tapSend(tester);
-    await tester.pumpAndSettle();
-
-    expect(find.textContaining('never sent twice'), findsOneWidget);
   });
 
   testWidgets('the texts stop at the limits of the server', (tester) async {

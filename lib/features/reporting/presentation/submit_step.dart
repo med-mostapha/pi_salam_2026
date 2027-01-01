@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
@@ -106,12 +105,7 @@ class _SubmitStepState extends ConsumerState<SubmitStep> {
               : (isOn) => controller.changeDetails(peopleInDanger: isOn),
         ),
         Notice.info(l10n.submitVisibility),
-        if (failure != null)
-          Notice.error(switch (failure) {
-            NetworkFailure() || TimeoutFailure() || ServerFailure() =>
-              '${l10n.flowFailure(failure)} ${l10n.sendAgainIsSafe}',
-            _ => l10n.flowFailure(failure),
-          }),
+        if (failure != null) Notice.error(l10n.flowFailure(failure)),
         if (flow.progress case final progress?) ...[
           _Progress(progress),
           SalamButton.secondary(

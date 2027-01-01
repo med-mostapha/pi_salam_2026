@@ -44,6 +44,11 @@ final class ReportSent extends FlowEnd {
   final SentReport report;
 }
 
+/// The server could not be reached. The report leaves later by itself.
+final class ReportQueued extends FlowEnd {
+  const ReportQueued();
+}
+
 /// The problem was already reported, so nothing was sent.
 final class ReportConfirmed extends FlowEnd {
   const ReportConfirmed(this.report, {required this.isNew});
@@ -178,7 +183,9 @@ class ReportFlowController extends Notifier<ReportFlow> {
         before.step == flow.step &&
         before.end == flow.end;
     if (isKnown) return;
-    if (flow.end != null) {
+    if (flow.end is ReportQueued) {
+      unawaited(_write(flow, isOpen: false, as: DraftState.queued));
+    } else if (flow.end != null) {
       // Nothing is left to do. Taking a confirmation back saves it again.
       unawaited(_drafts.remove(flow.draft.clientRef));
     } else if (!flow.draft.isEmpty) {
@@ -189,7 +196,11 @@ class ReportFlowController extends Notifier<ReportFlow> {
     }
   }
 
-  Future<void> _write(ReportFlow flow, {required bool isOpen}) async {
+  Future<void> _write(
+    ReportFlow flow, {
+    required bool isOpen,
+    DraftState as = DraftState.draft,
+  }) async {
     final owner = _owner;
     if (owner == null) return;
     await _drafts.save(
@@ -199,6 +210,7 @@ class ReportFlowController extends Notifier<ReportFlow> {
         step: flow.step.name,
         createdAt: clock.now(),
         isOpen: isOpen,
+        state: as,
       ),
     );
   }
@@ -389,8 +401,8 @@ class ReportFlowController extends Notifier<ReportFlow> {
     ),
   );
 
-  /// Sends the report. Calling it again after a failure never makes a second
-  /// report.
+  /// Sends the report, or leaves it to the queue when the server cannot be
+  /// reached. Sending it again never makes a second report.
   Future<void> send() async {
     if (state.isSending) return;
     final draft = state.draft;
@@ -432,6 +444,8 @@ class ReportFlowController extends Notifier<ReportFlow> {
         // Someone may have just disabled the category.
         if (failure.concerns('category')) ref.invalidate(categoriesProvider);
         state = state.next(failure: failure, step: _stepFor(failure));
+      case NetworkFailure() || TimeoutFailure() || ServerFailure():
+        state = state.withEnd(const ReportQueued());
       default:
         state = state.next(failure: failure);
     }
@@ -522,8 +536,10 @@ class ReportFlowController extends Notifier<ReportFlow> {
   }
 
   /// Forgets the draft and its photos, and gets ready for the next report.
+  /// A report that waits to be sent is no longer a part of this flow.
   Future<void> discard() async {
     if (!ref.mounted) return;
+    if (state.end is ReportQueued) return _reset();
     final draft = state.draft;
     final folder = _folder;
     _reset();

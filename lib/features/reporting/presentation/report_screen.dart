@@ -6,6 +6,7 @@ import 'package:salam/features/reporting/presentation/category_step.dart';
 import 'package:salam/features/reporting/presentation/existing_step.dart';
 import 'package:salam/features/reporting/presentation/leave_sheet.dart';
 import 'package:salam/features/reporting/presentation/location_step.dart';
+import 'package:salam/features/reporting/presentation/queued_page.dart';
 import 'package:salam/features/reporting/presentation/receipt_page.dart';
 import 'package:salam/features/reporting/presentation/submit_step.dart';
 import 'package:salam/features/reporting/presentation/thanks_page.dart';
@@ -90,6 +91,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
       },
       child: switch (step) {
         _ when end is ReportConfirmed => ThanksPage(end, onDone: _leave),
+        _ when end is ReportQueued => QueuedPage(onDone: _leave),
         _ when end is ReportSent => ReceiptPage(
           end.report,
           onDone: _leave,

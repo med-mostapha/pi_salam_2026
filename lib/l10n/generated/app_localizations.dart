@@ -1491,6 +1491,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Without internet, save this report and finish it later. Everything you entered is kept.'**
   String get existingOffline;
+
+  /// Title when the server could not be reached at the end of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, not sent yet'**
+  String get queuedTitle;
+
+  /// Explains what happens to a report that could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'The server cannot be reached. Salam sends this report by itself when it can, while the app is open. You find it in Reports, under Drafts.'**
+  String get queuedText;
+
+  /// Shown when a waiting report has arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {reference} was sent.'**
+  String queueSent(String reference);
+
+  /// State of a draft that is on its way.
+  ///
+  /// In en, this message translates to:
+  /// **'Being sent'**
+  String get draftSending;
+
+  /// Tries to send a waiting report without delay.
+  ///
+  /// In en, this message translates to:
+  /// **'Send now'**
+  String get actionSendNow;
 }
 
 class _AppLocalizationsDelegate

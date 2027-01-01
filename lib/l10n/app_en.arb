@@ -1034,5 +1034,30 @@
   "existingOffline": "Without internet, save this report and finish it later. Everything you entered is kept.",
   "@existingOffline": {
     "description": "Shown when the reports nearby cannot be read."
+  },
+  "queuedTitle": "Saved, not sent yet",
+  "@queuedTitle": {
+    "description": "Title when the server could not be reached at the end of a report."
+  },
+  "queuedText": "The server cannot be reached. Salam sends this report by itself when it can, while the app is open. You find it in Reports, under Drafts.",
+  "@queuedText": {
+    "description": "Explains what happens to a report that could not be sent."
+  },
+  "queueSent": "Report {reference} was sent.",
+  "@queueSent": {
+    "description": "Shown when a waiting report has arrived.",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "draftSending": "Being sent",
+  "@draftSending": {
+    "description": "State of a draft that is on its way."
+  },
+  "actionSendNow": "Send now",
+  "@actionSendNow": {
+    "description": "Tries to send a waiting report without delay."
   }
 }

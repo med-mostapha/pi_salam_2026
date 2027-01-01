@@ -310,20 +310,29 @@ void main() {
       expect(fake.files, isEmpty);
     });
 
-    test('a retry sends the same reference and photos', () async {
-      await reachExisting();
-      fake.sendFailure = const TimeoutFailure();
-      await controller().send();
-      expect(flow().failure, isA<TimeoutFailure>());
-      expect(flow().isSending, isFalse);
+    for (final failure in [
+      const NetworkFailure(),
+      const TimeoutFailure(),
+      const ServerFailure(503),
+    ]) {
+      test('$failure: the report waits in the queue', () async {
+        await reachExisting();
+        fake.sendFailure = failure;
+        await controller().send();
+        await pumpEventQueue();
+        expect(flow().end, isA<ReportQueued>());
 
-      fake.sendFailure = null;
-      await controller().send();
-      final [first, second] = fake.drafts;
-      expect(second.clientRef, first.clientRef);
-      expect(second.photos, first.photos);
-      expect(flow().end, isA<ReportSent>());
-    });
+        final sent = fake.drafts.single;
+        await controller().discard();
+        await pumpEventQueue();
+        final saved = fake.savedDrafts.drafts.values.single;
+        expect(saved.state, DraftState.queued);
+        expect(saved.isOpen, isFalse);
+        expect(saved.content.toJson(), sent.toJson());
+        expect(fake.files, sent.photos.toSet());
+        expect(flow().draft.isEmpty, isTrue);
+      });
+    }
 
     test('two quick taps send once, and Back waits', () async {
       await reachExisting();

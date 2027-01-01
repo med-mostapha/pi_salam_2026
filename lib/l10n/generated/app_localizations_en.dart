@@ -812,4 +812,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get existingOffline =>
       'Without internet, save this report and finish it later. Everything you entered is kept.';
+
+  @override
+  String get queuedTitle => 'Saved, not sent yet';
+
+  @override
+  String get queuedText =>
+      'The server cannot be reached. Salam sends this report by itself when it can, while the app is open. You find it in Reports, under Drafts.';
+
+  @override
+  String queueSent(String reference) {
+    return 'Report $reference was sent.';
+  }
+
+  @override
+  String get draftSending => 'Being sent';
+
+  @override
+  String get actionSendNow => 'Send now';
 }
