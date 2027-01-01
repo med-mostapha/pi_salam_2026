@@ -76,4 +76,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(NotificationTile), findsOneWidget);
   });
+
+  List<bool> dots(WidgetTester tester) => [
+    for (final tile in tester.widgetList<NotificationTile>(
+      find.byType(NotificationTile),
+    ))
+      tile.news.isRead,
+  ];
+
+  testWidgets('a tap marks one as read, even without an answer', (
+    tester,
+  ) async {
+    fake
+      ..add(newsJson('1'))
+      ..add(newsJson('2'));
+    await open(tester);
+    fake.failure = const NetworkFailure();
+    await tester.tap(find.byType(NotificationTile).first);
+    await tester.pumpAndSettle();
+    expect(dots(tester), [true, false]);
+    expect(fake.calls, contains('read 1'));
+  });
+
+  testWidgets('marks all as read, and says when it failed', (tester) async {
+    fake
+      ..add(newsJson('1'))
+      ..add(newsJson('2'));
+    await open(tester);
+    fake.failure = const NetworkFailure();
+    await tester.tap(find.byTooltip('Mark all as read'));
+    await tester.pumpAndSettle();
+    expect(dots(tester), [false, false]);
+    expect(find.textContaining('cannot be reached'), findsOneWidget);
+
+    fake.failure = null;
+    await tester.tap(find.byTooltip('Mark all as read'));
+    await tester.pumpAndSettle();
+    expect(dots(tester), [true, true]);
+    expect(find.byTooltip('Mark all as read'), findsNothing);
+  });
 }

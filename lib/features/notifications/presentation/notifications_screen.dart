@@ -1,10 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/design/widgets/paged_list_view.dart';
 import 'package:salam/design/widgets/state_views.dart';
 import 'package:salam/features/notifications/application/notifications.dart';
+import 'package:salam/features/notifications/application/read_news.dart';
 import 'package:salam/features/notifications/application/unread_count.dart';
 import 'package:salam/features/notifications/presentation/notification_tile.dart';
+import 'package:salam/l10n/failure_text.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
 /// The news about the reports of the user.
@@ -20,6 +23,7 @@ class NotificationsScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.notificationsTitle),
+          actions: const [_ReadAllButton()],
           bottom: TabBar(
             tabs: [
               for (final name in [l10n.notificationsAll, l10n.notificationsNew])
@@ -37,6 +41,42 @@ class NotificationsScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ReadAllButton extends ConsumerStatefulWidget {
+  const _ReadAllButton();
+
+  @override
+  ConsumerState<_ReadAllButton> createState() => _ReadAllButtonState();
+}
+
+class _ReadAllButtonState extends ConsumerState<_ReadAllButton> {
+  var _isBusy = false;
+
+  Future<void> _readAll() async {
+    setState(() => _isBusy = true);
+    try {
+      await ref.read(readNewsProvider.notifier).markAllRead();
+    } on ApiFailure catch (failure) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).failure(failure)),
+          ),
+        );
+      }
+    }
+    if (mounted) setState(() => _isBusy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => ref.watch(unreadCountProvider) == 0
+      ? const SizedBox.shrink()
+      : IconButton(
+          onPressed: _isBusy ? null : _readAll,
+          tooltip: AppLocalizations.of(context).actionReadAll,
+          icon: const Icon(Icons.done_all),
+        );
 }
 
 class _News extends ConsumerWidget {
@@ -67,7 +107,10 @@ class _News extends ConsumerWidget {
             ? l10n.notificationsNoneNew
             : l10n.notificationsNone,
       ),
-      itemBuilder: (news) => NotificationTile(news, onTap: null),
+      itemBuilder: (news) => NotificationTile(
+        news,
+        onTap: () => ref.read(readNewsProvider.notifier).markRead(news),
+      ),
     );
   }
 }
