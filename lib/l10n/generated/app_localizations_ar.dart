@@ -781,4 +781,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeNews => 'آخر الأخبار';
+
+  @override
+  String get draftsTitle => 'المسودات';
+
+  @override
+  String get draftsNone =>
+      'لا شيء في الانتظار هنا. البلاغ الذي تحفظه لوقت لاحق يبقى على هذا الهاتف.';
+
+  @override
+  String get draftsUnsent => 'لم تُرسَل بعد';
+
+  @override
+  String get draftUntitled => 'بلاغ جديد';
+
+  @override
+  String get draftUnfinished => 'غير مكتمل';
+
+  @override
+  String get draftQueued => 'في انتظار الإرسال';
+
+  @override
+  String get draftAttention => 'يحتاج إلى تعديل';
+
+  @override
+  String get draftText =>
+      'هذا البلاغ موجود على هذا الهاتف فقط. حذفه يحذف صوره أيضًا.';
+
+  @override
+  String get existingOffline =>
+      'بدون إنترنت، احفظ هذا البلاغ وأكمله لاحقًا. كل ما أدخلته محفوظ.';
 }

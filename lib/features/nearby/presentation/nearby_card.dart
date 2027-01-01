@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/utils/dates.dart';
 import 'package:salam/design/widgets/category_icon.dart';
 import 'package:salam/design/widgets/report_tile.dart';
+import 'package:salam/design/widgets/server_photo.dart';
+import 'package:salam/design/widgets/status_badge.dart';
 import 'package:salam/features/nearby/data/nearby_report.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 import 'package:salam/l10n/language.dart';
@@ -19,10 +21,12 @@ class NearbyCard extends StatelessWidget {
     final language = AppLanguage.of(context);
 
     return ReportTile(
-      photo: report.cover,
-      icon: categoryIcon(report.category.code),
+      photo: ServerPhoto.small(
+        report.cover,
+        fallback: categoryIcon(report.category.code),
+      ),
       title: report.category.name(language),
-      status: report.status,
+      badge: StatusBadge(report.status),
       details: [
         (
           icon: null,

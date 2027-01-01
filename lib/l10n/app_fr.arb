@@ -222,5 +222,14 @@
   "actionReadAll": "Tout marquer comme lu",
   "notificationUnread": "Non lue",
   "listMayBeOld": "Cette liste a pu changer depuis.",
-  "homeNews": "Dernières nouvelles"
+  "homeNews": "Dernières nouvelles",
+  "draftsTitle": "Brouillons",
+  "draftsNone": "Rien n'attend ici. Un signalement enregistré pour plus tard reste sur ce téléphone.",
+  "draftsUnsent": "Pas encore envoyés",
+  "draftUntitled": "Nouveau signalement",
+  "draftUnfinished": "À terminer",
+  "draftQueued": "En attente d'envoi",
+  "draftAttention": "À corriger",
+  "draftText": "Ce signalement est seulement sur ce téléphone. Le supprimer supprime aussi ses photos.",
+  "existingOffline": "Sans internet, enregistrez ce signalement et terminez-le plus tard. Tout ce que vous avez saisi est gardé."
 }

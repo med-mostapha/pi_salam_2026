@@ -998,5 +998,41 @@
   "homeNews": "Recent updates",
   "@homeNews": {
     "description": "Title above the last notifications on the first page."
+  },
+  "draftsTitle": "Drafts",
+  "@draftsTitle": {
+    "description": "Tab with the reports that are still on the phone."
+  },
+  "draftsNone": "Nothing is waiting here. A report that you save for later stays on this phone.",
+  "@draftsNone": {
+    "description": "Shown without any draft."
+  },
+  "draftsUnsent": "Not sent yet",
+  "@draftsUnsent": {
+    "description": "Title above the drafts on the first page."
+  },
+  "draftUntitled": "New report",
+  "@draftUntitled": {
+    "description": "Name of a draft without a category."
+  },
+  "draftUnfinished": "Not finished",
+  "@draftUnfinished": {
+    "description": "State of a draft."
+  },
+  "draftQueued": "Waiting to be sent",
+  "@draftQueued": {
+    "description": "State of a finished report that waits for the network."
+  },
+  "draftAttention": "Needs a change",
+  "@draftAttention": {
+    "description": "State of a report that the server refused."
+  },
+  "draftText": "This report is only on this phone. Deleting it also deletes its photos.",
+  "@draftText": {
+    "description": "Shown before continuing or deleting a draft."
+  },
+  "existingOffline": "Without internet, save this report and finish it later. Everything you entered is kept.",
+  "@existingOffline": {
+    "description": "Shown when the reports nearby cannot be read."
   }
 }

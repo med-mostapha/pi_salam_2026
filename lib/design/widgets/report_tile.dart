@@ -1,33 +1,26 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:salam/core/reports/report_status.dart';
 import 'package:salam/design/tokens/app_colors.dart';
 import 'package:salam/design/tokens/app_radius.dart';
 import 'package:salam/design/tokens/app_spacing.dart';
 import 'package:salam/design/tokens/app_typography.dart';
-import 'package:salam/design/widgets/server_photo.dart';
-import 'package:salam/design/widgets/status_badge.dart';
 
-/// One report in a list: its photo, its name, its status and a few [details].
+/// One report in a list: its photo, its name, its state and a few [details].
 class ReportTile extends StatelessWidget {
   const ReportTile({
     required this.photo,
-    required this.icon,
     required this.title,
-    required this.status,
+    required this.badge,
     required this.details,
     required this.onTap,
     super.key,
   });
 
   static const _photoSize = AppSpacing.space64 + AppSpacing.space16;
-  static const _photoPixels = 320;
 
-  final String? photo;
-
-  /// In place of a missing photo.
-  final IconData icon;
+  /// Fills a small square.
+  final Widget photo;
   final String title;
-  final ReportStatus status;
+  final Widget badge;
 
   /// Small gray lines, each with an icon when it needs one.
   final List<({IconData? icon, String text})> details;
@@ -53,21 +46,14 @@ class ReportTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppSpacing.space12,
                 children: [
-                  SizedBox.square(
-                    dimension: _photoSize,
-                    child: ServerPhoto(
-                      photo,
-                      pixels: _photoPixels,
-                      fallback: icon,
-                    ),
-                  ),
+                  SizedBox.square(dimension: _photoSize, child: photo),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: AppSpacing.space8,
                       children: [
                         Text(title, style: styles.label),
-                        StatusBadge(status),
+                        badge,
                         for (final (:icon, :text) in details)
                           if (icon == null)
                             Text(text, style: small)

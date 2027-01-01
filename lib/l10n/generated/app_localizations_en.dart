@@ -782,4 +782,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeNews => 'Recent updates';
+
+  @override
+  String get draftsTitle => 'Drafts';
+
+  @override
+  String get draftsNone =>
+      'Nothing is waiting here. A report that you save for later stays on this phone.';
+
+  @override
+  String get draftsUnsent => 'Not sent yet';
+
+  @override
+  String get draftUntitled => 'New report';
+
+  @override
+  String get draftUnfinished => 'Not finished';
+
+  @override
+  String get draftQueued => 'Waiting to be sent';
+
+  @override
+  String get draftAttention => 'Needs a change';
+
+  @override
+  String get draftText =>
+      'This report is only on this phone. Deleting it also deletes its photos.';
+
+  @override
+  String get existingOffline =>
+      'Without internet, save this report and finish it later. Everything you entered is kept.';
 }

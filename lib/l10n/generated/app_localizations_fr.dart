@@ -788,4 +788,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeNews => 'Dernières nouvelles';
+
+  @override
+  String get draftsTitle => 'Brouillons';
+
+  @override
+  String get draftsNone =>
+      'Rien n\'attend ici. Un signalement enregistré pour plus tard reste sur ce téléphone.';
+
+  @override
+  String get draftsUnsent => 'Pas encore envoyés';
+
+  @override
+  String get draftUntitled => 'Nouveau signalement';
+
+  @override
+  String get draftUnfinished => 'À terminer';
+
+  @override
+  String get draftQueued => 'En attente d\'envoi';
+
+  @override
+  String get draftAttention => 'À corriger';
+
+  @override
+  String get draftText =>
+      'Ce signalement est seulement sur ce téléphone. Le supprimer supprime aussi ses photos.';
+
+  @override
+  String get existingOffline =>
+      'Sans internet, enregistrez ce signalement et terminez-le plus tard. Tout ce que vous avez saisi est gardé.';
 }

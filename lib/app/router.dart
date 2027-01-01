@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +16,8 @@ import 'package:salam/features/auth/presentation/phone_screen.dart';
 import 'package:salam/features/auth/presentation/unsupported_screen.dart';
 import 'package:salam/features/auth/presentation/welcome_screen.dart';
 import 'package:salam/features/connection/presentation/server_check_screen.dart';
+import 'package:salam/features/drafts/data/saved_draft.dart';
+import 'package:salam/features/drafts/presentation/drafts_list.dart';
 import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
 import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
 import 'package:salam/features/nearby/presentation/home_screen.dart';
@@ -22,6 +26,7 @@ import 'package:salam/features/notifications/presentation/notifications_button.d
 import 'package:salam/features/notifications/presentation/notifications_screen.dart';
 import 'package:salam/features/notifications/presentation/recent_news.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
+import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 
@@ -62,6 +67,11 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 
   late final GoRouter router;
+  void continueDraft(SavedDraft draft) {
+    unawaited(ref.read(reportFlowProvider.notifier).restore(draft));
+    router.push(AppRoutes.newReport);
+  }
+
   router = GoRouter(
     refreshListenable: access,
     redirect: (context, state) => access.value.redirect(state.matchedLocation),
@@ -81,6 +91,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
               ],
               sections: [
+                UnsentReports(onContinue: continueDraft),
                 RecentNews(
                   onOpenReport: (id) => router.push(AppRoutes.report(id)),
                   onOpenReports: () => router.go(AppRoutes.reports),
@@ -99,6 +110,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             (_) => MyReportsScreen(
               onOpen: (report) => router.push(AppRoutes.report(report.id)),
               onReport: () => router.push(AppRoutes.newReport),
+              drafts: DraftsList(onContinue: continueDraft),
             ),
           ),
           _tab(

@@ -36,6 +36,7 @@ void main() {
         ),
       ],
       child: MyReportsScreen(
+        drafts: const SizedBox(),
         onOpen: (report) => opened.add(report.id),
         onReport: () => newReports++,
       ),

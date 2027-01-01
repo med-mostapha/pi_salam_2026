@@ -54,8 +54,18 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     if (flow.end == null && !flow.draft.isEmpty) {
       final choice = await askBeforeLeaving(context);
       if (choice == null || !mounted) return;
-      if (choice == LeaveChoice.keep) _end = _controller.putAside;
+      if (choice == LeaveChoice.keep) return _keep();
     }
+    _close();
+  }
+
+  /// Leaves, and keeps the draft for later.
+  void _keep() {
+    _end = _controller.putAside;
+    _close();
+  }
+
+  void _close() {
     if (_isLeaving) return;
     _isLeaving = true;
     widget.onClose();
@@ -88,7 +98,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
         ReportStep.capture => CaptureStep(onLeave: _leave),
         ReportStep.category => CategoryStep(onLeave: _leave),
         ReportStep.location => LocationStep(onLeave: _leave),
-        ReportStep.existing => ExistingStep(onLeave: _leave),
+        ReportStep.existing => ExistingStep(onLeave: _leave, onSave: _keep),
         ReportStep.submit => SubmitStep(onLeave: _leave),
       },
     );

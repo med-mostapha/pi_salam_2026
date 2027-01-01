@@ -12,6 +12,11 @@ class ServerPhoto extends StatelessWidget {
     super.key,
   });
 
+  /// For the small square of a list.
+  const ServerPhoto.small(this.address, {required this.fallback, super.key})
+    : label = null,
+      pixels = 320;
+
   /// Without one, only [fallback] is shown.
   final String? address;
 

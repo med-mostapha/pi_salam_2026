@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/app/bottom_bar.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/storage/token_store.dart';
+import 'package:salam/design/widgets/report_photo.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
-import 'package:salam/features/reporting/presentation/capture_step.dart';
 import 'package:salam/l10n/language.dart';
 
 import '../../support/auth_data.dart';

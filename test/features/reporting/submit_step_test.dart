@@ -7,9 +7,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/reports/category.dart';
+import 'package:salam/design/widgets/report_photo.dart';
 import 'package:salam/features/reporting/application/report_flow.dart';
 import 'package:salam/features/reporting/data/report_draft.dart';
-import 'package:salam/features/reporting/presentation/capture_step.dart';
 import 'package:salam/features/reporting/presentation/submit_step.dart';
 
 import '../../support/fake_reporting.dart';

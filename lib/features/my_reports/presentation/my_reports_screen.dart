@@ -13,6 +13,7 @@ class MyReportsScreen extends StatelessWidget {
   const MyReportsScreen({
     required this.onOpen,
     required this.onReport,
+    required this.drafts,
     super.key,
   });
 
@@ -21,18 +22,25 @@ class MyReportsScreen extends StatelessWidget {
   /// Starts a new report.
   final VoidCallback onReport;
 
+  /// The reports that are still on the phone.
+  final Widget drafts;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.reportsTitle),
           bottom: TabBar(
             tabs: [
-              for (final name in [l10n.reportsActive, l10n.reportsFinished])
+              for (final name in [
+                l10n.reportsActive,
+                l10n.reportsFinished,
+                l10n.draftsTitle,
+              ])
                 // Very large text gets a little smaller instead of being cut.
                 Tab(
                   child: FittedBox(fit: BoxFit.scaleDown, child: Text(name)),
@@ -45,6 +53,7 @@ class MyReportsScreen extends StatelessWidget {
             children: [
               for (final isOpen in [true, false])
                 _Reports(isOpen: isOpen, onOpen: onOpen, onReport: onReport),
+              drafts,
             ],
           ),
         ),

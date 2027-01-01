@@ -1437,6 +1437,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent updates'**
   String get homeNews;
+
+  /// Tab with the reports that are still on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get draftsTitle;
+
+  /// Shown without any draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting here. A report that you save for later stays on this phone.'**
+  String get draftsNone;
+
+  /// Title above the drafts on the first page.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get draftsUnsent;
+
+  /// Name of a draft without a category.
+  ///
+  /// In en, this message translates to:
+  /// **'New report'**
+  String get draftUntitled;
+
+  /// State of a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Not finished'**
+  String get draftUnfinished;
+
+  /// State of a finished report that waits for the network.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get draftQueued;
+
+  /// State of a report that the server refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a change'**
+  String get draftAttention;
+
+  /// Shown before continuing or deleting a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'This report is only on this phone. Deleting it also deletes its photos.'**
+  String get draftText;
+
+  /// Shown when the reports nearby cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Without internet, save this report and finish it later. Everything you entered is kept.'**
+  String get existingOffline;
 }
 
 class _AppLocalizationsDelegate

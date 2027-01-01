@@ -8,6 +8,7 @@ import 'package:salam/features/auth/application/sign_in.dart';
 import 'package:salam/l10n/language.dart';
 
 import 'support/auth_data.dart';
+import 'support/fake_drafts.dart';
 import 'support/fake_my_reports.dart';
 import 'support/fake_reporting.dart';
 import 'support/local_server.dart';
@@ -45,6 +46,7 @@ void main() {
           ),
     overrides: [
       ...(FakeReporting()
+            ..savedDrafts = draftsOfEveryKind()
             ..myReports = (FakeMyReports()
               ..open = [
                 [

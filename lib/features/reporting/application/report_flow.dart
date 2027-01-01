@@ -494,7 +494,7 @@ class ReportFlowController extends Notifier<ReportFlow> {
       step: step,
       failure: saved.problems.isEmpty ? null : problems,
     );
-    if (step == ReportStep.existing) await findExisting();
+    if (step == ReportStep.existing) unawaited(findExisting());
   }
 
   /// Keeps the draft for later, and gets ready for the next report.

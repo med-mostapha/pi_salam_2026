@@ -53,35 +53,55 @@ class StatusBadge extends StatelessWidget {
       ReportStatus.unknown => (AppColors.gray, AppColors.white),
     };
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: AppRadius.button,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.space12,
-          vertical: AppSpacing.space4,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: AppSpacing.space8,
-          children: [
-            Icon(
-              statusIcon(status),
-              size: AppSpacing.space16,
-              color: foreground,
-            ),
-            Flexible(
-              child: Text(
-                l10n.statusName(status),
-                style: Theme.of(context).textTheme.caption
-                    .copyWith(color: foreground),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return LabelBadge(
+      icon: statusIcon(status),
+      text: l10n.statusName(status),
+      background: background,
+      foreground: foreground,
     );
   }
+}
+
+/// A short text with an icon on a colored shape.
+class LabelBadge extends StatelessWidget {
+  const LabelBadge({
+    required this.icon,
+    required this.text,
+    required this.background,
+    required this.foreground,
+    super.key,
+  });
+
+  final IconData icon;
+  final String text;
+  final Color background;
+  final Color foreground;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: background,
+      borderRadius: AppRadius.button,
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.space12,
+        vertical: AppSpacing.space4,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.space8,
+        children: [
+          Icon(icon, size: AppSpacing.space16, color: foreground),
+          Flexible(
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.caption
+                  .copyWith(color: foreground),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
