@@ -833,4 +833,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineStrip => 'No internet. Your reports stay on this phone.';
+
+  @override
+  String signOutDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count reports that were not sent will be deleted from this phone.',
+      one: '1 report that was not sent will be deleted from this phone.',
+    );
+    return '$_temp0';
+  }
 }

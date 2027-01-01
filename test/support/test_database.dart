@@ -26,10 +26,15 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
   );
 }
 
+/// A storage that refuses everything.
+final brokenDatabase = appDatabaseProvider.overrideWithValue(
+  AppDatabase(factory: _NoDatabase()),
+);
+
 /// A phone whose storage is broken, with a network that never changes. For
 /// tests that open the app and do not care about them.
 final barePhone = [
-  appDatabaseProvider.overrideWithValue(AppDatabase(factory: _NoDatabase())),
+  brokenDatabase,
   networkChangesProvider.overrideWithValue(const Stream.empty()),
 ];
 

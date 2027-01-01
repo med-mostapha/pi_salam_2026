@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/storage/app_database.dart';
+import 'package:salam/core/storage/copies.dart';
 import 'package:salam/core/storage/token_store.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
 import 'package:salam/features/auth/data/session.dart';
@@ -89,8 +91,13 @@ class SessionController extends Notifier<SessionState> {
     unawaited(_saveLanguage(language));
   }
 
-  /// Signs out on the server when it answers, and always on this phone.
+  /// Signs out on the server when it answers, and always on this phone. What the
+  /// server said to this person leaves the phone too.
   Future<void> signOut() async {
+    final user = switch (state) {
+      SignedIn(:final user) => user.id,
+      SignedOut() => null,
+    };
     final limit = CancelToken();
     final timer = Timer(_signOutLimit, limit.cancel);
     try {
@@ -103,6 +110,12 @@ class SessionController extends Notifier<SessionState> {
     await _tokens.clear();
     await _users.clear();
     state = const SignedOut();
+    if (user == null) return;
+    try {
+      await Copies.deleteAll(ref.read(appDatabaseProvider), user);
+    } on StorageFailure {
+      // Then there were none to read either.
+    }
   }
 
   /// Reads the profile again: a name, a role or the whole account can change

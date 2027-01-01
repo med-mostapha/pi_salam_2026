@@ -832,4 +832,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get offlineStrip => 'لا يوجد إنترنت. تبقى بلاغاتك على هذا الهاتف.';
+
+  @override
+  String signOutDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سيُحذف من هذا الهاتف $count بلاغ لم يُرسَل.',
+      many: 'سيُحذف من هذا الهاتف $count بلاغًا لم يُرسَل.',
+      few: 'ستُحذف من هذا الهاتف $count بلاغات لم تُرسَل.',
+      two: 'سيُحذف من هذا الهاتف بلاغان لم يُرسَلا.',
+      one: 'سيُحذف من هذا الهاتف بلاغ واحد لم يُرسَل.',
+    );
+    return '$_temp0';
+  }
 }

@@ -237,5 +237,6 @@
   "queueSent": "Le signalement {reference} a été envoyé.",
   "draftSending": "Envoi en cours",
   "actionSendNow": "Envoyer maintenant",
-  "offlineStrip": "Pas d'internet. Vos signalements restent sur ce téléphone."
+  "offlineStrip": "Pas d'internet. Vos signalements restent sur ce téléphone.",
+  "signOutDrafts": "{count, plural, =1{1 signalement non envoyé sera supprimé de ce téléphone.} other{{count} signalements non envoyés seront supprimés de ce téléphone.}}"
 }

@@ -5,11 +5,13 @@ import 'package:salam/app/bottom_bar.dart';
 import 'package:salam/app/salam_app.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/features/auth/data/auth_repository.dart';
+import 'package:salam/features/drafts/data/saved_draft.dart';
 import 'package:salam/features/drafts/presentation/draft_card.dart';
 import 'package:salam/l10n/language.dart';
 
 import '../../support/auth_data.dart';
 import '../../support/fake_auth_repository.dart';
+import '../../support/fake_drafts.dart';
 import '../../support/fake_reporting.dart';
 import '../../support/local_server.dart';
 import '../../support/phone_view.dart';
@@ -106,6 +108,29 @@ void main() {
     await tap(tester, 'New report');
     await tap(tester, 'Delete draft');
     expect(find.textContaining('Nothing is waiting here'), findsOneWidget);
+    expect(fake.savedDrafts.drafts, isEmpty);
+    expect(fake.files, isEmpty);
+  });
+
+  testWidgets('signing out warns first, then leaves nothing behind', (
+    tester,
+  ) async {
+    final draft = savedDraft('one', state: DraftState.attention);
+    await fake.savedDrafts.write(savedSession().user.id, draft);
+    fake.files.addAll(draft.content.photos);
+    await start(tester);
+    await tap(tester, 'Profile');
+    await tap(tester, 'Sign out');
+    expect(
+      find.textContaining('1 report that was not sent will be deleted'),
+      findsOneWidget,
+    );
+    await tap(tester, 'Cancel');
+    expect(fake.savedDrafts.drafts, hasLength(1));
+
+    await tap(tester, 'Sign out');
+    await tester.tap(find.text('Sign out').last);
+    await tester.pumpAndSettle();
     expect(fake.savedDrafts.drafts, isEmpty);
     expect(fake.files, isEmpty);
   });

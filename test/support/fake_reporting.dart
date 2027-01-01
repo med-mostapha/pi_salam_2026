@@ -27,6 +27,7 @@ import 'fake_drafts.dart';
 import 'fake_my_reports.dart';
 import 'fake_notifications.dart';
 import 'report_data.dart';
+import 'test_database.dart';
 
 /// What the server of the map does.
 enum MapImages { load, fail, hang }
@@ -147,6 +148,7 @@ class FakeReporting
     notificationRepositoryProvider.overrideWithValue(notifications),
     reportRepositoryProvider.overrideWithValue(this),
     networkChangesProvider.overrideWith((ref) => network.stream),
+    brokenDatabase,
     draftStoreProvider.overrideWithValue(savedDrafts),
     photoCameraProvider.overrideWithValue(this),
     photoFolderProvider.overrideWithValue(this),

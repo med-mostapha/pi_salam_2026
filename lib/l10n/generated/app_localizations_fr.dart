@@ -840,4 +840,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get offlineStrip =>
       'Pas d\'internet. Vos signalements restent sur ce téléphone.';
+
+  @override
+  String signOutDrafts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count signalements non envoyés seront supprimés de ce téléphone.',
+      one: '1 signalement non envoyé sera supprimé de ce téléphone.',
+    );
+    return '$_temp0';
+  }
 }

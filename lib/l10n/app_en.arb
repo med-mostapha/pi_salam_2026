@@ -1063,5 +1063,14 @@
   "offlineStrip": "No internet. Your reports stay on this phone.",
   "@offlineStrip": {
     "description": "Above the bottom bar while the phone has no network."
+  },
+  "signOutDrafts": "{count, plural, =1{1 report that was not sent will be deleted from this phone.} other{{count} reports that were not sent will be deleted from this phone.}}",
+  "@signOutDrafts": {
+    "description": "Warns before a sign-out that drafts will be lost.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

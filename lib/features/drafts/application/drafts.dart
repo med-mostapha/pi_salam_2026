@@ -43,6 +43,17 @@ class Drafts extends AsyncNotifier<List<SavedDraft>> {
     await deleting;
   }
 
+  /// Forgets every draft of [owner], and gives their photos.
+  Future<List<String>> removeAll(String owner) async {
+    try {
+      final drafts = await _store.read(owner);
+      await _store.deleteAll(owner);
+      return [for (final draft in drafts) ...draft.content.photos];
+    } on StorageFailure {
+      return const [];
+    }
+  }
+
   /// The draft of [owner] that was on the screen when the app was closed. It is
   /// given only once.
   Future<SavedDraft?> takeOpen(String owner) async {

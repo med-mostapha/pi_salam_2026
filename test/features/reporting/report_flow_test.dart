@@ -23,6 +23,7 @@ import 'package:salam/l10n/language.dart';
 
 import '../../support/auth_data.dart';
 import '../../support/fake_auth_repository.dart';
+import '../../support/fake_drafts.dart';
 import '../../support/fake_reporting.dart';
 import '../../support/report_data.dart';
 
@@ -452,14 +453,21 @@ void main() {
       expect(fake.files, hasLength(1), reason: 'It waits for its owner.');
     });
 
-    test('signing out deletes it', () async {
+    test('signing out deletes all of their drafts, and no others', () async {
+      final me = savedSession().user.id;
+      for (final (name, owner) in [('mine', me), ('theirs', 'someone-else')]) {
+        final draft = savedDraft(name, state: DraftState.queued);
+        await fake.savedDrafts.write(owner, draft);
+        fake.files.addAll(draft.content.photos);
+      }
       await controller().takePhoto();
       await session().signOut();
       await pumpEventQueue();
 
       expect(flow().draft.photos, isEmpty);
-      expect(fake.savedDrafts.drafts, isEmpty);
-      expect(fake.files, isEmpty);
+      expect(await fake.savedDrafts.read(me), isEmpty);
+      expect(await fake.savedDrafts.read('someone-else'), hasLength(1));
+      expect(fake.files, {'/ready/theirs.jpg'});
     });
   });
 

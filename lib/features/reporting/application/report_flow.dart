@@ -168,7 +168,9 @@ class ReportFlowController extends Notifier<ReportFlow> {
         SignedOut() => null,
       };
       if (owner == _owner) return;
-      unawaited(owner == null ? discard() : putAside());
+      final former = _owner;
+      // Only a sign-out deletes: another person just does not see the drafts.
+      unawaited(owner == null && former != null ? _forget(former) : putAside());
       _owner = owner;
     });
     listenSelf(_save);
@@ -527,6 +529,15 @@ class ReportFlowController extends Notifier<ReportFlow> {
     final folder = _folder;
     await _drafts.remove(saved.id);
     await folder.delete(saved.content.photos);
+  }
+
+  /// Leaves nothing of [owner] on the phone.
+  Future<void> _forget(String owner) async {
+    final drafts = _drafts;
+    final folder = _folder;
+    final current = state.draft.photos;
+    _reset();
+    await folder.delete([...current, ...await drafts.removeAll(owner)]);
   }
 
   void _reset() {

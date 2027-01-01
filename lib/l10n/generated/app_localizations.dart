@@ -1527,6 +1527,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No internet. Your reports stay on this phone.'**
   String get offlineStrip;
+
+  /// Warns before a sign-out that drafts will be lost.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 report that was not sent will be deleted from this phone.} other{{count} reports that were not sent will be deleted from this phone.}}'**
+  String signOutDrafts(int count);
 }
 
 class _AppLocalizationsDelegate

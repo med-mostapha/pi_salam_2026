@@ -6,6 +6,7 @@ import 'package:salam/design/widgets/confirm_sheet.dart';
 import 'package:salam/design/widgets/language_choice.dart';
 import 'package:salam/design/widgets/salam_button.dart';
 import 'package:salam/features/auth/application/session_controller.dart';
+import 'package:salam/features/drafts/application/drafts.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
 import 'package:salam/l10n/language.dart';
 import 'package:salam/l10n/language_name.dart';
@@ -32,10 +33,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _signOut() async {
     final l10n = AppLocalizations.of(context);
+    final unsent = ref.read(draftsProvider).value?.length ?? 0;
     final isConfirmed = await confirm(
       context,
       title: l10n.signOutTitle,
-      text: l10n.signOutText,
+      text: unsent == 0
+          ? l10n.signOutText
+          : '${l10n.signOutDrafts(unsent)} ${l10n.signOutText}',
       action: l10n.actionSignOut,
       icon: Icons.logout,
     );
