@@ -18,6 +18,8 @@ import 'package:salam/features/my_reports/presentation/my_reports_screen.dart';
 import 'package:salam/features/my_reports/presentation/report_detail_screen.dart';
 import 'package:salam/features/nearby/presentation/home_screen.dart';
 import 'package:salam/features/nearby/presentation/map_screen.dart';
+import 'package:salam/features/notifications/presentation/notifications_button.dart';
+import 'package:salam/features/notifications/presentation/notifications_screen.dart';
 import 'package:salam/features/profile/presentation/profile_screen.dart';
 import 'package:salam/features/reporting/presentation/report_screen.dart';
 import 'package:salam/l10n/generated/app_localizations.dart';
@@ -30,6 +32,7 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const newReport = '/new-report';
   static const editName = '/edit-name';
+  static const notifications = '/notifications';
   static String report(String id) => '/report/$id';
 
   /// Signed out.
@@ -71,6 +74,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             (_) => HomeScreen(
               onReport: () => router.push(AppRoutes.newReport),
               onOpenMine: (id) => router.push(AppRoutes.report(id)),
+              actions: [
+                NotificationsButton(
+                  onPressed: () => router.push(AppRoutes.notifications),
+                ),
+              ],
             ),
           ),
           _tab(
@@ -130,6 +138,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.editName,
         builder: (context, state) => NameScreen(onSaved: () => context.pop()),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        builder: (context, state) => const NotificationsScreen(),
       ),
       GoRoute(
         path: AppRoutes.report(':id'),

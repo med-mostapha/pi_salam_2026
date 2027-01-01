@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/paging/paged.dart';
 import 'package:salam/features/notifications/data/app_notification.dart';
 import 'package:salam/features/notifications/data/notification_repository.dart';
 
@@ -40,7 +41,7 @@ class FakeNotifications implements NotificationRepository {
   }
 
   @override
-  Future<NotificationsPage> readPage({
+  Future<PageOf<AppNotification>> readPage({
     required bool onlyUnread,
     required int page,
   }) async {
@@ -52,7 +53,7 @@ class FakeNotifications implements NotificationRepository {
     final start = (page - 1) * pageSize;
     if (page > 1 && start >= all.length) throw const NotFoundFailure();
     return (
-      news: all.skip(start).take(pageSize).toList(),
+      items: all.skip(start).take(pageSize).toList(),
       hasMore: all.length > start + pageSize,
     );
   }

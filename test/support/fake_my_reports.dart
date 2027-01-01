@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:salam/core/network/api_failure.dart';
+import 'package:salam/core/paging/paged.dart';
 import 'package:salam/features/my_reports/data/my_report.dart';
 import 'package:salam/features/my_reports/data/my_reports_repository.dart';
 
@@ -25,7 +26,7 @@ class FakeMyReports implements MyReportsRepository {
   Completer<void>? pause;
 
   @override
-  Future<ReportsPage> readPage({
+  Future<PageOf<MyReport>> readPage({
     required bool isOpen,
     required int page,
   }) async {
@@ -36,7 +37,7 @@ class FakeMyReports implements MyReportsRepository {
     if (failure != null) throw failure;
     if (hasBrokenEnd && page > pages.length) throw const NetworkFailure();
     return (
-      reports: pages[page - 1],
+      items: pages[page - 1],
       hasMore: hasBrokenEnd || page < pages.length,
     );
   }

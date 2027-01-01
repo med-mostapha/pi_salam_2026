@@ -36,9 +36,9 @@ void main() {
       'GET /api/v1/reports/?is_open=true&page=1',
       'GET /api/v1/reports/?is_open=true&page=2',
     ]);
-    expect(first.reports, hasLength(3));
+    expect(first.items, hasLength(3));
     expect(first.hasMore, isTrue);
-    expect(second.reports.first.id, isNot(first.reports.first.id));
+    expect(second.items.first.id, isNot(first.items.first.id));
   });
 
   test('knows the last page', () async {

@@ -41,9 +41,9 @@ void main() {
       'GET /api/v1/notifications/?page=2&unread=true',
     ]);
     expect(page.hasMore, isTrue);
-    expect([for (final one in page.news) one.isRead], [false, true]);
-    expect(page.news.first.kind, NotificationKind.verified);
-    expect(page.news.first.reportId, 'report-1');
+    expect([for (final one in page.items) one.isRead], [false, true]);
+    expect(page.items.first.kind, NotificationKind.verified);
+    expect(page.items.first.reportId, 'report-1');
   });
 
   test('counts, and marks as read', () async {

@@ -3,10 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:salam/core/network/api_client.dart';
 import 'package:salam/core/network/api_failure.dart';
 import 'package:salam/core/network/api_paths.dart';
+import 'package:salam/core/paging/paged.dart';
 import 'package:salam/features/notifications/data/app_notification.dart';
-
-/// Some of the news, the newest first.
-typedef NotificationsPage = ({List<AppNotification> news, bool hasMore});
 
 /// The news for the user. Every method throws an [ApiFailure] when it fails.
 class NotificationRepository {
@@ -14,8 +12,8 @@ class NotificationRepository {
 
   final Dio _client;
 
-  /// The first [page] is 1. A page after the last one is a [NotFoundFailure].
-  Future<NotificationsPage> readPage({
+  /// The newest first. The first [page] is 1. A page after the last one is a [NotFoundFailure].
+  Future<PageOf<AppNotification>> readPage({
     required bool onlyUnread,
     required int page,
   }) => callApi(() async {
@@ -25,7 +23,7 @@ class NotificationRepository {
     );
     return switch (response.data) {
       {'next': final String? next, 'results': final List<Object?> results} => (
-        news: results.map(AppNotification.fromJson).toList(),
+        items: results.map(AppNotification.fromJson).toList(),
         hasMore: next != null,
       ),
       _ => throw const FormatException('The answer is not a page.'),
